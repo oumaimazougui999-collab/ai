@@ -1,0 +1,107 @@
+diff --git a/c:\Users\oumai\OneDrive\Bureau\REVEZLI.AI\frontend\src\pages\Auth\EmailVerify.jsx b/c:\Users\oumai\OneDrive\Bureau\REVEZLI.AI\frontend\src\pages\Auth\EmailVerify.jsx
+deleted file mode 100644
+--- a/c:\Users\oumai\OneDrive\Bureau\REVEZLI.AI\frontend\src\pages\Auth\EmailVerify.jsx
++++ /dev/null
+@@ -1,102 +0,0 @@
+-import React, { useState, useEffect, useRef } from 'react';
+-import { useNavigate } from 'react-router-dom';
+-import { useAuth } from '../../context/AuthContext';
+-import { toast } from 'react-hot-toast';
+-
+-const EmailVerify = () => {
+-    const { verifyEmail, sendVerificationOtp, user } = useAuth();
+-    const navigate = useNavigate();
+-    const inputRefs = useRef([]);
+-    const [otp, setOtp] = useState(new Array(6).fill(""));
+-
+-    // Focus the first box when the page loads
+-    useEffect(() => {
+-        if (inputRefs.current[0]) {
+-            inputRefs.current[0].focus();
+-        }
+-    }, []);
+-
+-    const handleChange = (element, index) => {
+-        if (isNaN(element.value)) return false;
+-
+-        const newOtp = [...otp];
+-        newOtp[index] = element.value;
+-        setOtp(newOtp);
+-
+-        // Move to next box if a number is typed
+-        if (element.value !== "" && index < 5) {
+-            inputRefs.current[index + 1].focus();
+-        }
+-    };
+-
+-    const handleKeyDown = (e, index) => {
+-        // Move back on backspace
+-        if (e.key === "Backspace" && !otp[index] && index > 0) {
+-            inputRefs.current[index - 1].focus();
+-        }
+-    };
+-
+-    const handleSubmit = async (e) => {
+-        e.preventDefault();
+-        const otpString = otp.join("");
+-        
+-        const success = await verifyEmail(otpString);
+-        if (success) {
+-            // Once verified, send them to the dashboard
+-            navigate('/dashboard');
+-        }
+-    };
+-
+-    return (
+-        <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+-            <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+-                <div className="text-center mb-8">
+-                    <h2 className="text-2xl font-bold text-slate-800">Verify your email</h2>
+-                    <p className="text-slate-500 mt-2">
+-                        Enter the 6-digit code sent to <br/>
+-                        <span className="font-semibold text-emerald-600">{user?.email || "your email"}</span>
+-                    </p>
+-                </div>
+-
+-                <form onSubmit={handleSubmit} className="space-y-6">
+-                    <div className="flex justify-between gap-2">
+-                        {otp.map((data, index) => (
+-                            <input
+-                                key={index}
+-                                type="text"
+-                                maxLength="1"
+-                                ref={(el) => (inputRefs.current[index] = el)}
+-                                value={data}
+-                                onChange={(e) => handleChange(e.target, index)}
+-                                onKeyDown={(e) => handleKeyDown(e, index)}
+-                                className="w-12 h-14 text-center text-2xl font-bold border-2 rounded-xl border-slate-200 bg-slate-50 text-emerald-600 focus:border-emerald-500 focus:bg-white focus:ring-0 transition-all outline-none"
+-                            />
+-                        ))}
+-                    </div>
+-
+-                    <button
+-                        type="submit"
+-                        className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg shadow-emerald-100 transition-all active:scale-[0.98]"
+-                    >
+-                        Verify Account
+-                    </button>
+-                </form>
+-
+-                <div className="mt-8 text-center">
+-                    <p className="text-slate-500 text-sm">
+-                        Didn't receive the code?{" "}
+-                        <button 
+-                            type="button"
+-                            onClick={() => sendVerificationOtp()}
+-                            className="text-emerald-600 font-bold hover:underline"
+-                        >
+-                            Resend Code
+-                        </button>
+-                    </p>
+-                </div>
+-            </div>
+-        </div>
+-    );
+-};
+-
+-export default EmailVerify;

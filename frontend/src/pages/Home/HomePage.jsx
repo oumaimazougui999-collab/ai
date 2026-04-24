@@ -1,0 +1,404 @@
+diff --git a/c:\Users\oumai\OneDrive\Bureau\REVEZLI.AI\frontend\src\pages\Home\HomePage.jsx b/c:\Users\oumai\OneDrive\Bureau\REVEZLI.AI\frontend\src\pages\Home\HomePage.jsx
+deleted file mode 100644
+--- a/c:\Users\oumai\OneDrive\Bureau\REVEZLI.AI\frontend\src\pages\Home\HomePage.jsx
++++ /dev/null
+@@ -1,399 +0,0 @@
+-import React, { useEffect, useState } from "react";
+-import { Link } from "react-router-dom";
+-import { 
+-  Brain, Sparkles, BookOpen, ArrowRight, Cpu, Leaf, Zap, 
+-  TrendingUp, Users, Star, ChevronRight,
+-  Target, Rocket
+-} from "lucide-react";
+-
+-export default function HomePage() {
+-  const [scrolled, setScrolled] = useState(false);
+-
+-  useEffect(() => {
+-    window.addEventListener('scroll', () => {
+-      setScrolled(window.scrollY > 50);
+-    });
+-    return () => window.removeEventListener('scroll', () => {});
+-  }, []);
+-
+-  const features = [
+-    { title: "Generate Insights", desc: "Turn long documents into clear summaries instantly.", icon: Brain, color: "emerald", delay: 0.1 },
+-    { title: "Memorize Faster", desc: "Auto-create flashcards and boost retention.", icon: BookOpen, color: "teal", delay: 0.2 },
+-    { title: "Test Yourself", desc: "AI quizzes that adapt to your level.", icon: Sparkles, color: "green", delay: 0.3 }
+-  ];
+-
+-  const stats = [
+-    { value: "10k+", label: "Active Students", icon: Users, color: "emerald" },
+-    { value: "94%", label: "Retention Rate", icon: TrendingUp, color: "teal" },
+-    { value: "4.9", label: "User Rating", icon: Star, color: "green" }
+-  ];
+-
+-  return (
+-    <div className="min-h-screen bg-gradient-to-br from-emerald-50/40 via-white to-teal-50/30 text-slate-800 relative overflow-x-hidden">
+-
+-      {/* Animated Background Elements */}
+-      <div className="fixed inset-0 pointer-events-none">
+-        <div className="absolute w-[600px] h-[600px] bg-emerald-200/25 blur-[120px] rounded-full top-[-100px] left-[-100px] animate-float"></div>
+-        <div className="absolute w-[500px] h-[500px] bg-teal-200/20 blur-[120px] rounded-full bottom-[-100px] right-[-100px] animate-float-delayed"></div>
+-        <div className="absolute w-[400px] h-[400px] bg-green-200/15 blur-[100px] rounded-full top-[40%] left-[60%] animate-pulse-slow"></div>
+-        <div className="absolute w-[300px] h-[300px] bg-emerald-200/20 blur-[80px] rounded-full bottom-[20%] left-[10%] animate-float-slow"></div>
+-      </div>
+-
+-      {/* Navbar with scroll effect */}
+-      <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white/90 backdrop-blur-xl shadow-lg border-b border-emerald-100' : 'bg-white/40 backdrop-blur-md border-b border-emerald-100/30'}`}>
+-        <div className="flex items-center justify-between px-6 lg:px-10 py-4 lg:py-5 max-w-7xl mx-auto">
+-          <div className="flex items-center gap-2.5 group cursor-pointer">
+-            <div className="w-9 h-9 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-all duration-300">
+-              <Leaf className="text-white" size={18} />
+-            </div>
+-            <span className="text-xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+-              AI Assistant
+-            </span>
+-          </div>
+-          <div className="hidden md:flex gap-8 items-center">
+-            <Link to="/login" className="text-sm text-slate-600 hover:text-emerald-600 transition-colors">
+-              Login
+-            </Link>
+-            <Link
+-              to="/register"
+-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
+-            >
+-              Get Started
+-            </Link>
+-          </div>
+-        </div>
+-      </header>
+-
+-      {/* Hero Section */}
+-      <section className="relative pt-32 lg:pt-40 pb-20 px-6 lg:px-10">
+-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+-          <div className="animate-fade-up">
+-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/60 border border-emerald-200 mb-6 animate-pulse-gentle">
+-              <Zap size={14} className="text-emerald-600" />
+-              <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wide">AI-Powered Learning Platform</span>
+-            </div>
+-            <h1 className="text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6 text-slate-800">
+-              The Future of
+-              <br />
+-              <span className="bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-500 bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
+-                AI Learning
+-              </span>
+-            </h1>
+-            <p className="text-slate-500 mb-8 max-w-lg text-lg leading-relaxed">
+-              Your intelligent assistant to generate summaries, quizzes, and
+-              flashcards instantly. Built for speed, clarity, and productivity.
+-            </p>
+-            <div className="flex flex-wrap gap-4">
+-              <Link
+-                to="/register"
+-                className="flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold shadow-lg hover:shadow-emerald-200/50 hover:shadow-xl hover:scale-105 transition-all duration-300 group"
+-              >
+-                Get Started <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+-              </Link>
+-              <Link
+-                to="/login"
+-                className="px-7 py-3.5 rounded-xl border border-emerald-200 bg-white/50 backdrop-blur-sm hover:bg-white/80 hover:border-emerald-300 transition-all duration-300 font-medium"
+-              >
+-                Sign In
+-              </Link>
+-            </div>
+-          </div>
+-
+-          {/* Floating AI Card */}
+-          <div className="relative animate-fade-up" style={{animationDelay: '0.2s'}}>
+-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-200 to-teal-200 blur-2xl opacity-40 rounded-3xl animate-pulse-slow"></div>
+-            <div className="relative bg-white/80 backdrop-blur-2xl border border-emerald-100 p-8 rounded-3xl shadow-xl hover:scale-105 transition-all duration-500 hover:shadow-2xl">
+-              <h3 className="text-2xl font-bold mb-6 text-slate-800 flex items-center gap-2">
+-                <Cpu size={24} className="text-emerald-500" />
+-                AI Core Features
+-              </h3>
+-              <div className="space-y-5">
+-                {[
+-                  { icon: Brain, text: "AI Summaries", color: "emerald" },
+-                  { icon: BookOpen, text: "Smart Flashcards", color: "teal" },
+-                  { icon: Sparkles, text: "Interactive Quizzes", color: "green" }
+-                ].map((item, idx) => (
+-                  <div key={idx} className={`flex items-center gap-3 text-slate-600 hover:translate-x-2 transition-all duration-300 cursor-pointer group animate-fade-up`} style={{animationDelay: `${0.3 + idx * 0.1}s`}}>
+-                    <div className={`w-10 h-10 rounded-xl bg-${item.color}-100 flex items-center justify-center group-hover:scale-110 transition-transform`}>
+-                      <item.icon className={`text-${item.color}-500`} size={18} />
+-                    </div>
+-                    <span className="font-medium group-hover:text-emerald-600 transition-colors">{item.text}</span>
+-                  </div>
+-                ))}
+-              </div>
+-            </div>
+-          </div>
+-        </div>
+-      </section>
+-
+-      {/* Stats Section */}
+-      <section className="relative py-16 px-6 lg:px-10">
+-        <div className="max-w-6xl mx-auto">
+-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+-            {stats.map((stat, idx) => {
+-              const Icon = stat.icon;
+-              return (
+-                <div key={idx} className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-2xl border border-emerald-100 shadow-sm animate-fade-up hover:scale-105 transition-all duration-300" style={{animationDelay: `${idx * 0.1}s`}}>
+-                  <div className={`w-12 h-12 rounded-full bg-${stat.color}-100 flex items-center justify-center mx-auto mb-3`}>
+-                    <Icon className={`text-${stat.color}-500`} size={22} />
+-                  </div>
+-                  <div className="text-2xl font-bold text-slate-800">{stat.value}</div>
+-                  <div className="text-xs text-slate-400 mt-1">{stat.label}</div>
+-                </div>
+-              );
+-            })}
+-          </div>
+-        </div>
+-      </section>
+-
+-      {/* Features Grid */}
+-      <section className="relative py-20 px-6 lg:px-10">
+-        <div className="max-w-6xl mx-auto">
+-          <div className="text-center mb-14">
+-            <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider bg-emerald-100/50 px-4 py-1.5 rounded-full inline-block animate-fade-up">
+-              Powerful Features
+-            </span>
+-            <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-3 text-slate-800 animate-fade-up" style={{animationDelay: '0.1s'}}>
+-              Experience the Power of AI
+-            </h2>
+-            <p className="text-slate-500 text-lg max-w-2xl mx-auto animate-fade-up" style={{animationDelay: '0.2s'}}>
+-              Everything you need to study smarter, not harder
+-            </p>
+-          </div>
+-
+-          <div className="grid md:grid-cols-3 gap-8">
+-            {features.map((feature, idx) => {
+-              const Icon = feature.icon;
+-              const color = feature.color;
+-              return (
+-                <div
+-                  key={idx}
+-                  className={`group bg-gradient-to-br from-${color}-50 to-${color}-100/40 backdrop-blur-sm border border-slate-100 p-8 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 animate-fade-up`}
+-                  style={{animationDelay: `${feature.delay}s`}}
+-                >
+-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br from-${color}-100 to-${color}-200 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300 group-hover:shadow-md`}>
+-                    <Icon className={`text-${color}-600`} size={28} />
+-                  </div>
+-                  <h3 className="text-xl font-bold mb-3 text-slate-800">{feature.title}</h3>
+-                  <p className="text-slate-500 text-sm leading-relaxed">{feature.desc}</p>
+-                  <div className="mt-5 flex items-center text-emerald-600 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-all duration-300">
+-                    Learn more <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" />
+-                  </div>
+-                </div>
+-              );
+-            })}
+-          </div>
+-        </div>
+-      </section>
+-
+-      {/* How It Works */}
+-      <section className="relative py-20 px-6 lg:px-10 bg-white/40">
+-        <div className="max-w-6xl mx-auto">
+-          <div className="text-center mb-14">
+-            <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider bg-emerald-100/50 px-4 py-1.5 rounded-full inline-block animate-fade-up">
+-              Simple Process
+-            </span>
+-            <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-3 text-slate-800 animate-fade-up" style={{animationDelay: '0.1s'}}>
+-              How It Works
+-            </h2>
+-            <p className="text-slate-500 text-lg max-w-2xl mx-auto animate-fade-up" style={{animationDelay: '0.2s'}}>
+-              Three simple steps to transform your learning experience
+-            </p>
+-          </div>
+-
+-          <div className="grid md:grid-cols-3 gap-10">
+-            {[
+-              { step: "01", title: "Upload Materials", desc: "Upload your PDFs, notes, or any study material", icon: Brain, color: "emerald" },
+-              { step: "02", title: "AI Processing", desc: "Our AI extracts key concepts and creates study aids", icon: Cpu, color: "teal" },
+-              { step: "03", title: "Start Learning", desc: "Study with flashcards, quizzes, and summaries", icon: Target, color: "green" }
+-            ].map((item, idx) => {
+-              const Icon = item.icon;
+-              return (
+-                <div key={idx} className="text-center group animate-fade-up" style={{animationDelay: `${0.3 + idx * 0.1}s`}}>
+-                  <div className="relative">
+-                    <div className={`w-20 h-20 mx-auto bg-gradient-to-br from-${item.color}-100 to-${item.color}-200 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-500 shadow-md`}>
+-                      <Icon className={`text-${item.color}-600`} size={32} />
+-                    </div>
+-                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-lg">
+-                      {item.step}
+-                    </div>
+-                  </div>
+-                  <h3 className="text-xl font-bold mb-2 text-slate-800">{item.title}</h3>
+-                  <p className="text-slate-500">{item.desc}</p>
+-                </div>
+-              );
+-            })}
+-          </div>
+-        </div>
+-      </section>
+-
+-      {/* Dashboard Preview */}
+-      <section className="relative py-20 px-6 lg:px-10 bg-gradient-to-br from-slate-800 via-slate-700 to-teal-800 mx-6 lg:mx-10 rounded-3xl my-10">
+-        <div className="max-w-6xl mx-auto">
+-          <div className="text-center mb-12">
+-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3 animate-fade-up">
+-              Beautiful Dashboard
+-            </h2>
+-            <p className="text-slate-300 text-lg animate-fade-up" style={{animationDelay: '0.1s'}}>
+-              See your progress at a glance
+-            </p>
+-          </div>
+-          <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 border border-white/20 animate-fade-up" style={{animationDelay: '0.2s'}}>
+-            <div className="bg-white rounded-xl overflow-hidden">
+-              <div className="bg-slate-50 px-5 py-3 border-b border-slate-100 flex items-center gap-2">
+-                <div className="w-3 h-3 rounded-full bg-emerald-400" />
+-                <div className="w-3 h-3 rounded-full bg-amber-400" />
+-                <div className="w-3 h-3 rounded-full bg-rose-400" />
+-                <span className="text-xs text-slate-400 ml-2">dashboard.ailearning.com</span>
+-              </div>
+-              <div className="p-6">
+-                <div className="grid md:grid-cols-2 gap-6">
+-                  <div className="space-y-4">
+-                    <div className="flex justify-between items-center">
+-                      <h4 className="font-semibold text-slate-700">Recent Activity</h4>
+-                      <span className="text-xs text-emerald-600">View all</span>
+-                    </div>
+-                    {[1,2,3].map((i) => (
+-                      <div key={i} className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+-                        <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+-                          <BookOpen size={14} className="text-emerald-600" />
+-                        </div>
+-                        <div className="flex-1">
+-                          <div className="h-2 w-32 bg-slate-200 rounded" />
+-                          <div className="h-1.5 w-24 bg-slate-100 rounded mt-2" />
+-                        </div>
+-                        <ChevronRight size={16} className="text-slate-300" />
+-                      </div>
+-                    ))}
+-                  </div>
+-                  <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-5">
+-                    <div className="flex justify-between items-center mb-4">
+-                      <span className="text-sm font-semibold text-emerald-700">AI Study Plan</span>
+-                      <Sparkles size={16} className="text-emerald-500" />
+-                    </div>
+-                    <div className="mb-3">
+-                      <div className="flex justify-between text-sm mb-1">
+-                        <span className="text-slate-600">Weekly Progress</span>
+-                        <span className="font-medium text-emerald-600">85%</span>
+-                      </div>
+-                      <div className="h-2 bg-emerald-200 rounded-full overflow-hidden">
+-                        <div className="h-full w-[85%] bg-emerald-500 rounded-full animate-shimmer" />
+-                      </div>
+-                    </div>
+-                    <div className="flex gap-2 mt-4">
+-                      <div className="flex-1 text-center py-2 bg-white rounded-lg text-sm font-medium text-slate-700">Flashcards</div>
+-                      <div className="flex-1 text-center py-2 bg-emerald-600 rounded-lg text-sm font-medium text-white">Quiz</div>
+-                    </div>
+-                  </div>
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-        </div>
+-      </section>
+-
+-      {/* Final CTA */}
+-      <section className="relative py-20 px-6 lg:px-10">
+-        <div className="max-w-4xl mx-auto text-center">
+-          <div className="bg-gradient-to-r from-emerald-500 to-teal-500 rounded-3xl p-12 shadow-2xl animate-fade-up">
+-            <Rocket size={48} className="text-white mx-auto mb-4" />
+-            <h2 className="text-4xl font-bold mb-4 text-white">
+-              Ready to Upgrade Your Learning?
+-            </h2>
+-            <p className="text-emerald-50 mb-8 text-lg">
+-              Join the next generation of AI-powered students.
+-            </p>
+-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+-              <Link
+-                to="/register"
+-                className="px-10 py-4 rounded-xl bg-white text-emerald-600 font-bold shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300"
+-              >
+-                Start Now — It's Free
+-              </Link>
+-              <Link
+-                to="/login"
+-                className="px-10 py-4 rounded-xl bg-emerald-600/30 backdrop-blur-sm border border-white/30 text-white font-semibold hover:bg-emerald-600/50 transition-all duration-300"
+-              >
+-                Sign In
+-              </Link>
+-            </div>
+-            <p className="text-emerald-100 text-sm mt-6">No credit card required • Free forever tier</p>
+-          </div>
+-        </div>
+-      </section>
+-
+-      {/* Footer - Simplified */}
+-      <footer className="relative py-8 px-6 lg:px-10 border-t border-emerald-100 bg-white/40">
+-        <div className="max-w-6xl mx-auto">
+-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+-            <div className="flex items-center gap-2">
+-              <Leaf className="text-emerald-500" size={18} />
+-              <span className="font-bold text-slate-800">AI Assistant</span>
+-            </div>
+-            <p className="text-sm text-slate-400">
+-              © {new Date().getFullYear()} AI Assistant — Learn smarter with artificial intelligence
+-            </p>
+-            <div className="flex gap-6">
+-              <Link to="/login" className="text-xs text-slate-400 hover:text-emerald-600 transition">Sign In</Link>
+-              <Link to="/register" className="text-xs text-slate-400 hover:text-emerald-600 transition">Get Started</Link>
+-            </div>
+-          </div>
+-        </div>
+-      </footer>
+-
+-      <style>{`
+-        @keyframes fade-up {
+-          from { opacity: 0; transform: translateY(30px); }
+-          to { opacity: 1; transform: translateY(0); }
+-        }
+-        @keyframes float {
+-          0%, 100% { transform: translateY(0px) translateX(0px); }
+-          50% { transform: translateY(-20px) translateX(10px); }
+-        }
+-        @keyframes float-delayed {
+-          0%, 100% { transform: translateY(0px) translateX(0px); }
+-          50% { transform: translateY(20px) translateX(-10px); }
+-        }
+-        @keyframes float-slow {
+-          0%, 100% { transform: translateY(0px); }
+-          50% { transform: translateY(-15px); }
+-        }
+-        @keyframes pulse-slow {
+-          0%, 100% { opacity: 0.3; transform: scale(1); }
+-          50% { opacity: 0.5; transform: scale(1.05); }
+-        }
+-        @keyframes pulse-gentle {
+-          0%, 100% { opacity: 1; }
+-          50% { opacity: 0.7; }
+-        }
+-        @keyframes gradient {
+-          0% { background-position: 0% 50%; }
+-          50% { background-position: 100% 50%; }
+-          100% { background-position: 0% 50%; }
+-        }
+-        @keyframes shimmer {
+-          0% { transform: translateX(-100%); }
+-          100% { transform: translateX(100%); }
+-        }
+-        .animate-fade-up { animation: fade-up 0.6s ease-out forwards; opacity: 0; }
+-        .animate-float { animation: float 8s ease-in-out infinite; }
+-        .animate-float-delayed { animation: float-delayed 10s ease-in-out infinite; }
+-        .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+-        .animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+-        .animate-pulse-gentle { animation: pulse-gentle 2s ease-in-out infinite; }
+-        .animate-gradient { animation: gradient 3s ease infinite; background-size: 200% auto; }
+-        .animate-shimmer { position: relative; overflow: hidden; }
+-        .animate-shimmer::after {
+-          content: '';
+-          position: absolute;
+-          top: 0;
+-          left: 0;
+-          width: 100%;
+-          height: 100%;
+-          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+-          animation: shimmer 2s infinite;
+-        }
+-      `}</style>
+-    </div>
+-  );
+-}
