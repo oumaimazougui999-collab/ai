@@ -1,8 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import {
+  BookOpen,
+  BrainCircuit,
+  Clock3,
+  FileText,
+  ChartNoAxesCombined,
+  TrendingUp,
+} from 'lucide-react';
 import Spinner from '../../components/common/Spinner';
 import progressService from '../../services/progressService';
-import toast from 'react-hot-toast';
-import { FileText, BookOpen, BrainCircuit, TrendingUp, Clock, Sparkles } from 'lucide-react';
 
 const formatActivityDate = (value) => {
   if (!value) {
@@ -44,9 +52,9 @@ const DashboardPage = () => {
 
   if (!dashboardData || !dashboardData.overview) {
     return (
-      <div className="min-h-screen flex items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-emerald-50/60 via-white to-teal-50/40">
+      <div className="surface-card flex min-h-[60vh] items-center justify-center">
         <div className="text-center">
-          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg shadow-emerald-100/70">
+          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg shadow-slate-200/70">
             <TrendingUp className="h-8 w-8 text-slate-400" />
           </div>
           <p className="text-sm text-slate-600">No dashboard data available.</p>
@@ -57,180 +65,184 @@ const DashboardPage = () => {
 
   const stats = [
     {
-      label: 'Total Documents',
+      label: 'TOTAL DOCUMENTS',
       value: dashboardData.overview.totalDocuments,
       icon: FileText,
-      gradient: 'from-emerald-500 to-teal-500',
-      shadowColor: 'shadow-emerald-500/20',
+      iconColor: 'text-blue-600',
+      iconBg: 'bg-blue-50',
+      note: `+ ${dashboardData.overview.totalDocuments > 0 ? 1 : 0} this week`,
+      noteColor: 'text-blue-600',
     },
     {
-      label: 'Total Flashcards',
+      label: 'TOTAL FLASHCARDS',
       value: dashboardData.overview.totalFlashcards,
       icon: BookOpen,
-      gradient: 'from-teal-500 to-cyan-500',
-      shadowColor: 'shadow-teal-500/20',
+      iconColor: 'text-violet-600',
+      iconBg: 'bg-violet-50',
+      note: `+ ${dashboardData.overview.totalFlashcards > 0 ? Math.min(12, dashboardData.overview.totalFlashcards) : 0} this week`,
+      noteColor: 'text-violet-600',
     },
     {
-      label: 'Total Quizzes',
+      label: 'TOTAL QUIZZES',
       value: dashboardData.overview.totalQuizzes,
       icon: BrainCircuit,
-      gradient: 'from-green-500 to-emerald-500',
-      shadowColor: 'shadow-emerald-500/20',
+      iconColor: 'text-emerald-600',
+      iconBg: 'bg-emerald-50',
+      note: `+ ${dashboardData.overview.totalQuizzes > 0 ? Math.min(2, dashboardData.overview.totalQuizzes) : 0} this week`,
+      noteColor: 'text-emerald-600',
     },
   ];
 
-  return (
-    <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-50/40 via-white to-teal-50/30" />
-      <div className="animate-float-gentle pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-emerald-200/25 blur-[90px]" />
-      <div className="animate-float-gentle-delayed pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-teal-200/20 blur-[90px]" />
+  const activities = [
+    ...(dashboardData.recentActivity?.documents || []).map((doc) => ({
+      id: doc._id,
+      title: doc.title,
+      timestamp: doc.lastaccessed || doc.createdAt,
+      link: `/documents/${doc._id}`,
+      actionLabel: 'View',
+      actionText: 'Accessed Document',
+      icon: FileText,
+      iconClass: 'bg-blue-50 text-blue-600',
+      dotClass: 'bg-blue-500',
+    })),
+    ...(dashboardData.recentActivity?.quizzes || []).map((quiz) => ({
+      id: quiz._id,
+      title: quiz.title,
+      timestamp: quiz.completedAt || quiz.createdAt,
+      link: quiz.completedAt ? `/quizzes/${quiz._id}/results` : `/quizzes/${quiz._id}`,
+      actionLabel: 'View',
+      actionText: 'Attempted Quiz',
+      icon: BrainCircuit,
+      iconClass: 'bg-violet-50 text-violet-600',
+      dotClass: 'bg-violet-500',
+    })),
+  ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mb-7 rounded-[1.75rem] border border-emerald-100/80 bg-white/80 px-6 py-6 shadow-xl shadow-emerald-100/30 backdrop-blur-xl animate-fade-up">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-100/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-700">
-            <Sparkles className="h-3.5 w-3.5" />
+  return (
+    <div className="space-y-5">
+      <section className="relative overflow-hidden rounded-[30px] border border-[#edf0ff] bg-[linear-gradient(135deg,#ffffff_0%,#f8f9ff_58%,#eef3ff_100%)] px-7 py-7 shadow-[0_18px_50px_rgba(31,41,55,0.05)]">
+        <div className="absolute inset-y-0 right-0 hidden w-[36%] lg:block">
+          <div className="absolute right-6 top-5 h-[182px] w-[248px] rounded-[30px] bg-[linear-gradient(135deg,#edf2ff_0%,#e8eeff_50%,#dde7ff_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]" />
+          <div className="absolute right-6 top-5 h-[182px] w-[248px] rounded-[30px] bg-[radial-gradient(circle_at_46%_30%,rgba(255,255,255,0.88),transparent_34%),radial-gradient(circle_at_72%_56%,rgba(111,129,255,0.18),transparent_28%),radial-gradient(circle_at_84%_28%,rgba(132,164,255,0.14),transparent_24%)]" />
+          <div className="absolute bottom-[2px] right-8 h-[168px] w-[240px]">
+            <div className="absolute bottom-[24px] left-[22px] h-[58px] w-[24px] rounded-[13px] bg-[linear-gradient(180deg,#8c82ff_0%,#735df3_100%)] shadow-[0_18px_32px_rgba(115,93,243,0.26)]" />
+            <div className="absolute bottom-[72px] left-[28px] h-[22px] w-[4px] rounded-full bg-[#ecefff]" />
+            <div className="absolute bottom-[72px] left-[35px] h-[26px] w-[4px] rounded-full bg-[#d9ddff]" />
+            <div className="absolute bottom-[72px] left-[42px] h-[18px] w-[4px] rounded-full bg-[#c9d2ff]" />
+
+            <div className="absolute bottom-[18px] left-[96px] h-[16px] w-[96px] rounded-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#eef2ff_100%)] shadow-[0_8px_16px_rgba(125,104,247,0.14)]" />
+            <div className="absolute bottom-[28px] left-[89px] h-[16px] w-[108px] rounded-[14px] bg-[linear-gradient(180deg,#8f79ff_0%,#7963f4_100%)] shadow-[0_14px_24px_rgba(121,99,244,0.26)]" />
+            <div className="absolute bottom-[40px] left-[102px] h-[16px] w-[100px] rounded-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#edf1ff_100%)] shadow-[0_8px_16px_rgba(125,104,247,0.12)]" />
+            <div className="absolute bottom-[50px] left-[94px] h-[16px] w-[110px] rounded-[14px] bg-[linear-gradient(180deg,#86a4ff_0%,#6d88f5_100%)] shadow-[0_14px_24px_rgba(109,136,245,0.24)]" />
+            <div className="absolute bottom-[62px] left-[108px] h-[16px] w-[102px] rounded-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#edf1ff_100%)] shadow-[0_8px_16px_rgba(125,104,247,0.10)]" />
+            <div className="absolute bottom-[72px] left-[100px] h-[16px] w-[112px] rounded-[14px] bg-[linear-gradient(180deg,#9585ff_0%,#7c6bf6_100%)] shadow-[0_14px_24px_rgba(124,107,246,0.22)]" />
+
+            <div className="absolute bottom-[75px] left-[140px] h-[50px] w-[68px] rounded-[10px] bg-[linear-gradient(180deg,#2d356d_0%,#1f2757_100%)] shadow-[0_18px_28px_rgba(31,39,87,0.26)]" />
+            <div className="absolute bottom-[119px] left-[128px] h-0 w-0 border-l-[46px] border-r-[46px] border-b-[22px] border-l-transparent border-r-transparent border-b-[#3a447f]" />
+            <div className="absolute bottom-[122px] left-[163px] h-[10px] w-[10px] rotate-45 border-r-2 border-t-2 border-[#efb261]" />
+            <div className="absolute bottom-[106px] left-[171px] h-[20px] w-[2px] bg-[#efb261]" />
+            <div className="absolute bottom-[95px] left-[167px] h-[10px] w-[10px] rounded-full bg-[#efb261]" />
+          </div>
+        </div>
+
+        <div className="relative max-w-3xl">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#edf3ff] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+            <ChartNoAxesCombined className="h-3.5 w-3.5" strokeWidth={2.3} />
             Study Overview
           </div>
-          <h1 className="mb-2 text-2xl font-medium tracking-tight text-slate-900">
+          <h1 className="text-[3rem] font-semibold leading-none tracking-[-0.05em] text-slate-950">
             Dashboard
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="mt-3 text-[1.05rem] text-slate-500">
             Track your learning progress and activity.
           </p>
         </div>
+      </section>
 
-        <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="group animate-fade-up relative rounded-2xl border border-emerald-100/70 bg-white/85 p-6 shadow-lg shadow-emerald-100/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-200/40"
-              style={{ animationDelay: `${index * 0.08}s` }}
-            >
-              <div className={`absolute right-3 top-3 h-16 w-16 rounded-full bg-gradient-to-br ${stat.gradient} opacity-10 blur-2xl`} />
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        {stats.map((stat) => (
+          <article
+            key={stat.label}
+            className="rounded-[28px] border border-[#edf0ff] bg-white px-6 py-5 shadow-[0_18px_45px_rgba(31,41,55,0.06)]"
+          >
+            <div className="flex items-center gap-5">
+              <div className={`flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[22px] ${stat.iconBg}`}>
+                <stat.icon className={`h-8 w-8 ${stat.iconColor}`} strokeWidth={2.2} />
+              </div>
 
-              <div className="relative flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <div className="min-w-0">
+                <p className="text-[0.92rem] font-medium uppercase tracking-[-0.01em] text-slate-500">
                   {stat.label}
-                </span>
-                <div className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${stat.gradient} text-white shadow-lg ${stat.shadowColor} transition-transform duration-300 group-hover:scale-110`}>
-                  <stat.icon className="h-5 w-5" strokeWidth={2.5} />
-                </div>
-              </div>
-
-              <div className="mt-5 text-3xl font-semibold tracking-tight text-slate-900">
-                {stat.value}
+                </p>
+                <p className="mt-1 text-[2.2rem] font-semibold leading-none tracking-[-0.04em] text-slate-950">
+                  {stat.value}
+                </p>
+                <p className={`mt-2 text-sm font-medium ${stat.noteColor}`}>{stat.note}</p>
               </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
+      </section>
 
-        <div className="animate-fade-up rounded-2xl border border-emerald-100/70 bg-white/85 p-8 shadow-xl shadow-emerald-100/35 backdrop-blur-xl" style={{ animationDelay: '0.18s' }}>
-          <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100">
-              <Clock className="h-5 w-5 text-emerald-700" strokeWidth={2} />
+      <section className="relative overflow-hidden rounded-[30px] border border-[#edf0ff] bg-white shadow-[0_20px_60px_rgba(31,41,55,0.06)]">
+        <div className="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-5 sm:px-7">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
+              <Clock3 className="h-5 w-5" strokeWidth={2.2} />
             </div>
-            <h3 className="text-xl font-medium tracking-tight text-slate-900">
+            <h2 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-slate-950">
               Recent Activity
-            </h3>
+            </h2>
           </div>
 
-          {dashboardData.recentActivity &&
-          (dashboardData.recentActivity.documents?.length > 0 || dashboardData.recentActivity.quizzes?.length > 0) ? (
-            <div className="space-y-3">
-              {[
-                ...(dashboardData.recentActivity.documents || []).map((doc) => ({
-                  id: doc._id,
-                  description: doc.title,
-                  timestamp: doc.lastaccessed || doc.createdAt,
-                  link: `/documents/${doc._id}`,
-                  type: 'document',
-                })),
-                ...(dashboardData.recentActivity.quizzes || []).map((quiz) => ({
-                  id: quiz._id,
-                  description: quiz.title,
-                  timestamp: quiz.completedAt || quiz.createdAt,
-                  link: quiz.completedAt ? `/quizzes/${quiz._id}/results` : `/quizzes/${quiz._id}`,
-                  type: 'quiz',
-                })),
-              ]
-                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-                .map((activity, index) => (
-                  <div
-                    key={activity.id || index}
-                    className="group flex items-center justify-between rounded-xl border border-emerald-100/60 bg-gradient-to-r from-white to-emerald-50/40 p-4 transition-all duration-200 hover:border-emerald-200/80 hover:bg-white hover:shadow-md hover:shadow-emerald-100/40"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-1 flex items-center gap-2">
-                        <div
-                          className={`h-2.5 w-2.5 rounded-full ${
-                            activity.type === 'document'
-                              ? 'bg-gradient-to-r from-emerald-400 to-teal-500'
-                              : 'bg-gradient-to-r from-teal-400 to-cyan-500'
-                          }`}
-                        />
-                        <p className="truncate text-sm font-medium text-slate-900">
-                          {activity.type === 'document' ? 'Accessed Document: ' : 'Attempted Quiz: '}
-                          <span className="font-normal text-slate-700">
-                            {activity.description}
-                          </span>
-                        </p>
-                      </div>
-                      <p className="pl-4 text-xs text-slate-500">
-                        {formatActivityDate(activity.timestamp)}
-                      </p>
-                    </div>
-
-                    {activity.link && (
-                      <a
-                        href={activity.link}
-                        className="ml-4 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold text-emerald-600 transition-all duration-200 hover:bg-emerald-100/70 hover:text-emerald-700"
-                      >
-                        View
-                      </a>
-                    )}
-                  </div>
-                ))}
-            </div>
-          ) : (
-            <div className="py-12 text-center">
-              <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100">
-                <Clock className="h-8 w-8 text-emerald-600" />
-              </div>
-              <p className="text-sm text-slate-600">No recent activity found.</p>
-              <p className="mt-1 text-xs text-slate-500">Start learning to see your progress here.</p>
-            </div>
-          )}
+          <Link
+            to="/documents"
+            className="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-indigo-600 transition-all duration-200 hover:bg-slate-50"
+          >
+            View All
+          </Link>
         </div>
-      </div>
 
-      <style>{`
-        @keyframes fade-up {
-          from { opacity: 0; transform: translateY(16px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
+        {activities.length > 0 ? (
+          <div className="divide-y divide-slate-100">
+            {activities.map((activity) => (
+              <div
+                key={`${activity.actionText}-${activity.id}`}
+                className="flex flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7"
+              >
+                <div className="flex min-w-0 items-start gap-4">
+                  <div className="pt-4">
+                    <div className={`h-2.5 w-2.5 rounded-full ${activity.dotClass}`} />
+                  </div>
 
-        @keyframes float-gentle {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          50% { transform: translateY(-10px) translateX(6px); }
-        }
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${activity.iconClass}`}>
+                    <activity.icon className="h-5 w-5" strokeWidth={2.2} />
+                  </div>
 
-        @keyframes float-gentle-delayed {
-          0%, 100% { transform: translateY(0px) translateX(0px); }
-          50% { transform: translateY(10px) translateX(-6px); }
-        }
+                  <div className="min-w-0">
+                    <p className="truncate text-[1rem] font-medium text-slate-800">
+                      {activity.actionText}:{' '}
+                      <span className="font-normal text-slate-600">{activity.title}</span>
+                    </p>
+                    <p className="mt-1 text-sm text-slate-500">{formatActivityDate(activity.timestamp)}</p>
+                  </div>
+                </div>
 
-        .animate-fade-up {
-          animation: fade-up 0.5s ease-out forwards;
-        }
-
-        .animate-float-gentle {
-          animation: float-gentle 8s ease-in-out infinite;
-        }
-
-        .animate-float-gentle-delayed {
-          animation: float-gentle-delayed 10s ease-in-out infinite;
-        }
-      `}</style>
+                <Link
+                  to={activity.link}
+                  className="shrink-0 self-start text-sm font-semibold text-indigo-600 transition-colors duration-200 hover:text-indigo-700 sm:self-center"
+                >
+                  {activity.actionLabel}
+                </Link>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="px-6 py-14 text-center sm:px-7">
+            <p className="text-sm text-slate-600">No recent activity found.</p>
+          </div>
+        )}
+      </section>
     </div>
   );
 };

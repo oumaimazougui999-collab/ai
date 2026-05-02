@@ -1,15 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  BookOpen,
-  BrainCircuit,
-  ChartNoAxesColumn,
-  FileText,
-  Sparkles,
-  Target,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowLeft, Target, FileText, ChevronRight, Send, MessageSquareText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import adminService from '../../services/adminService';
 import Spinner from '../../components/common/Spinner';
@@ -26,94 +17,24 @@ const getUserInitials = (username = '') =>
     .slice(0, 2)
     .toUpperCase() || 'U';
 
-const formatDate = (value) => {
-  if (!value) {
-    return 'No date available';
-  }
-
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    return 'No date available';
-  }
-
-  return parsed.toLocaleDateString();
-};
-
-const buildLinePath = (points, width, height, padding) => {
-  if (!points.length) {
-    return '';
-  }
-
-  const maxValue = Math.max(...points.map((point) => point.value), 100);
-  const innerWidth = width - padding * 2;
-  const innerHeight = height - padding * 2;
-
-  return points
-    .map((point, index) => {
-      const x = padding + (points.length === 1 ? innerWidth / 2 : (index / (points.length - 1)) * innerWidth);
-      const y = height - padding - (point.value / maxValue) * innerHeight;
-      return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
-    })
-    .join(' ');
-};
-
-const buildAreaPath = (points, width, height, padding) => {
-  const linePath = buildLinePath(points, width, height, padding);
-
-  if (!linePath) {
-    return '';
-  }
-
-  const innerWidth = width - padding * 2;
-  const startX = padding;
-  const endX = padding + (points.length === 1 ? innerWidth / 2 : innerWidth);
-  const baselineY = height - padding;
-
-  return `${linePath} L ${endX} ${baselineY} L ${startX} ${baselineY} Z`;
-};
-
 const describeScore = (value) => {
-  if (value >= 80) {
-    return 'Excellent';
-  }
-
-  if (value >= 60) {
-    return 'Good';
-  }
-
-  if (value >= 40) {
-    return 'Needs work';
-  }
-
+  if (value >= 80) return 'Excellent';
+  if (value >= 60) return 'Good';
+  if (value >= 40) return 'Needs work';
   return 'Low';
 };
 
 const getScoreAccent = (value) => {
   if (value >= 80) {
-    return {
-      badge: 'bg-emerald-500/15 text-emerald-200',
-      rail: 'from-emerald-400 via-teal-300 to-cyan-300',
-    };
+    return { badge: 'border border-violet-200 bg-violet-100/80 text-violet-700', rail: 'from-violet-500 via-fuchsia-400 to-indigo-400' };
   }
-
   if (value >= 60) {
-    return {
-      badge: 'bg-cyan-500/15 text-cyan-100',
-      rail: 'from-cyan-400 via-sky-300 to-blue-300',
-    };
+    return { badge: 'border border-fuchsia-200 bg-fuchsia-100/80 text-fuchsia-700', rail: 'from-fuchsia-500 via-violet-400 to-indigo-400' };
   }
-
   if (value >= 40) {
-    return {
-      badge: 'bg-amber-500/15 text-amber-100',
-      rail: 'from-amber-400 via-orange-300 to-yellow-300',
-    };
+    return { badge: 'border border-purple-200 bg-purple-100/80 text-purple-700', rail: 'from-purple-500 via-violet-400 to-fuchsia-400' };
   }
-
-  return {
-    badge: 'bg-rose-500/15 text-rose-100',
-    rail: 'from-rose-400 via-orange-300 to-amber-300',
-  };
+  return { badge: 'border border-indigo-200 bg-indigo-100/80 text-indigo-700', rail: 'from-indigo-500 via-violet-400 to-fuchsia-400' };
 };
 
 const AdminUserProgressPage = () => {
@@ -121,6 +42,11 @@ const AdminUserProgressPage = () => {
   const { id } = useParams();
   const [loading, setLoading] = useState(true);
   const [userDetails, setUserDetails] = useState(null);
+  const [selectedDocIndex, setSelectedDocIndex] = useState(0);
+  const [feedbackForm, setFeedbackForm] = useState({
+    message: '',
+  });
+  const [sendingFeedback, setSendingFeedback] = useState(false);
 
   useEffect(() => {
     const fetchUserDetails = async () => {
@@ -137,42 +63,42 @@ const AdminUserProgressPage = () => {
     fetchUserDetails();
   }, [id]);
 
-  const quizChart = useMemo(() => {
-    const points = userDetails?.learning?.charts?.quizTrend || [];
-    const width = 640;
-    const height = 250;
-    const padding = 32;
-    const maxValue = Math.max(...points.map((point) => point.value), 100);
+  const handleFeedbackChange = (event) => {
+    const { name, value } = event.target;
+    setFeedbackForm((current) => ({
+      ...current,
+      [name]: value,
+    }));
+  };
 
-    return {
-      width,
-      height,
-      padding,
-      maxValue,
-      path: buildLinePath(points, width, height, padding),
-      areaPath: buildAreaPath(points, width, height, padding),
-      points,
-    };
-  }, [userDetails]);
+  const handleSendFeedback = async (event) => {
+    event.preventDefault();
 
-  const flashcardChart = useMemo(() => {
-    const items = userDetails?.learning?.charts?.flashcardBreakdown || [];
-    const total = Math.max(items.reduce((sum, item) => sum + item.value, 0), 1);
-    let start = 0;
+    if (!feedbackForm.message.trim()) {
+      toast.error('Please write feedback before sending.');
+      return;
+    }
 
-    const segments = items.map((item) => {
-      const portion = item.value / total;
-      const degrees = portion * 360;
-      const segment = { ...item, start, end: start + degrees };
-      start += degrees;
-      return segment;
-    });
+    try {
+      setSendingFeedback(true);
+      const response = await adminService.sendUserFeedback(id, {
+        subject: 'Feedback on your learning progress',
+        message: feedbackForm.message,
+      });
 
-    return { items, segments, total };
-  }, [userDetails]);
+      toast.success(response?.message || 'Feedback email sent.');
+      setFeedbackForm(() => ({
+        message: '',
+      }));
+    } catch (error) {
+      toast.error(error?.error || error?.message || 'Failed to send feedback email.');
+    } finally {
+      setSendingFeedback(false);
+    }
+  };
 
   if (loading) {
-    return <Spinner />;
+    return <Spinner size="lg" className="min-h-[60vh]" />;
   }
 
   const detailsUser = userDetails?.user;
@@ -186,365 +112,304 @@ const AdminUserProgressPage = () => {
     );
   }
 
-  const masteryScore = detailsLearning.overview.masteryScore ?? 0;
-  const averageScore = detailsLearning.overview.averageScore ?? 0;
-  const selfEvaluation = detailsLearning.overview.selfEvaluationPercentage ?? 0;
-  const masteryAccent = getScoreAccent(masteryScore);
-  const averageAccent = getScoreAccent(averageScore);
-  const selfEvaluationAccent = getScoreAccent(selfEvaluation);
-  const latestQuizScore = quizChart.points[quizChart.points.length - 1]?.value ?? 0;
-  const bestQuizScore = Math.max(...quizChart.points.map((point) => point.value), 0);
+  const documents = detailsLearning.documents;
+  const selectedDoc = documents.length > 0 ? documents[selectedDocIndex] : null;
+  const docScore = selectedDoc ? selectedDoc.progress ?? 0 : 0;
+  const progress = clampPercentage(docScore);
+  const docAccent = getScoreAccent(docScore);
+  const graphAccent = docScore >= 80
+      ? { stroke: '#7c3aed', glow: 'rgba(124,58,237,0.18)', areaStart: 'rgba(167,139,250,0.30)', areaEnd: 'rgba(196,181,253,0.06)', chip: 'bg-violet-50 text-violet-700 border-violet-200' }
+      : docScore >= 60
+        ? { stroke: '#8b5cf6', glow: 'rgba(139,92,246,0.18)', areaStart: 'rgba(196,181,253,0.28)', areaEnd: 'rgba(221,214,254,0.06)', chip: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200' }
+        : docScore >= 40
+          ? { stroke: '#9333ea', glow: 'rgba(147,51,234,0.18)', areaStart: 'rgba(216,180,254,0.28)', areaEnd: 'rgba(233,213,255,0.06)', chip: 'bg-purple-50 text-purple-700 border-purple-200' }
+          : { stroke: '#6366f1', glow: 'rgba(99,102,241,0.18)', areaStart: 'rgba(199,210,254,0.28)', areaEnd: 'rgba(224,231,255,0.06)', chip: 'bg-indigo-50 text-indigo-700 border-indigo-200' };
+
+  const graphHeight = 360;
+  const progressY = graphHeight - (progress / 100) * 260 - 28;
+  const graphLinePath = `M 36 ${graphHeight - 28} C 160 ${graphHeight - 28}, 240 ${progressY + 42}, 360 ${progressY + 18} S 560 ${progressY - 10}, 684 ${progressY}`;
+  const graphAreaPath = `${graphLinePath} L 684 ${graphHeight - 28} L 36 ${graphHeight - 28} Z`;
 
   return (
-    <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-[2rem] border border-slate-200/70 bg-[linear-gradient(135deg,rgba(15,23,42,1),rgba(17,24,39,0.98),rgba(13,148,136,0.92))] p-7 text-white shadow-2xl shadow-slate-300/30">
-        <div className="absolute -left-10 top-10 h-40 w-40 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
+    <div className="space-y-6">
+      <section className="relative overflow-hidden rounded-[2rem] border border-violet-100/80 bg-[linear-gradient(135deg,#e8efff_0%,#e3e8ff_34%,#ebe4ff_70%,#f5defd_100%)] p-7 text-slate-900 shadow-xl shadow-violet-100/60">
+        <div className="absolute -left-10 top-10 h-40 w-40 rounded-full bg-indigo-200/30 blur-3xl" />
+        <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-fuchsia-200/30 blur-3xl" />
 
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div className="flex items-center gap-4">
             {detailsUser.profileImage ? (
               <img src={detailsUser.profileImage} alt={detailsUser.username} className="h-16 w-16 rounded-2xl object-cover ring-2 ring-white/10" />
             ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-xl font-semibold">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 text-xl font-semibold text-slate-900 shadow-sm">
                 {getUserInitials(detailsUser.username)}
               </div>
             )}
 
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-200">
-                <Sparkles className="h-3.5 w-3.5" />
-                Progress Overview
-              </div>
-              <h1 className="mt-3 text-3xl font-semibold tracking-tight">{detailsUser.username}</h1>
-              <p className="mt-2 max-w-2xl text-sm text-slate-300">
-                Progress summary based on quiz completion, flashcard confidence, and learning activity.
-              </p>
+              <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{detailsUser.username}</h1>
+              <p className="text-sm text-slate-500">{detailsUser.email}</p>
             </div>
           </div>
 
-          <Button variant="outline" onClick={() => navigate('/admin')} className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-white/30">
+          <Button variant="outline" onClick={() => navigate('/admin')} className="border-violet-200 bg-white/80 text-slate-700 hover:bg-white hover:border-violet-300">
             <ArrowLeft className="h-4 w-4" />
             Back To Admin
           </Button>
         </div>
-
-        <div className="relative mt-7 grid gap-4 md:grid-cols-3">
-          <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2 text-emerald-200">
-                <Target className="h-4 w-4" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em]">Mastery Score</span>
-              </div>
-              <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${masteryAccent.badge}`}>
-                {describeScore(masteryScore)}
-              </span>
-            </div>
-            <p className="mt-4 text-4xl font-semibold">{masteryScore}%</p>
-            <p className="mt-2 text-sm text-slate-300">Overall learning level based on quizzes and flashcards.</p>
-            <div className="mt-5">
-              <div className="h-2 rounded-full bg-white/10">
-                <div
-                  className={`h-full rounded-full bg-gradient-to-r ${masteryAccent.rail}`}
-                  style={{ width: `${clampPercentage(masteryScore)}%` }}
-                />
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-400">
-                <span>0</span>
-                <span>Target 100</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2 text-cyan-200">
-                <BrainCircuit className="h-4 w-4" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em]">Quiz Average</span>
-              </div>
-              <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${averageAccent.badge}`}>
-                Stable
-              </span>
-            </div>
-            <p className="mt-4 text-4xl font-semibold">{averageScore}%</p>
-            <p className="mt-2 text-sm text-slate-300">{detailsLearning.overview.completedQuizzes} completed quizzes</p>
-            <div className="mt-5">
-              <div className="h-2 rounded-full bg-white/10">
-                <div
-                  className={`h-full rounded-full bg-gradient-to-r ${averageAccent.rail}`}
-                  style={{ width: `${clampPercentage(averageScore)}%` }}
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between text-xs text-slate-300">
-                <span>Recent performance</span>
-                <span>{Math.max(quizChart.points.length, detailsLearning.overview.completedQuizzes)} tracked</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-5 backdrop-blur">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2 text-emerald-200">
-                <BookOpen className="h-4 w-4" />
-                <span className="text-xs font-semibold uppercase tracking-[0.2em]">Flashcard Confidence</span>
-              </div>
-              <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${selfEvaluationAccent.badge}`}>
-                Self review
-              </span>
-            </div>
-            <p className="mt-4 text-4xl font-semibold">{selfEvaluation}%</p>
-            <p className="mt-2 text-sm text-slate-300">{detailsLearning.overview.selfEvaluatedFlashcards} reviewed cards</p>
-            <div className="mt-5">
-              <div className="h-2 rounded-full bg-white/10">
-                <div
-                  className={`h-full rounded-full bg-gradient-to-r ${selfEvaluationAccent.rail}`}
-                  style={{ width: `${clampPercentage(selfEvaluation)}%` }}
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between text-xs text-slate-300">
-                <span>Confidence level</span>
-                <span>{detailsLearning.overview.totalFlashcards} total cards</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="rounded-[2rem] border border-slate-200/70 bg-white p-6 shadow-xl shadow-slate-200/40">
-          <div className="mb-5 flex items-center justify-between gap-4">
+      <section className="rounded-[2rem] border border-slate-200/70 bg-white p-6 shadow-xl shadow-slate-200/40">
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-600">Quiz Performance</p>
-              <h2 className="mt-2 flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900">
-                <ChartNoAxesColumn className="h-6 w-6 text-emerald-600" />
-                Score evolution
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-500">Document Progress</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
+                {selectedDoc ? selectedDoc.title : 'Select a document'}
               </h2>
+              <p className="mt-2 max-w-3xl text-sm text-slate-500">
+                {selectedDoc ? selectedDoc.fileName : 'Choose a document to view its learning progress.'}
+              </p>
             </div>
-            <div className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-              Last {quizChart.points.length || 0} quizzes
+            <div className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${docAccent.badge}`}>
+              <Target className="h-4 w-4" />
+              <span>{describeScore(docScore)}</span>
             </div>
           </div>
 
-          {quizChart.points.length > 0 ? (
-            <div className="rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(180deg,#fcfffe_0%,#f8fafc_100%)] p-4">
-              <div className="mb-4 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-emerald-100 bg-white/90 px-4 py-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Current</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-900">{latestQuizScore}%</p>
-                </div>
-                <div className="rounded-2xl border border-cyan-100 bg-white/90 px-4 py-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Average</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-900">{averageScore}%</p>
-                </div>
-                <div className="rounded-2xl border border-slate-200 bg-white/90 px-4 py-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Best score</p>
-                  <p className="mt-2 text-2xl font-semibold text-slate-900">{bestQuizScore}%</p>
-                </div>
-              </div>
+          {documents.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {documents.map((doc, index) => {
+                const isSelected = index === selectedDocIndex;
+                const accent = getScoreAccent(doc.progress ?? 0);
 
-              <div className="overflow-x-auto">
-                <div className="min-w-[620px]">
-                  <svg viewBox={`0 0 ${quizChart.width} ${quizChart.height}`} className="h-[250px] w-full">
-                    <defs>
-                      <linearGradient id="quizLineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#10b981" />
-                        <stop offset="100%" stopColor="#06b6d4" />
-                      </linearGradient>
-                      <linearGradient id="quizAreaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#10b981" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="#10b981" stopOpacity="0.02" />
-                      </linearGradient>
-                    </defs>
-
-                    {quizChart.points.map((point, index) => {
-                      const innerWidth = quizChart.width - quizChart.padding * 2;
-                      const x = quizChart.padding + (quizChart.points.length === 1 ? innerWidth / 2 : (index / (quizChart.points.length - 1)) * innerWidth);
-
-                      return (
-                        <line
-                          key={`vertical-grid-${point.fullLabel}-${index}`}
-                          x1={x}
-                          y1={quizChart.padding}
-                          x2={x}
-                          y2={quizChart.height - quizChart.padding}
-                          stroke="#eef2f7"
-                          strokeDasharray="3 7"
-                        />
-                      );
-                    })}
-
-                    {[0, 25, 50, 75, 100].map((tick) => {
-                      const y = quizChart.height - quizChart.padding - (tick / quizChart.maxValue) * (quizChart.height - quizChart.padding * 2);
-                      return (
-                        <g key={tick}>
-                          <line x1={quizChart.padding} y1={y} x2={quizChart.width - quizChart.padding} y2={y} stroke="#e2e8f0" strokeDasharray="4 6" />
-                          <text x="6" y={y + 4} fontSize="12" fill="#94a3b8">{tick}%</text>
-                        </g>
-                      );
-                    })}
-
-                    <path d={quizChart.areaPath} fill="url(#quizAreaGradient)" />
-                    <path d={quizChart.path} fill="none" stroke="url(#quizLineGradient)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-
-                    {quizChart.points.map((point, index) => {
-                      const innerWidth = quizChart.width - quizChart.padding * 2;
-                      const innerHeight = quizChart.height - quizChart.padding * 2;
-                      const x = quizChart.padding + (quizChart.points.length === 1 ? innerWidth / 2 : (index / (quizChart.points.length - 1)) * innerWidth);
-                      const y = quizChart.height - quizChart.padding - (point.value / quizChart.maxValue) * innerHeight;
-
-                      return (
-                        <g key={`${point.fullLabel}-${index}`}>
-                          <circle cx={x} cy={y} r="7" fill="#ffffff" stroke="#10b981" strokeWidth="4" />
-                          <circle cx={x} cy={y} r="14" fill="#10b981" fillOpacity="0.08" />
-                          <text x={x} y={y - 18} textAnchor="middle" fontSize="12" fill="#0f172a" fontWeight="700">
-                            {point.value}%
-                          </text>
-                          <text x={x} y={quizChart.height - 8} textAnchor="middle" fontSize="12" fill="#64748b">
-                            {point.label}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-10 text-center text-sm text-slate-500">
-              No completed quiz yet to display a progression curve.
+                return (
+                  <button
+                    key={doc.id}
+                    type="button"
+                    onClick={() => setSelectedDocIndex(index)}
+                    className={`group inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all ${
+                      isSelected
+                        ? `border-transparent ${accent.badge} shadow-md`
+                        : 'border-slate-200 bg-white text-slate-600 hover:border-violet-200 hover:bg-violet-50/40'
+                    }`}
+                  >
+                    <FileText className={`h-4 w-4 ${isSelected ? '' : 'text-slate-400 group-hover:text-slate-500'}`} />
+                    <span className="max-w-[120px] truncate">{doc.title}</span>
+                    <ChevronRight className={`h-3.5 w-3.5 transition-transform ${isSelected ? 'rotate-90' : 'text-slate-300'}`} />
+                  </button>
+                );
+              })}
             </div>
           )}
-        </div>
 
-        <div className="rounded-[2rem] border border-slate-200/70 bg-white p-6 shadow-xl shadow-slate-200/40">
-          <div className="mb-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-600">Flashcards</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Mastery distribution</h2>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <div
-              className="relative h-52 w-52 rounded-full ring-1 ring-slate-200"
-              style={{
-                background: `conic-gradient(${flashcardChart.segments
-                  .map((segment) => `${segment.color} ${segment.start}deg ${segment.end}deg`)
-                  .join(', ')})`,
-              }}
-            >
-              <div className="absolute inset-[18px] flex flex-col items-center justify-center rounded-full bg-white shadow-inner">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Cards</span>
-                <span className="mt-2 text-4xl font-semibold text-slate-900">{detailsLearning.overview.totalFlashcards}</span>
-                <span className="mt-1 text-xs text-slate-500">reviewed in total</span>
-              </div>
+          {!selectedDoc ? (
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
+              <p className="text-sm text-slate-500">No documents uploaded yet.</p>
             </div>
+          ) : (
+            <div key={selectedDoc.id} className="overflow-hidden rounded-[1.75rem] border border-violet-100 bg-[linear-gradient(180deg,#ffffff_0%,#fbfaff_100%)] p-5 shadow-inner shadow-violet-100/30">
+              <div className="relative rounded-[1.5rem] border border-violet-100/80 bg-[linear-gradient(180deg,#ffffff_0%,#fcfbff_100%)] p-4">
+                <div className="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top,rgba(167,139,250,0.16),transparent_60%)]" />
+                <svg viewBox={`0 0 720 ${graphHeight}`} className="relative h-[420px] w-full">
+                  <defs>
+                    <linearGradient id="overallAreaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor={graphAccent.areaStart} />
+                      <stop offset="100%" stopColor={graphAccent.areaEnd} />
+                    </linearGradient>
+                    <filter id="overallGlow">
+                      <feGaussianBlur stdDeviation="12" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
 
-            <div className="mt-6 w-full space-y-3">
-              {flashcardChart.items.map((item) => (
-                <div key={item.label} className="flex items-center justify-between rounded-2xl border border-slate-200/70 bg-slate-50/70 px-4 py-3">
+                  {[0, 25, 50, 75, 100].map((tick) => {
+                    const y = graphHeight - 28 - (tick / 100) * 260;
+                    return (
+                      <g key={tick}>
+                        <line x1="36" y1={y} x2="684" y2={y} stroke="#e9ddff" strokeDasharray="4 8" />
+                        <text x="4" y={y + 4} fontSize="12" fill="#94a3b8">{tick}%</text>
+                      </g>
+                    );
+                  })}
+
+                  <line x1="36" y1={graphHeight - 28} x2="684" y2={graphHeight - 28} stroke="#ddd6fe" />
+                  <path d={graphAreaPath} fill="url(#overallAreaGradient)" className="graph-area" />
+                  <path d={graphLinePath} fill="none" stroke={graphAccent.stroke} strokeWidth="6" strokeLinecap="round" filter="url(#overallGlow)" className="graph-line" />
+                  <circle cx="684" cy={progressY} r="10" fill="#fff" stroke={graphAccent.stroke} strokeWidth="5" className="graph-point" />
+                  <circle cx="684" cy={progressY} r="22" fill={graphAccent.glow} className="graph-pulse" />
+
+                  <g className="graph-label">
+                    <rect x="596" y={Math.max(progressY - 68, 18)} rx="18" ry="18" width="96" height="40" fill="#7c3aed" opacity="0.96" />
+                    <text x="644" y={Math.max(progressY - 43, 43)} textAnchor="middle" fontSize="18" fontWeight="700" fill="#ffffff">
+                      {progress}%
+                    </text>
+                  </g>
+                </svg>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1">
                   <div className="flex items-center gap-3">
-                    <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
-                    <span className="text-sm font-medium text-slate-700">{item.label}</span>
+                    <div className="h-3 w-3 rounded-full" style={{ backgroundColor: graphAccent.stroke }} />
+                    <span className="text-sm font-medium text-slate-700">{selectedDoc.title}</span>
                   </div>
-                  <span className="text-sm font-semibold text-slate-900">{item.value}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[2rem] border border-slate-200/70 bg-white p-6 shadow-xl shadow-slate-200/40">
-          <div className="mb-5 flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-emerald-600" />
-            <h2 className="text-xl font-semibold text-slate-900">Quick progress read</h2>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl bg-emerald-50 p-5">
-              <p className="text-sm font-medium text-emerald-700">Flashcards understood</p>
-              <p className="mt-3 text-3xl font-semibold text-emerald-900">{detailsLearning.overview.understoodFlashcards}</p>
-            </div>
-            <div className="rounded-2xl bg-cyan-50 p-5">
-              <p className="text-sm font-medium text-cyan-700">Reviewed flashcards</p>
-              <p className="mt-3 text-3xl font-semibold text-cyan-900">{detailsLearning.overview.selfEvaluatedFlashcards}</p>
-            </div>
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-sm font-medium text-slate-600">Flashcard sets</p>
-              <p className="mt-3 text-3xl font-semibold text-slate-900">{detailsLearning.overview.totalFlashcardSets}</p>
-            </div>
-            <div className="rounded-2xl bg-amber-50 p-5">
-              <p className="text-sm font-medium text-amber-700">Documents uploaded</p>
-              <p className="mt-3 text-3xl font-semibold text-amber-900">{detailsLearning.overview.totalDocuments}</p>
-            </div>
-          </div>
-
-          <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/80 p-5">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold text-slate-900">Mastery indicator</p>
-                <p className="mt-1 text-sm text-slate-500">Blend of quiz average and flashcard confidence.</p>
-              </div>
-              <div className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-emerald-700 shadow-sm">
-                {masteryScore}%
-              </div>
-            </div>
-
-            <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-              <div>
-                <div className="h-3 overflow-hidden rounded-full bg-white shadow-inner ring-1 ring-slate-200/80">
-                  <div
-                    className="h-full rounded-full bg-[linear-gradient(90deg,#10b981,#06b6d4,#38bdf8)]"
-                    style={{ width: `${clampPercentage(masteryScore)}%` }}
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-400">
-                  <span>Developing</span>
-                  <span>Advanced</span>
-                  <span>Expert</span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-white bg-white px-4 py-3 text-right shadow-sm">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Status</p>
-                <p className="mt-2 text-lg font-semibold text-slate-900">{describeScore(masteryScore)}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-[2rem] border border-slate-200/70 bg-white p-6 shadow-xl shadow-slate-200/40">
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-emerald-600" />
-              <h2 className="text-xl font-semibold text-slate-900">User documents</h2>
-            </div>
-            <div className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-              {detailsLearning.documents.length} documents
-            </div>
-          </div>
-
-          {detailsLearning.documents.length > 0 ? (
-            <div className="space-y-3">
-              {detailsLearning.documents.map((document) => (
-                <div key={document.id} className="rounded-2xl border border-slate-200/70 bg-slate-50/80 p-4">
-                  <p className="font-semibold text-slate-900">{document.title}</p>
-                  <p className="mt-1 text-sm text-slate-500">{document.fileName}</p>
-                  <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-500">
-                    <span>Status: {document.status}</span>
-                    <span>Created: {formatDate(document.createdAt)}</span>
-                    <span>Last access: {formatDate(document.lastAccessed)}</span>
+                  <div className="text-right">
+                    <p className="text-5xl font-semibold tracking-tight text-slate-900">{progress}%</p>
+                    <p className="text-sm text-slate-500">Current level</p>
                   </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 p-10 text-center text-sm text-slate-500">
-              This user has not uploaded any document yet.
+              </div>
             </div>
           )}
         </div>
       </section>
+
+      <section className="feedback-shell rounded-[2rem] border border-slate-200/70 bg-white p-4 shadow-xl shadow-slate-200/40 md:p-5">
+        <div className="feedback-orb feedback-orb-a" />
+        <div className="feedback-orb feedback-orb-b" />
+
+        <form onSubmit={handleSendFeedback} className="relative space-y-3">
+          <label htmlFor="feedback-message" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-violet-500">
+            <MessageSquareText size={14} strokeWidth={2.1} />
+            Feedback
+          </label>
+
+          <div className="flex flex-col gap-3 md:flex-row md:items-center">
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows={1}
+              value={feedbackForm.message}
+              onChange={handleFeedbackChange}
+              placeholder="Share encouragement, next steps, or specific advice based on this learner's progress."
+              className="feedback-input min-h-[52px] w-full resize-none rounded-2xl border border-violet-100 bg-white/90 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-300 focus:bg-white"
+            />
+            <Button type="submit" disabled={sendingFeedback} className="feedback-send-button min-w-[160px] self-start md:self-auto">
+              <Send size={14} strokeWidth={2.1} />
+              {sendingFeedback ? 'Sending...' : 'Send Feedback'}
+            </Button>
+          </div>
+        </form>
+      </section>
+
+      <style>{`
+        @keyframes draw-line {
+          from { opacity: 0; stroke-dashoffset: 1200; }
+          to { opacity: 1; stroke-dashoffset: 0; }
+        }
+
+        @keyframes reveal-area {
+          from { opacity: 0; transform: translateY(24px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse-point {
+          0%, 100% { transform: scale(0.9); opacity: 0.55; }
+          50% { transform: scale(1.08); opacity: 0.9; }
+        }
+
+        @keyframes float-label {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .graph-line {
+          stroke-dasharray: 1200;
+          stroke-dashoffset: 1200;
+          animation: draw-line 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .graph-area {
+          transform-origin: bottom center;
+          animation: reveal-area 1000ms ease-out forwards;
+        }
+
+        .graph-point {
+          animation: float-label 500ms ease-out 900ms both;
+        }
+
+        .graph-pulse {
+          transform-origin: center;
+          animation:
+            float-label 500ms ease-out 900ms both,
+            pulse-point 1800ms ease-in-out 1400ms infinite;
+        }
+
+        .graph-label {
+          animation: float-label 500ms ease-out 1100ms both;
+        }
+
+        @keyframes feedback-float {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(0, -10px, 0) scale(1.04); }
+        }
+
+        @keyframes feedback-reveal {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes feedback-glow {
+          0%, 100% { box-shadow: 0 14px 30px rgba(124, 58, 237, 0.16); }
+          50% { box-shadow: 0 18px 40px rgba(124, 58, 237, 0.24); }
+        }
+
+        .feedback-shell {
+          position: relative;
+          overflow: hidden;
+          background:
+            radial-gradient(circle at top left, rgba(196, 181, 253, 0.18), transparent 32%),
+            radial-gradient(circle at bottom right, rgba(224, 231, 255, 0.28), transparent 30%),
+            linear-gradient(180deg, #ffffff 0%, #fcfbff 100%);
+        }
+
+        .feedback-shell form > div,
+        .feedback-shell form > p,
+        .feedback-shell form > .flex {
+          animation: feedback-reveal 520ms ease-out both;
+        }
+
+        .feedback-orb {
+          position: absolute;
+          border-radius: 9999px;
+          filter: blur(14px);
+          opacity: 0.75;
+          pointer-events: none;
+          animation: feedback-float 4.5s ease-in-out infinite;
+        }
+
+        .feedback-orb-a {
+          top: -22px;
+          right: 60px;
+          height: 96px;
+          width: 96px;
+          background: rgba(196, 181, 253, 0.34);
+        }
+
+        .feedback-orb-b {
+          bottom: -28px;
+          left: 46px;
+          height: 120px;
+          width: 120px;
+          background: rgba(224, 231, 255, 0.55);
+          animation-delay: 1.1s;
+        }
+
+        .feedback-send-button {
+          animation: feedback-glow 3s ease-in-out infinite;
+        }
+
+        .feedback-input {
+          line-height: 1.4;
+        }
+
+        .feedback-input::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+        }
+      `}</style>
     </div>
   );
 };

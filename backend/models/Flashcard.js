@@ -10,6 +10,11 @@ const flashcardSchema = new mongoose.Schema({
         ref: 'Document', 
         required: true,}
         , 
+    level: {
+        type: String,
+        enum: ['easy', 'medium', 'hard'],
+        default: 'easy',
+    },
     cards: [{
         topic: {
             type: String,

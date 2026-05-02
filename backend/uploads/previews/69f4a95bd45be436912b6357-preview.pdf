@@ -1,0 +1,1678 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 4260 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 48 777.89 Tm
+(React_Course_Paragraphs) Tj
+/F1 11 Tf
+1 0 0 1 48 749.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 733.89 Tm
+(React.js) Tj
+/F1 11 Tf
+1 0 0 1 48 717.89 Tm
+(Complete Beginner to Intermediate Course) Tj
+/F1 11 Tf
+1 0 0 1 48 701.89 Tm
+(A full paragraph-based guide to mastering modern React) Tj
+/F1 11 Tf
+1 0 0 1 48 685.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 669.89 Tm
+(Module 1 — Introduction to React) Tj
+/F1 11 Tf
+1 0 0 1 48 653.89 Tm
+(What is React?) Tj
+/F1 11 Tf
+1 0 0 1 48 637.89 Tm
+(React is an open-source JavaScript library created by Facebook \(now Meta\) in 2013.) Tj
+/F1 11 Tf
+1 0 0 1 48 621.89 Tm
+(Its primary purpose is to help developers build fast, interactive, and scalable) Tj
+/F1 11 Tf
+1 0 0 1 48 605.89 Tm
+(user interfaces for web applications. React is component-based, meaning the UI is) Tj
+/F1 11 Tf
+1 0 0 1 48 589.89 Tm
+(broken down into small, reusable pieces called components. It is also declarative,) Tj
+/F1 11 Tf
+1 0 0 1 48 573.89 Tm
+(so you describe what the UI should look like, and React takes care of efficiently) Tj
+/F1 11 Tf
+1 0 0 1 48 557.89 Tm
+(updating the real page when your data changes. React achieves this efficiency) Tj
+/F1 11 Tf
+1 0 0 1 48 541.89 Tm
+(through something called the Virtual DOM — a lightweight, in-memory copy of the) Tj
+/F1 11 Tf
+1 0 0 1 48 525.89 Tm
+(real browser DOM that React uses to calculate the minimum number of changes needed) Tj
+/F1 11 Tf
+1 0 0 1 48 509.89 Tm
+(before touching the actual page.) Tj
+/F1 11 Tf
+1 0 0 1 48 493.89 Tm
+(Why Learn React?) Tj
+/F1 11 Tf
+1 0 0 1 48 477.89 Tm
+(React is the most widely used front-end JavaScript library in the world today. It) Tj
+/F1 11 Tf
+1 0 0 1 48 461.89 Tm
+(is the technology behind the interfaces of companies like Meta, Netflix, Airbnb,) Tj
+/F1 11 Tf
+1 0 0 1 48 445.89 Tm
+(Twitter, and many others. Because of this widespread adoption, knowing React opens) Tj
+/F1 11 Tf
+1 0 0 1 48 429.89 Tm
+(doors to a very large number of job opportunities in software development. Its) Tj
+/F1 11 Tf
+1 0 0 1 48 413.89 Tm
+(component-based architecture encourages clean code organization and promotes) Tj
+/F1 11 Tf
+1 0 0 1 48 397.89 Tm
+(reusability, making large projects much easier to maintain and scale. React also) Tj
+/F1 11 Tf
+1 0 0 1 48 381.89 Tm
+(has a massive ecosystem of companion libraries, tools, and community resources.) Tj
+/F1 11 Tf
+1 0 0 1 48 365.89 Tm
+(Furthermore, the skills you develop learning React translate directly into React) Tj
+/F1 11 Tf
+1 0 0 1 48 349.89 Tm
+(Native, which allows you to build mobile applications for iOS and Android using) Tj
+/F1 11 Tf
+1 0 0 1 48 333.89 Tm
+(the same concepts.) Tj
+/F1 11 Tf
+1 0 0 1 48 317.89 Tm
+(How React Works: The Virtual DOM) Tj
+/F1 11 Tf
+1 0 0 1 48 301.89 Tm
+(When you build a web page in plain JavaScript, every time something changes — say,) Tj
+/F1 11 Tf
+1 0 0 1 48 285.89 Tm
+(a user clicks a button — you might update the DOM directly. This can be slow when) Tj
+/F1 11 Tf
+1 0 0 1 48 269.89 Tm
+(done repeatedly on complex pages because browser DOM operations are expensive.) Tj
+/F1 11 Tf
+1 0 0 1 48 253.89 Tm
+(React solves this by maintaining its own Virtual DOM in memory. When a) Tj
+/F1 11 Tf
+1 0 0 1 48 237.89 Tm
+(component&apos;s data changes, React creates a new Virtual DOM snapshot and) Tj
+/F1 11 Tf
+1 0 0 1 48 221.89 Tm
+(compares it with the previous one using a process called diffing. React then) Tj
+/F1 11 Tf
+1 0 0 1 48 205.89 Tm
+(calculates the minimum number of actual DOM changes needed, and applies only those) Tj
+/F1 11 Tf
+1 0 0 1 48 189.89 Tm
+(changes to the real browser page. This makes React applications feel very snappy) Tj
+/F1 11 Tf
+1 0 0 1 48 173.89 Tm
+(and performant even when the interface is complex.) Tj
+/F1 11 Tf
+1 0 0 1 48 157.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 141.89 Tm
+(Module 2 — Setting Up Your Development Environment) Tj
+/F1 11 Tf
+1 0 0 1 48 125.89 Tm
+(What You Need Before Starting) Tj
+/F1 11 Tf
+1 0 0 1 48 109.89 Tm
+(Before writing any React code, you need a few things installed on your computer.) Tj
+/F1 11 Tf
+1 0 0 1 48 93.89 Tm
+(First, you need Node.js — a JavaScript runtime that lets you run JavaScript) Tj
+/F1 11 Tf
+1 0 0 1 48 77.89 Tm
+(outside of the browser. Node.js comes bundled with npm \(Node Package Manager\),) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 4717 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(which you will use to install React and all its dependencies. You should install) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Node.js version 16 or higher from the official website at nodejs.org. Second, you) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(need a code editor. Visual Studio Code \(VS Code\) is the most popular choice among) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(React developers because of its excellent JavaScript and React support, rich) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(extensions marketplace, and built-in terminal. Third, you should have a working) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(understanding of HTML, CSS, and JavaScript fundamentals before starting React, as) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(React builds on top of all three.) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Creating Your First React Project) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(The quickest way to set up a new React project is to use a project scaffolding) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(tool. There are two main options: Vite and Create React App \(CRA\). Vite is the) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(modern, faster option and is now generally recommended for new projects. To create) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(a project with Vite, open your terminal and run the command: npm create) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(vite@latest my-app -- --template react. Then change into your new project) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(directory with cd my-app, install all dependencies with npm install, and start the) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(development server with npm run dev. Your app will be available at) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(http://localhost:5173 in the browser. Alternatively, Create React App is the older) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(but still widely used scaffolding tool. You run it with the command: npx) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(create-react-app my-app, then cd my-app and npm start. This will open your app at) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(http://localhost:3000.) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Understanding the Project Structure) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(When your project is created, you will find a clear folder structure. The src) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(folder is where all of your application code lives. Inside it, App.jsx is your) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(main root component, and main.jsx is the entry point that mounts your React) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(application into the HTML page. The public folder contains static files like your) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(favicon. The package.json file lists your project&apos;s dependencies and scripts.) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(The index.html at the root is the single HTML file that the browser loads — it) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(contains a single div element with an id of root, which is where your entire React) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(application gets injected. Understanding this structure early helps you stay) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(organized as your application grows.) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Module 3 — JSX: JavaScript XML) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(What is JSX and Why Does It Exist?) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(JSX stands for JavaScript XML. It is a special syntax extension for JavaScript) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(that lets you write HTML-like markup directly inside your JavaScript code. This) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(may seem strange at first — mixing markup with logic goes against what many) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(developers were taught. But React&apos;s philosophy is that the rendering logic of) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(a UI component is inherently tied to the UI structure itself, so keeping them) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(together in one place actually makes your code easier to understand and maintain.) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(JSX is not valid JavaScript on its own. It must be compiled — tools like Babel or) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Vite transform your JSX into regular JavaScript function calls \(specifically,) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(React.createElement\(\) calls\) before the browser ever sees it.) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Key Rules of JSX) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(There are several important rules to remember when writing JSX. First, every) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(component must return a single root element. If you want to return multiple) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(sibling elements, wrap them in a containing div or use an empty fragment written) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4696 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(as opening and closing angle brackets with nothing between them. Second, use) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(className instead of class when applying CSS classes, because class is a reserved) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(keyword in JavaScript. Third, all attribute names in JSX use camelCase notation —) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(so instead of onclick you write onClick, instead of onchange you write onChange,) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(and instead of for on a label element you write htmlFor. Fourth, self-closing tags) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(that have no children must be explicitly closed, such as img and br elements which) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(must be written as self-closing. Fifth, any JavaScript expression can be embedded) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(in JSX by wrapping it in curly braces, allowing you to display variables, call) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(functions, or evaluate any expression directly inside your markup.) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(JSX in Practice) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Writing JSX quickly becomes natural after a little practice. A typical component) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(might declare some variables or call some functions at the top of the function) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(body, then return a block of JSX markup that uses those values inside curly) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(braces. For example, you might store a user&apos;s name in a variable and then) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(display it inside a heading element using curly brace syntax. You can also write) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(JavaScript expressions inline — such as calling .toUpperCase\(\) on a string, doing) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(arithmetic, or calling a method like .map\(\) on an array — all directly within the) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(JSX. The result is a very expressive syntax that keeps your UI description and) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(your logic close together, making it easy to see at a glance what a component does) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(and what it renders.) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Module 4 — Components) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(What is a Component?) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(A component is the fundamental building block of any React application. At its) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(simplest, a React component is a JavaScript function that accepts some input) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(\(called props\) and returns JSX describing what should appear on screen. You can) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(think of components like custom HTML elements that you define yourself. Just as) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(HTML has built-in elements like div, p, and button, React lets you define your own) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(elements like Header, ProductCard, or UserProfile. When React renders your) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(application, it calls each component function, collects the JSX it returns, and) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(assembles the full page. Components can be composed together — a parent component) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(can include child components in its JSX — making it easy to build complex) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(interfaces from simple, focused pieces.) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Functional Components) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(In modern React, all components are written as plain JavaScript functions. This) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(style is called functional components, and it has been the standard since React) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(introduced Hooks in version 16.8. Before Hooks, developers used class-based) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(components for any component that needed state or lifecycle methods. Today, class) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(components are considered legacy and you will rarely write them in new code. A) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(functional component is simply a function whose name starts with a capital letter) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(and returns JSX. The capital letter is important — React uses it to distinguish) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(your custom components from native HTML elements. A component named greeting would) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(be treated as an HTML tag, while Greeting \(with a capital G\) is recognized as a) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(React component.) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Composing Components) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 4755 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(One of React&apos;s most powerful features is the ability to compose components) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(together into a tree. You build your application by creating many small, focused) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(components and then assembling them inside other components. For example, you) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(might have a Page component that renders a Header, a Sidebar, and a MainContent) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(component. The MainContent component might in turn render a list of ArticleCard) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(components. This composability makes it easy to reuse UI pieces across different) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(parts of your application. If you want to change how every ArticleCard looks) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(across your entire app, you only need to update one component. This kind of) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(modularity is what makes large React applications manageable and maintainable over) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(time.) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Module 5 — Props) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(What are Props?) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Props — short for properties — are the mechanism React uses to pass data from a) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(parent component down to a child component. When you render a child component) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(inside a parent&apos;s JSX, you can attach any data you want to it using) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(attributes, exactly like HTML attributes. Inside the child component, those values) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(are received as a single props object \(or you can destructure them directly in the) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(function parameters\). Props allow you to make your components dynamic and) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(reusable: instead of hardcoding values inside a component, you configure it from) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(the outside by passing different props each time you use it. The most important) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(rule about props is that they are read-only. A component must never modify the) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(props it receives. Props flow in one direction — downward from parent to child —) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(and this one-directional data flow is a core principle of React&apos;s) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(architecture that makes applications predictable and easy to debug.) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Using Props in Practice) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(To use props, you simply add attributes to a component element in JSX, just as you) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(would add attributes to an HTML element. For example, if you have a Card) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(component, you might pass it a title and a description attribute. Inside the Card) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(component function, you receive these as the props object, and you can access them) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(as props.title and props.description, or you can destructure them at the top of) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(the function for cleaner syntax. You can pass any JavaScript value as a prop —) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(strings, numbers, booleans, arrays, objects, or even other components and) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(functions. When you pass a non-string value, you wrap it in curly braces in the) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(JSX to signal to React that it is a JavaScript expression rather than a plain) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(string.) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Default Props and Prop Flexibility) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(You can give props default values by using JavaScript&apos;s default parameter) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(syntax directly in the function signature. This means that if a parent component) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(does not pass a particular prop, the child will fall back to the default value you) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(defined, preventing errors and making the component more robust. For example, a) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Button component might default its label to the text &apos;Click me&apos; and its) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(color to blue if neither is provided by the parent. This technique, combined with) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(the ability to pass functions as props \(allowing children to communicate back to) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(parents through callbacks\), gives you a powerful and flexible system for building) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 4734 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(interconnected components that share data and behavior cleanly.) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Module 6 — State and the useState Hook) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(What is State?) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(State is data that is owned and managed by a component, and that can change over) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(time in response to user actions or other events. While props are passed in from) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(outside and are read-only, state is internal to a component and can be updated by) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(the component itself. When a component&apos;s state changes, React automatically) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(re-renders that component — and any child components that depend on that state —) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(so the UI always reflects the current data. State is what makes React applications) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(interactive. Without state, your components would be static, displaying the same) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(output every time. With state, a button click can update a counter, a form input) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(can track what the user is typing, or a toggle can switch between two views.) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(The useState Hook) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(In functional components, you manage state using the useState Hook, which was) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(introduced in React 16.8. To use it, you import useState from React and call it at) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(the top level of your component function. When you call useState, you pass it an) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(initial value — the value state should have when the component first renders.) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(useState returns an array of exactly two items: the current state value, and a) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(setter function you can call to update that state. By convention, developers use) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(array destructuring to name these two items. For example, you might write const) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+([count, setCount] = useState\(0\) to create a state variable called count that) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(starts at zero, with a setCount function to update it.) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Updating State and Re-rendering) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Whenever you call the setter function — for example, setCount\(count + 1\) — React) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(schedules a re-render of the component. On the next render, useState returns the) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(new value, and your JSX is recalculated with the updated data. It is important to) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(understand that state updates in React are asynchronous and batched for) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(performance — meaning you should not rely on the state value changing immediately) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(after calling the setter. Instead, if your new state depends on the previous state) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(value, you should pass a function to the setter rather than the value directly.) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(For example, setCount\(prev => prev + 1\) ensures you are always working with the) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(most up-to-date value, even if multiple updates happen in rapid succession. You) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(must also never directly mutate state — always use the setter function.) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Module 7 — The useEffect Hook) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(What is a Side Effect?) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(In React, a side effect is anything that happens outside of the component&apos;s) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(rendering process — things that interact with the world beyond simply returning) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(JSX. Common side effects include fetching data from an API, setting up or tearing) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(down event listeners, interacting directly with the browser&apos;s DOM, starting) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(or stopping timers, and subscribing to external data sources. In pure functional) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(components, rendering should be a pure function of state and props — the same) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(inputs should always produce the same output. Side effects, by their nature, break) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(this purity because they reach outside the component to do something in the real) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 4739 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(world. React provides the useEffect Hook to handle these side effects in a) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(controlled and predictable way.) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(How useEffect Works) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(The useEffect Hook accepts two arguments: a callback function containing your side) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(effect code, and an optional dependency array. React runs the callback after the) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(component has rendered and the real DOM has been updated. The dependency array) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(controls when the effect runs again. If you pass an empty array, the effect runs) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(only once — immediately after the component first mounts — and never again. This) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(is useful for things like fetching initial data. If you include state or prop) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(values in the dependency array, React will re-run the effect every time any of) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(those values change. If you omit the dependency array entirely, React runs the) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(effect after every single render, which is rarely what you want. The callback) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(function can also return a cleanup function — a function that React calls before) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(running the effect again, or when the component unmounts — which is important for) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(tearing down subscriptions or clearing timers to avoid memory leaks.) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Fetching Data with useEffect) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(One of the most common uses of useEffect is fetching data from an API when a) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(component first loads. The typical pattern is to define an async function inside) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(the effect callback, call it immediately, and store the result in a state variable) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(using useState. For example, you might create a users state variable initialized) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(to an empty array, then use useEffect with an empty dependency array to fetch a) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(list of users from an API endpoint when the component mounts. Once the data comes) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(back, you call the state setter with the fetched data, which triggers a re-render) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(and your component now displays the list. This pattern — useEffect for fetching,) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(useState for storing — is the foundation of data loading in React applications and) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(you will use it constantly.) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Module 8 — Event Handling) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(How Event Handling Works in React) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(React uses a synthetic event system that wraps the browser&apos;s native events,) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(providing a consistent interface across all browsers. You attach event handlers to) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(JSX elements using camelCase event attribute names like onClick, onChange,) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(onSubmit, onKeyDown, onMouseEnter, and many others. Instead of passing a string) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(like you would in plain HTML, you pass a JavaScript function as the value of the) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(event attribute in JSX — wrapped in curly braces. When the event occurs, React) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(calls your function and passes it a synthetic event object that behaves very) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(similarly to the native browser event. You can call methods like) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(event.preventDefault\(\) to prevent default browser behavior \(like a form submission) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(reloading the page\), or access event.target to read information about the element) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(that triggered the event.) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Defining Event Handler Functions) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(There are two common ways to define event handler functions in React. The first is) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(to define a named function inside your component and reference it by name in the) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(JSX attribute. This is the preferred approach when the handler has more than one) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(line of logic, because it keeps your JSX cleaner and easier to read. The second) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 4775 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(approach is to write an inline arrow function directly inside the JSX attribute,) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(which is convenient for short, one-line handlers. For example, a button that) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(increments a counter might have its onClick set to an arrow function that calls) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(setCount with the updated value — this can comfortably fit in a single line and) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(keeps the related code together. You should be aware that defining inline) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(functions in JSX creates a new function on every render, which is usually not a) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(performance concern but can matter in some optimization scenarios.) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Passing Arguments to Event Handlers) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(A very common need is to pass extra arguments to an event handler — for example,) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(when you have a list of items and you want to know which item was clicked. Since) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(event attributes expect a function reference \(not a function call\), you use an) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(arrow function to wrap the actual call. For example, you might write onClick as an) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(arrow function that calls your handleDelete function with a specific item&apos;s) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(ID. Without the wrapping arrow function, writing handleDelete\(item.id\) directly in) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(the attribute would call the function immediately when the component renders,) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(rather than when the user clicks. The arrow function wrapper defers the call until) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(the click actually happens, and inside the arrow function you can pass any) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(arguments you need to your handler.) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Module 9 — Conditional Rendering) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Rendering Based on Conditions) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(In React, you can render different UI depending on conditions — this is called) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(conditional rendering. Because JSX is just JavaScript, you have access to all of) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(JavaScript&apos;s conditional logic: if/else statements, ternary operators,) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(logical AND shortcuts, and switch statements. The most straightforward approach is) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(to use an if statement at the top of your component function, before the return) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(statement. If a condition is true, you return one block of JSX; otherwise, you) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(return something else. This pattern works well when you want to render entirely) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(different layouts depending on a condition, such as showing a dashboard for) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(logged-in users or a login screen for guests.) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Inline Conditional Expressions) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(For conditions that are simpler or embedded inside a larger piece of JSX, React) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(developers commonly use two inline techniques. The first is the JavaScript ternary) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(operator — the condition question mark true value colon false value syntax. This) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(lets you write a condition and its two possible outcomes inline within your JSX) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(without breaking out to a separate if statement. The second is the logical AND) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(\(&&\) short-circuit technique. In JavaScript, if the left side of && is falsy, the) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(right side is never evaluated. React takes advantage of this: if your condition is) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(false, nothing is rendered; if it is true, React renders the JSX on the right) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(side. This is especially handy for conditionally showing a piece of UI — like an) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(error message, a loading spinner, or a notification badge — without needing an) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(else branch at all.) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Conditional Rendering in Practice) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Conditional rendering is used constantly in real React applications. You might) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(conditionally show a loading spinner while data is being fetched, display an error) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 4769 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(message if a request fails, show different navigation items for authenticated) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(versus unauthenticated users, or toggle the visibility of a modal dialog. A) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(well-designed component often has several conditions layered together — first) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(checking if data is loading, then if there was an error, then finally rendering) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(the actual content. Keeping these conditions clean and readable is part of writing) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(good React code. When conditions get complex, extracting them into well-named) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(variables or separate helper components makes the main component&apos;s return) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(statement much easier to understand.) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Module 10 — Lists and Keys) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Rendering Lists in React) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(One of the most common tasks in building UIs is rendering a list of items — a list) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(of products, messages, users, tasks, or any other collection of data. In React,) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(you render lists by transforming an array of data into an array of JSX elements.) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(The standard JavaScript tool for this is the Array.map\(\) method, which takes a) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(function and creates a new array by applying that function to each element of the) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(original array. You call .map\(\) on your data array inside JSX, and for each item) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(you return a JSX element — typically whatever card, row, or list item structure) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(you want to display. React then renders all of those elements in order. This) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(pattern is so common that it quickly becomes second nature in React development.) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(The Key Prop) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(When you render a list of elements using .map\(\), React requires you to add a) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(special prop called key to each element. The key is a string or number that) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(uniquely identifies that element within the list. React uses keys to efficiently) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(update the DOM when the list changes — if items are added, removed, or reordered,) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(React uses the keys to figure out exactly what changed rather than re-rendering) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(the entire list from scratch. This makes list updates much faster and also) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(prevents subtle bugs related to component state being matched to the wrong element) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(after a reorder. The key must be unique among siblings in the same list, but does) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(not need to be globally unique. The ideal key is a stable, unique identifier from) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(your data — such as a database ID. Using the array index as a key is acceptable) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(when the list is static and will never be reordered, but it can cause issues in) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(dynamic lists.) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Filtering and Transforming Lists) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(In practice, you often need to do more than just map over a list — you also need) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(to filter it or sort it before rendering. JavaScript&apos;s Array.filter\(\) method) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(is perfect for this: it returns a new array containing only the elements that pass) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(a given condition. You can chain filter and map together — first filtering the) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(array down to only the items you want, and then mapping over the filtered result) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(to produce JSX. For example, in a todo application you might filter the full list) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(of todos to show only the incomplete ones, or only the completed ones, depending) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(on a filter setting the user has selected. Keeping this transformation logic clean) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(and readable — perhaps by computing the filtered array in a variable before the) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(return statement — makes your component much easier to understand and maintain.) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+() Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 4711 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Module 11 — Forms and Controlled Components) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(The Controlled Component Pattern) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(In plain HTML, form elements like input, textarea, and select maintain their own) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(internal state. When a user types into an input field, the browser tracks the) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(current value internally. In React, the recommended approach is to take control of) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(this state yourself, using React state as the single source of truth for the value) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(of every form field. This is called a controlled component. In a controlled input,) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(you set the input&apos;s value attribute to a React state variable, and you) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(provide an onChange handler that updates that state whenever the user types. The) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(result is that React&apos;s state and the input&apos;s displayed value are always) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(perfectly synchronized. This gives you complete control over the form data at all) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(times — you can validate it, transform it, or respond to changes in real time.) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Handling Multiple Form Fields) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(A real form typically has multiple fields — name, email, password, and so on. You) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(could create a separate state variable for each field, which works fine for simple) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(forms. For forms with many fields, a common pattern is to use a single state) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(variable that is an object, where each property corresponds to one field. Your) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(onChange handler then uses the input&apos;s name attribute to identify which field) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(is being updated, and uses the spread operator to copy all the existing field) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(values before updating only the changed one. This keeps all your form state in one) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(place and makes it easy to access the entire form&apos;s data when you need to) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(submit it.) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Form Submission) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(To handle form submission in React, you attach an onSubmit handler to the form) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(element itself. Inside this handler, the first thing you must do is call) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(event.preventDefault\(\) — without it, the browser would perform its default) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(behavior of reloading the page, which would clear your React state and lose all) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(the user&apos;s input. After preventing the default, you have access to all your) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(form&apos;s current values through your React state variables, and you can do) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(whatever you need — send the data to an API, validate it further, store it) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(somewhere, or update other parts of your application&apos;s state. After a) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(successful submission you typically reset the form by setting your state variables) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(back to their initial empty values.) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Module 12 — React Router) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Client-Side Routing) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Traditional web applications navigate between pages by making a request to the) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(server for each new URL, which causes a full page reload. React applications,) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(however, are typically single-page applications \(SPAs\) — the browser loads one) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(HTML page once, and JavaScript handles all subsequent navigation by dynamically) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(swapping out the displayed components without ever reloading the page. This is) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(called client-side routing. React Router is the most popular library for) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(implementing client-side routing in React applications. It lets you define a) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(mapping between URL paths and components — when the URL matches a path, the) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(corresponding component is rendered. From the user&apos;s perspective, it feels) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 4897 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(like navigating between separate pages, but the browser never actually reloads.) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Setting Up React Router) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(To use React Router, you first install the react-router-dom package from npm. Then) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(you wrap your entire application \(or the part of it that needs routing\) in a) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(BrowserRouter component, which sets up the routing context. Inside BrowserRouter,) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(you use the Routes component to define your routing configuration, and inside) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Routes you add individual Route elements — each specifying a path prop \(the URL) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(path\) and an element prop \(the component to render when that path matches\). To) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(navigate between routes without causing a page reload, you use React Router&apos;s) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Link component instead of a plain HTML anchor tag. Link renders as an anchor in) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(the HTML but intercepts the click and uses the history API to update the URL and) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(swap the displayed component instead of requesting a new page from the server.) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Dynamic Routes and Navigation) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(React Router also supports dynamic route segments — parts of the URL that act as) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(variables. For example, you might define a route with a path like /users/:id where) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(:id is a placeholder that matches any value in that position. Inside the component) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(rendered by that route, you can access the actual value from the URL using React) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Router&apos;s useParams Hook, which returns an object containing all the dynamic) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(segments. This is how you build detail pages that can display information for any) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(specific item — like a product page, a user profile, or an article — by reading) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(the ID from the URL and using it to fetch or look up the relevant data. React) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Router also provides the useNavigate Hook for programmatically changing the route) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(in response to events, like redirecting to a login page after a session expires.) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Module 13 — The Context API) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(The Problem: Prop Drilling) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(As React applications grow, you often encounter a problem called prop drilling.) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(This happens when a piece of data — like the currently logged-in user, the) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(application&apos;s color theme, or the user&apos;s language preference — is needed) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(by many components at different levels of the component tree. Because data in) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(React flows downward from parent to child through props, you end up having to pass) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(that data through every intermediate component in the tree, even if those) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(intermediate components do not actually need the data themselves. They are just) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(passing it along to their children. This makes the code verbose, harder to) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(refactor, and less maintainable — any time you need to add or remove a prop, you) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(may have to update many components throughout the tree.) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(How the Context API Solves This) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(The React Context API provides a way to share data across the component tree) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(without explicitly passing props at every level. You create a Context object using) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(the createContext function. Then you wrap part \(or all\) of your component tree in) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(the Context&apos;s Provider component, and you pass the data you want to share as) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(the Provider&apos;s value prop. Any component anywhere in that subtree — no matter) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(how deeply nested — can then access that data using the useContext Hook, without) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(needing to receive it as a prop from its parent. This is ideal for global data) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(like authentication state, themes, and internationalization settings. Context) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 4744 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(essentially creates a broadcast channel: the Provider broadcasts a value, and any) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(subscriber \(via useContext\) can tune in directly.) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(When to Use Context) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Context is a powerful tool, but it should not be used for everything. The best use) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(cases for Context are data that is truly global — data that many components across) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(different parts of your application need access to. For data that is only needed) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(by a few closely related components, props are still the better choice because) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(they make data flow explicit and easier to trace. It is also worth knowing that) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(every component that consumes a Context will re-render whenever the Context&apos;s) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(value changes. For very high-frequency updates, this can become a performance) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(concern. In those cases, more specialized state management solutions like Zustand) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(or Redux Toolkit may be a better fit. For the vast majority of use cases in small) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(to medium applications, however, the Context API combined with useState is more) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(than sufficient.) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Module 14 — Capstone Project: Todo Application) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Project Overview) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(The best way to solidify your understanding of React is to build a real) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(application that combines all the concepts you have learned. The Todo Application) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(is a classic project that touches on nearly every fundamental React concept:) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(component composition, props, state management with useState, event handling,) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(conditional rendering, list rendering with keys, controlled form inputs, and) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(filtering data. In this module, we will build a complete, functional Todo app step) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(by step. The finished application will allow users to type a new todo into an) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(input field and add it to the list, mark any todo as complete or incomplete by) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(clicking a checkbox, delete any todo from the list, and filter the visible todos) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(to show all todos, only the active \(incomplete\) ones, or only the completed ones.) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Application State Design) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Before writing any code, it is valuable to think about what state your application) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(needs. The core state of this Todo app is the list of todos itself — an array of) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(objects, where each object has a unique ID \(we can use Date.now\(\) to generate) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(one\), the text of the todo, and a boolean indicating whether it is done or not. We) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(also need a second state variable to track what the user is currently typing in) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(the input field — this is the controlled input pattern. And we need a third state) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(variable to track the current filter selection, which can be one of three string) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(values: &apos;all&apos;, &apos;active&apos;, or &apos;completed&apos;. With these) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(three state variables, we have everything we need to build the complete) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(application.) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Building the Application) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(The App component manages all three state variables. The add todo functionality) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(works by creating a new object with the current input text and appending it to the) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(todos array using the spread operator, then clearing the input field by resetting) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(its state to an empty string. The toggle functionality maps over the todos array) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(and returns a new array where the matching todo has its done property flipped) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(using the logical NOT operator, while all other todos are returned unchanged. The) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 902 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(delete functionality filters the todos array to return only the todos whose ID) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(does not match the one being deleted. The filtering logic computes a derived array) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(— separate from the main todos state — by filtering based on the current filter) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(selection, and this derived array is what gets rendered in the UI. This) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(application, while simple in scope, demonstrates the complete React data flow and) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(component architecture patterns you will use in every React project you build.) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Congratulations — you now have a solid foundation in React! Keep building. Keep) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(exploring.) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 27 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R] /Count 12 >>
+endobj
+28 0 obj
+<< /Type /Catalog /Pages 27 0 R >>
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000004466 00000 n 
+0000004609 00000 n 
+0000009378 00000 n 
+0000009521 00000 n 
+0000014269 00000 n 
+0000014412 00000 n 
+0000019219 00000 n 
+0000019363 00000 n 
+0000024150 00000 n 
+0000024295 00000 n 
+0000029087 00000 n 
+0000029232 00000 n 
+0000034060 00000 n 
+0000034205 00000 n 
+0000039027 00000 n 
+0000039172 00000 n 
+0000043936 00000 n 
+0000044081 00000 n 
+0000049031 00000 n 
+0000049176 00000 n 
+0000053973 00000 n 
+0000054118 00000 n 
+0000055072 00000 n 
+0000055217 00000 n 
+0000055351 00000 n 
+trailer
+<< /Size 29 /Root 28 0 R >>
+startxref
+55402
+%%EOF

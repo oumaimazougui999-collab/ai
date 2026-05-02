@@ -11,7 +11,8 @@ import {
     getAllDocuments,
     getAllQuizzes,
     getUsers,
-    getUserDetails,
+    getUserDetails, 
+    sendUserFeedbackEmail,
     updateUserRole,
     updateUserStatus,
 } from '../controllers/adminController.js';
@@ -23,6 +24,7 @@ router.use(protect, authorizeRoles('admin'));
 router.get('/overview', getAdminOverview);
 router.get('/users', getUsers);
 router.get('/users/:id/details', getUserDetails);
+router.post('/users/:id/feedback', sendUserFeedbackEmail);
 router.post('/users', createUser);
 router.get('/documents', getAllDocuments);
 router.delete('/documents/:id', deleteDocumentByAdmin);

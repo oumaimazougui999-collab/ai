@@ -1,0 +1,1609 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 3007 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 48 777.89 Tm
+(Architecture part 2) Tj
+/F1 11 Tf
+1 0 0 1 48 749.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 733.89 Tm
+(Couche réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 717.89 Tm
+(1) Tj
+/F1 11 Tf
+1 0 0 1 48 701.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 685.89 Tm
+(-- 1 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 669.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 653.89 Tm
+(2) Tj
+/F1 11 Tf
+1 0 0 1 48 637.89 Tm
+(Passerelle • Une passerelle \(gateway\) est une combinaison de composants) Tj
+/F1 11 Tf
+1 0 0 1 48 621.89 Tm
+(matériels et logiciels utilisés pour connecter un réseau à un) Tj
+/F1 11 Tf
+1 0 0 1 48 605.89 Tm
+(autre.) Tj
+/F1 11 Tf
+1 0 0 1 48 589.89 Tm
+(• Les gateways permettent de relier les capteurs ou les nœuds) Tj
+/F1 11 Tf
+1 0 0 1 48 573.89 Tm
+(de capteurs avec le monde extérieur \(réseau WAN\).) Tj
+/F1 11 Tf
+1 0 0 1 48 557.89 Tm
+(• Les gateways sont donc utilisées pour la communication de) Tj
+/F1 11 Tf
+1 0 0 1 48 541.89 Tm
+(données en collectant les mesures effectuées par les nœuds de) Tj
+/F1 11 Tf
+1 0 0 1 48 525.89 Tm
+(capteurs et en les transmettant à l'infrastructure Internet.) Tj
+/F1 11 Tf
+1 0 0 1 48 509.89 Tm
+(• La passerelle peut faire des traitements locaux sur les données) Tj
+/F1 11 Tf
+1 0 0 1 48 493.89 Tm
+(avant de les relayer au Cloud.) Tj
+/F1 11 Tf
+1 0 0 1 48 477.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 461.89 Tm
+(-- 2 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 445.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 429.89 Tm
+(• La couche réseau est responsable de la connexion, du transport et du) Tj
+/F1 11 Tf
+1 0 0 1 48 413.89 Tm
+(traitement des données issues des capteurs et actionneurs.) Tj
+/F1 11 Tf
+1 0 0 1 48 397.89 Tm
+(3) Tj
+/F1 11 Tf
+1 0 0 1 48 381.89 Tm
+(Couche réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 365.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 349.89 Tm
+(-- 3 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 333.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 317.89 Tm
+(• Chaque réseau dispose de ses points forts et de ses points faibles.) Tj
+/F1 11 Tf
+1 0 0 1 48 301.89 Tm
+(Cependant, chaque technologie peut être considérée en fonction de) Tj
+/F1 11 Tf
+1 0 0 1 48 285.89 Tm
+(trois critères :) Tj
+/F1 11 Tf
+1 0 0 1 48 269.89 Tm
+(• Sa consommation d’énergie \(combien d’énergie consommée pour envoyer 1) Tj
+/F1 11 Tf
+1 0 0 1 48 253.89 Tm
+(Mo\).) Tj
+/F1 11 Tf
+1 0 0 1 48 237.89 Tm
+(• Sa bande passante \(combien de temps nécessaire pour envoyer 1 Mo\).) Tj
+/F1 11 Tf
+1 0 0 1 48 221.89 Tm
+(• Sa portée \(sur combien de mètres ou kilomètres la connexion reste fiable\).) Tj
+/F1 11 Tf
+1 0 0 1 48 205.89 Tm
+(• A ces critères s’ajoute la fréquence à laquelle vous devez récupérer les) Tj
+/F1 11 Tf
+1 0 0 1 48 189.89 Tm
+(données captées par votre objet \(en temps réel, une fois par heure ou par) Tj
+/F1 11 Tf
+1 0 0 1 48 173.89 Tm
+(jour\).) Tj
+/F1 11 Tf
+1 0 0 1 48 157.89 Tm
+(4) Tj
+/F1 11 Tf
+1 0 0 1 48 141.89 Tm
+(Couche réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 125.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 109.89 Tm
+(-- 4 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 93.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 77.89 Tm
+(Spectre radio) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2754 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(-- 5 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(La bande de fréquence ISM) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(-- 6 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(7) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(-- 7 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(• Deux catégories :) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(• Réseaux « courte distance » : de quelques centimètres à quelques mètres.) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(• Bluetooth, zigbee, wifi, rfid, nfc) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(• Réseaux « longue distance » : de quelques dizaines de mètres à plusieurs) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(kilomètres.) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(• Réseaux cellulaires \(2G, 3G, 4G, 5G\), Sigfox, Lora, LTE-M, NB-IOT, satellite,) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(weightless) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(8) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Classification réseaux IOT) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(-- 8 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(• Selon typologie :) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(• WAN \(Wide Area Network\) : un réseau de plusieurs dizaines de kilomètres) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(carrés) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(• LPWAN \(Low Power Wide Area Network\) : réseau de plusieurs dizaines de) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(kilomètres carrés mais utilisant peu d’énergie \(car peu de bande passante\)) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(• PAN \(Personal Area Network\) : le réseau de quelques mètres \(Bluetooth\)) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(• LAN \(Local Area Network\) : le réseau Internet privé de votre domicile ou de) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(votre entreprise \(Wifi\)) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(• Satellite : partout dans le monde pour peu de ne pas être dans un tunnel) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(\(GPS\)) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(9) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Classification réseaux IOT) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(-- 9 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(10) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Classification réseaux IOT) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(-- 10 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Réseaux IOT courte distance) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(11) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2934 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(-- 11 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(12) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(-- 12 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(• Technologie RFID: Radio Frequency Identification, aussi appelée) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(identification par radiofréquence ou radio-identification) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(• Elle permet l’identification et la traçabilité des produits d’une) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(façon unique.) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(• Ce système permet de sauvegarder et récupérer des données à) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(distance sur des étiquettes RFID, également appelées « Tags) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(RFID ». Ces étiquettes sont collées ou incorporées dans des) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(produits et sont activées par un transfert d’énergie) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(électromagnétique.) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(13) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(-- 13 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(• Le fonctionnement d’une solution RFID est basé sur deux) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(éléments, une étiquette RFID et un lecteur RFID.) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(• Le lecteur RFID envoie des radiofréquences pour activer l’étiquette.) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(L’étiquette radio reçoit le signal émis par le lecteur.) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(les deux éléments peuvent lire et répondre aux signaux envoyés) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(et échanger des données entre eux.) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(14) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Fonctionnement RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(-- 14 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(15) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(-- 15 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(• Une étiquette RFID se compose de) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(• une petite puce de circuit intégré contentant le numéro) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(de série unique du produit) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(• une antenne enroulé qui est capable de transmettre le) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(numéro de série unique à un lecteur mobile ou fixe en) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(réponse à une requête.) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(• Une quatrième partie importante de tout système) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3289 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(RFID est la base de donnée où sont stockées les) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(informations sur les objets étiquetés.) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(16) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Composition étiquette RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(-- 16 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(• 3 types) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(• L’étiquette RFID passive compte sur l’énergie du signal électromagnétique du) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(lecteur) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(RFID pour fonctionner. Ce dernier doit donc se situer à proximité du produit à) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(identifier et à tracer ;) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(• L’étiquette RFID active est équipée d’une batterie ou d’une pile. Elle peut) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(ainsi) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(transmettre des informations en continu à un lecteur situé à une plus longue) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(distance ;) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(• L’étiquette RFID semi-passive est un mélange des deux technologies. Elle) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(fonctionne) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(grâce à une batterie qui alimente la puce RFID à des intervalles de temps) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(réguliers.) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(17) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Types étiquettes RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(-- 17 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(• Le standard EPC est le référentiel mondial pour le marquage RFID. Il) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(se compose de 3 éléments :) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(• Le code d’identification de l’objet : code international de 96 bits) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(correspondant au numéro de série du tag \(figé\)) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(• L’étiquette RFID : puce qui mémorise le code EPC de l’objet – numéro de série) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(du produit tagué \(lecture/écriture\)) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(• Le réseau : s’appuie sur le protocole TCP/IP, le principe des DNS \(Domaine) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Name System\) et le langage XML.) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(18) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Standard EPC) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(-- 18 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(• Le choix de l’étiquette RFID repose en partie sur les fréquences) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(utilisées par les systèmes RFID :) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(• L’étiquette basse fréquence \(125 kHz\) ;) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(• L’étiquette haute fréquence \(13,56 MHz\) ;) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(• L’étiquette ultra haute fréquence \(868 MHz\).) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(• L’étiquette super haute fréquence \(2,45 GHz\).) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(• La fréquence joue sur la distance et la vitesse de lecture) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2796 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(19) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Standards RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(-- 19 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(• Les étiquettes RFID UHF) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(• Les fréquences les plus hautes sont utilisées pour échanger plus) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(d’informations à un débit plus important. Ainsi, les étiquettes UHF sont) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(plutôt utilisées dans les domaines de la logistique où il y a un besoin) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(de lecture rapide sur un grand nombre de produits à identifier et tracer.) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(• Les étiquettes RFID HF) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(• Les étiquettes HF sont utilisées pour des applications comme le contrôle) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(d’accès, le paiement ou encore l’authentification. Par rapport aux étiquettes) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(UHF, les étiquettes HF ont une distance de lecture plus courte.) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(20) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Standards RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(-- 20 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(BF – 125 KHz HF – 13,56 MHz UHF – 866 MHz SHF – 2,45 GHz) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(DISTANCE DE LECTURE 0,5m 1 m 0,1 à 6m 3m) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(LIQUIDES) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(CORPS HUMAIN +++ ++ - --) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(METAL) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(ENVIRONNEMENT +++ ++ - --) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(VITESSE DE) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(COMMUNICATION -- - ++ +++) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(DISTANCE DE) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(LECTURE/ÉCRITURE -- - +++ +++) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(ANTI COLLISION -- ++ +++ +++ / --) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(EXEMPLES) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(D’UTILISATION) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Traçabilité) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(animale,) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(contrôle d’accès) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(ou applications) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(industrielles en) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(environnement) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(contraint, …) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Base NFC : contrôle) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(d’accès, paiement) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(sans contact,) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(authentification) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(des personnes) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(\(passeport) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3091 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(électronique\), …) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Applications de) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(logistique Télépéage) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(21) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Standards RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(-- 21 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(• Le terme NFC \(« Near Field Communication » en anglais ou) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(« communication en champ proche » en français\) est utilisé pour) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(décrire la technologie RFID HF.) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(• En effet, les étiquettes HF peuvent être ISO/IEC 14443. Une norme) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(qui est celle de la technologie NFC.) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(• On retrouve cette technologie dans la plupart des smartphones ou) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(cartes bancaires \(paiement sans contact\).) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(22) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(NFC: Near Field Communication) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(-- 22 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(• Avec le NFC, les usages sont plus précis qu'avec la RFID.) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(• NFC sert notamment au paiement sans contact, à travers une simple) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(carte, un téléphone ou une montre connectée.) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(• Son champ magnétique, plus réduit, évite les actes involontaires.) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(• Remarque: un lecteur NFC peut lire une puce RFID.) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(23) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(NFC: Near Field Communication) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(-- 23 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(• Comparée aux technologies traditionnelles d’identification, la RFID optimise les) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(opérations de lecture et permet :) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(• Une capacité de stockage supérieure à celle d’un code à barres) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(• Une lecture à distance sans contact) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(• Une lecture simultanée de plusieurs étiquettes) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(• Une lecture à l’aveugle) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(• Une capacité de modifier le contenu de l’information \(réinscriptible\)) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(• D’avoir un format de tag adapté au support et à son environnement) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(• Alternative viable aux code-barres dans quelques années.) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(24) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Avantages RFID) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(-- 24 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(25) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 2675 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(RFID: usages) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(-- 25 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(26) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Exercice: RFID vs Code à barre vs QR Code) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(-- 26 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(27) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Code-barres vs QR code vs RFID/NFC) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(-- 27 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Zigbee) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(28) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(-- 28 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(• Opère sur le protocole IEEE 802.15.4, sur la fréquence 2.4GHz) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(• Faible consommation de puissance / longue durée de vie de batterie) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(• Portée :) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(• 10 à 20 mètres en intérieur,) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(• 75 à 300 mètres en extérieur) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(29) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Zigbee) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(-- 29 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(30) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Topologie) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(-- 30 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(• Coordinateur : point central du réseau pour définir des permissions, autoriser) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(l’accès à d’autres appareils, et coordonner le réseau personnel.) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(• Routeur : Tous les appareils à fonction complète, qui sont alimentés) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(fonctionnent) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(en tant que routeurs pour répéter le signal Zigbee. Les routeurs parlent à tous) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(les) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(autres appareils à portée sur le réseau et “répètent” le signal réseau.) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(• Appareil d’Extrémité : appareil à fonction réduite’, ou fonctionnant sur) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(batterie,) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(ne répète pas et ne transmet pas les signaux. Ils ne se parlent pas entre eux.) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(31) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 2663 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Topologie) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(-- 31 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(32) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Zigbee vs Z-wave) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(-- 32 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Bluetooth LE) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(33) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(-- 33 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(• Créé en 1994 par Ericsson) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(• Actuellement géré par SIG \(Bluetooth Special Interest Group) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(• Norme de télécommunications permettant l'échange bidirectionnel) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(de données à courte distance en utilisant des ondes radio UHF sur la) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(bande de fréquence de 2,4 GHz.) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+( simplifier les connexions entre les appareils électroniques à) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(proximité en supprimant des liaisons filaires pour des réseaux PAN.) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(34) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Bluetooth) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(-- 34 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(35) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Topologies) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(-- 35 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(• Bluetooth LE \(Low Energy\)) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(• Apparu en 2010 avec Bluetooth 4.0) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(• Appelé aussi BLE ou parfois Bluetooth Smart, est comparable à la technologie) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Bluetooth classique mais elle permet une consommation d'énergie 10 fois) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(inférieure.) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(• Elle est utile pour de nombreux usages courants, comme les montres) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(connectées, ou même dans le domaine médical.) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(36) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(BLE) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(-- 36 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(• Deux technologies utilisées à des fins très différentes.) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(• Bluetooth classique) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 3247 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(• employé pour traiter, transférer et échanger de nombreuses) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(données sans interruption \(par exemple en audio\).) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(• consomme rapidement la vie de la batterie et coûte beaucoup) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(plus cher.) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(• BLE) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(• utilisé pour des applications ne nécessitant pas l’échange de) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(grandes quantités de données  récupère des informations) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(relativement légères \(comme l’heure ou la température par) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(exemple\).) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(• Proposant une connexion non continue, il peut fonctionner) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(sur batterie pendant plusieurs années à un coût inférieur à) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(celui du Bluetooth.) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(37) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Bluetooth classique vs BLE) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(-- 37 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(38) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Bluetooth classique vs BLE) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(-- 38 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(39) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Fonctionnement) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(-- 39 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(40) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Fonctionnement) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(-- 40 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(• Un objet connecté en BLE peut avoir jusqu’à 4 fonctions différentes :) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(• « Broadcaster » : il peut faire office de serveur. Ainsi, il a pour objectif de) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(transmettre régulièrement des données à un appareil, mais il n’accepte aucune) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(connexion entrante.) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(• « Observer » : Dans un deuxième temps, l’objet peut seulement écouter et) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(interpréter les données envoyées par un « broadcaster ». Dans cette situation-là,) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(l’objet ne peut pas envoyer de connexions vers le serveur.) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(• « Central » : souvent un smartphone ou une tablette. C’est un élément qui) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(interagit de deux façons différentes : soit en mode advertising, soit en mode) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(connecté. Il est alors le dirigeant et c’est de lui que part l’échange de données.) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(–) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Découvrez 5 applications pour connecter vos Tags BLE-) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(• « Peripheral » : il accepte les connexions du central et lui envoie des données) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 3119 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(de) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(manière périodique. Ce système a pour objectif de packager les données de) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(façon universelle via le protocole afin qu’elles soient comprises par les autres) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(périphériques.) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(41) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Mode de fonctionnement) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(-- 41 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(• Les appareils Bluetooth envoient des paquets pour broadcaster les) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(données : c’est l’Advertising.) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+( des blocs de 31 octets pouvant contenir des informations propres à) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(l’émetteur.) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(utilisés pour permettre à d’autres appareils \(de type scanner en) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(général\) de se connecter à eux.) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(42) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Mode advertising) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(-- 42 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(• En BLE deux appareils peuvent établir une connexion sur un principe) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(de maitre / esclave. C’est le mode connecté.) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(• Le protocole GATT est souvent utilisé \(acronyme de « Generic) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(ATTribute»\) pour transmettre les données.  définit la façon qu’ont) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(deux appareils BLE d’échanger des données.) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(43) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Mode connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(-- 43 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(• Bluetooth permet l’échange bidirectionnel de données en) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(utilisant des ondes radio UHF et opère dans la bande 2.4 GHz.) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(40 canaux physiques sont alloués pour un multiplexage en) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(temps et en fréquence, chacun étant espacés de 2 MHz \(c’est à) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(dire de 2.4 GHz à 2.8 GHz\). Certains canaux sont utilisés pour) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(l’Advertising Bluetooth alors que d’autres seront utilisés pour la) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(partie connexion.) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(44) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Bande de fréquences) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(-- 44 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(• Apparu en 2017) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(• Applicable uniquement avec le BLE) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(• Le Bluetooth Mesh, face au Bluetooth classique ou basse consommation, a) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 2201 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(pour avantage de créer un maillage entre de très nombreux objets \(une) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(cinquantaine\) leur permettant d’échanger des données. Il donne aussi la) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(possibilité aux utilisateurs d'étendre leur réseau.) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(45) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Bluetooth Mesh) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(-- 45 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(• Mêmes plages de fréquences \(2,4 GHz\) un réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(peut brouiller ou perturber l'autre, ou limiter son) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(débit.) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(• Bluetooth) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(• consomme moins d'énergie que le WI-FI) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(• a une portée maximale plus faible, de 10 m avec des) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(fonctionnalités réduites et un plus faible nombre de) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(périphériques connectables simultanément.) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(• Wi-Fi) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(• impose généralement l'utilisation d'un point d'accès,) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(• mais certains constructeurs permettent la connexion directe) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(entre périphériques en utilisant le Wi-Fi Direct, similaire à) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(un Bluetooth à très grande bande passante.) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(46) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Bluetooth vs Wifi) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(-- 46 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(47) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Comparaison) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(-- 47 of 48 --) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Réseaux IOT longue distance) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(48) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(-- 48 of 48 --) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 25 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R] /Count 11 >>
+endobj
+26 0 obj
+<< /Type /Catalog /Pages 25 0 R >>
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000003213 00000 n 
+0000003356 00000 n 
+0000006162 00000 n 
+0000006305 00000 n 
+0000009291 00000 n 
+0000009434 00000 n 
+0000012775 00000 n 
+0000012919 00000 n 
+0000015768 00000 n 
+0000015913 00000 n 
+0000019057 00000 n 
+0000019202 00000 n 
+0000021930 00000 n 
+0000022075 00000 n 
+0000024791 00000 n 
+0000024936 00000 n 
+0000028236 00000 n 
+0000028381 00000 n 
+0000031553 00000 n 
+0000031698 00000 n 
+0000033952 00000 n 
+0000034097 00000 n 
+0000034224 00000 n 
+trailer
+<< /Size 27 /Root 26 0 R >>
+startxref
+34275
+%%EOF

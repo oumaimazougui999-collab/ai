@@ -1,17 +1,17 @@
 const APP_NAME = "AI Assistant";
-const PRIMARY = "#10b981";
-const PRIMARY_DARK = "#047857";
+const PRIMARY = "#7c3aed";
+const PRIMARY_DARK = "#4f46e5";
 const SURFACE = "#ffffff";
-const BACKGROUND = "#f8fafc";
+const BACKGROUND = "#f6f5ff";
 const TEXT = "#0f172a";
 const MUTED = "#64748b";
-const BORDER = "#e2e8f0";
+const BORDER = "#e6e2ff";
 
 const getLogoMarkup = () => `
   <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 0 18px;">
     <tr>
       <td style="vertical-align:middle;">
-        <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg, #34d399, #0f766e);text-align:center;line-height:56px;font-size:22px;font-weight:800;color:#ffffff;letter-spacing:0.04em;box-shadow:0 12px 24px rgba(15, 118, 110, 0.28);">
+        <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg, #8b5cf6, #4f46e5);text-align:center;line-height:56px;font-size:22px;font-weight:800;color:#ffffff;letter-spacing:0.04em;box-shadow:0 12px 24px rgba(79, 70, 229, 0.28);">
           AI
         </div>
       </td>
@@ -26,7 +26,7 @@ const getLogoMarkup = () => `
     </tr>
   </table>`;
 
-const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote }) => {
+const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote, bodyContent, footerText }) => {
     const html = `
     <!DOCTYPE html>
     <html lang="en">
@@ -43,7 +43,7 @@ const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote }
                 <tr>
                   <td style="background:linear-gradient(135deg, ${PRIMARY_DARK}, ${PRIMARY});padding:32px 36px;text-align:left;">
                     ${getLogoMarkup()}
-                    <div style="display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.18);color:#ecfdf5;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
+                    <div style="display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.18);color:#f5f3ff;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
                       ${eyebrow}
                     </div>
                     <p style="margin:16px 0 0;color:rgba(255,255,255,0.9);font-size:15px;line-height:1.7;">
@@ -59,9 +59,10 @@ const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote }
                     <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:${MUTED};">
                       ${intro}
                     </p>
+                    ${bodyContent || `
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;">
                       <tr>
-                        <td style="border:1px solid ${BORDER};border-radius:20px;background:#f8fffc;padding:24px;text-align:center;">
+                        <td style="border:1px solid ${BORDER};border-radius:20px;background:#faf8ff;padding:24px;text-align:center;">
                           <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:${MUTED};margin-bottom:10px;">
                             Security Code
                           </div>
@@ -74,14 +75,15 @@ const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote }
                         </td>
                       </tr>
                     </table>
-                    <div style="padding:18px 20px;border-radius:16px;background:#f8fafc;border:1px solid ${BORDER};font-size:14px;line-height:1.7;color:${MUTED};">
+                    `}
+                    <div style="padding:18px 20px;border-radius:16px;background:#f8f7ff;border:1px solid ${BORDER};font-size:14px;line-height:1.7;color:${MUTED};">
                       ${footerNote}
                     </div>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:0 36px 32px;font-size:12px;line-height:1.7;color:${MUTED};">
-                    Sent by ${APP_NAME}. If you did not request this email, you can safely ignore it.
+                    ${footerText || `Sent by ${APP_NAME}. If you did not request this email, you can safely ignore it.`}
                   </td>
                 </tr>
               </table>
@@ -122,6 +124,63 @@ export const getResetPasswordEmailTemplate = (otp) => {
             code: otp,
             expiresIn: "15 minutes",
             footerNote: "For your security, only enter this code inside AI Assistant. If this request was not made by you, no further action is needed."
+        }),
+    };
+};
+
+const escapeHtml = (value = '') =>
+    String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+const formatFeedbackParagraphs = (message) =>
+    escapeHtml(message)
+        .split(/\r?\n\r?\n/)
+        .map((paragraph) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.8;color:${TEXT};">${paragraph.replace(/\r?\n/g, '<br />')}</p>`)
+        .join('');
+
+export const getAdminFeedbackEmailTemplate = ({ adminName, userName, subject, message, learning = {} }) => {
+    const safeAdminName = escapeHtml(adminName || 'The admin');
+    const safeUserName = escapeHtml(userName || 'there');
+    const safeSubject = escapeHtml(subject || 'Feedback on your learning progress');
+    const overview = learning.overview || {};
+    const masteryScore = Number(overview.masteryScore) || 0;
+    const completedQuizzes = Number(overview.completedQuizzes) || 0;
+    const totalDocuments = Number(overview.totalDocuments) || 0;
+
+    return {
+        subject: `Feedback from admin: ${subject}`,
+        text: `Hi ${userName},\n\n${message}\n\nCurrent snapshot:\n- Mastery score: ${masteryScore}%\n- Completed quizzes: ${completedQuizzes}\n- Documents studied: ${totalDocuments}\n\nSent by ${adminName} from ${APP_NAME}.`,
+        html: buildEmailLayout({
+            eyebrow: 'Admin Feedback',
+            title: safeSubject,
+            intro: `Hi ${safeUserName}, your admin shared feedback after reviewing your learning progress.`,
+            bodyContent: `
+              <div style="margin:0 0 24px;padding:24px;border:1px solid ${BORDER};border-radius:20px;background:#ffffff;">
+                ${formatFeedbackParagraphs(message)}
+              </div>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;">
+                <tr>
+                  <td style="padding:0 8px 0 0;">
+                    <div style="border:1px solid ${BORDER};border-radius:18px;background:#faf8ff;padding:18px 20px;">
+                      <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${MUTED};margin-bottom:8px;">Mastery score</div>
+                      <div style="font-size:28px;font-weight:800;color:${PRIMARY_DARK};">${masteryScore}%</div>
+                    </div>
+                  </td>
+                  <td style="padding:0 0 0 8px;">
+                    <div style="border:1px solid ${BORDER};border-radius:18px;background:#f8f7ff;padding:18px 20px;">
+                      <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${MUTED};margin-bottom:8px;">Completed quizzes</div>
+                      <div style="font-size:28px;font-weight:800;color:${TEXT};">${completedQuizzes}</div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            `,
+            footerNote: `${safeAdminName} reviewed your progress across ${totalDocuments} document${totalDocuments === 1 ? '' : 's'}. Keep going, you're building momentum.`,
+            footerText: `Sent by ${APP_NAME} on behalf of ${safeAdminName}.`,
         }),
     };
 };

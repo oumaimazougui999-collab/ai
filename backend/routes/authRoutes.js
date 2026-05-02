@@ -42,8 +42,8 @@ const loginValidation = [
 router.post('/register',registerValidation,register);
 router.post('/login',loginValidation,login);
 router.post('/logout',logout);
-router.post('/send-verify-otp',auth,sendVerifyOtp);
-router.post('/verify-account',auth,verifyEmail);
+router.post('/send-verify-otp',sendVerifyOtp);
+router.post('/verify-account',verifyEmail);
 router.post('/is-auth',auth,isAuthentificated);
 router.post('/send-reset-otp',sendResetOtp);
 router.post('/reset-password',resetPassword);

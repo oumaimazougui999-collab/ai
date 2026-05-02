@@ -1,8 +1,14 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import authService from "../services/authService";
-import axiosInstance from "../utils/axiosInstance";
 import { toast } from "react-hot-toast";
+
+const AUTH_TOKEN_KEY = "token";
+const AUTH_USER_KEY = "user";
+const LEGACY_PENDING_TOKEN_KEY = "pendingVerificationToken";
+const LEGACY_PENDING_USER_KEY = "pendingVerificationUser";
+
 const AuthContext = createContext();
+
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -10,10 +16,21 @@ export const useAuth = () => {
   }
   return context;
 };
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const clearActiveSession = () => {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_USER_KEY);
+  };
+
+  const clearLegacyVerificationState = () => {
+    sessionStorage.removeItem(LEGACY_PENDING_TOKEN_KEY);
+    sessionStorage.removeItem(LEGACY_PENDING_USER_KEY);
+  };
 
   useEffect(() => {
     checkAuthStatus();
@@ -21,8 +38,10 @@ export const AuthProvider = ({ children }) => {
 
   const checkAuthStatus = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const userStr = localStorage.getItem('user');
+      clearLegacyVerificationState();
+
+      const token = localStorage.getItem(AUTH_TOKEN_KEY);
+      const userStr = localStorage.getItem(AUTH_USER_KEY);
 
       if (token && userStr) {
         const storedUserData = JSON.parse(userStr);
@@ -33,72 +52,87 @@ export const AuthProvider = ({ children }) => {
           ...profileUser,
         };
 
-        localStorage.setItem('user', JSON.stringify(userData));
+        if (userData?.role !== "admin" && !userData?.isAccountVerified) {
+          clearActiveSession();
+          setUser(null);
+          setIsAuthenticated(false);
+          return;
+        }
+
+        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userData));
         setUser(userData);
         setIsAuthenticated(true);
+      } else {
+        setUser(null);
+        setIsAuthenticated(false);
       }
     } catch (error) {
-      console.error('Auth check failed:', error);
-      if (error.response?.status === 401) logout();
+      console.error("Auth check failed:", error);
+      if (error.response?.status === 401) {
+        clearActiveSession();
+        setUser(null);
+        setIsAuthenticated(false);
+      }
     } finally {
       setLoading(false);
     }
   };
-  const login = (userData, token) => {
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(userData));
 
+  const login = (userData, token) => {
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
+    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userData));
+    clearLegacyVerificationState();
     setUser(userData);
     setIsAuthenticated(true);
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-
+    clearActiveSession();
+    clearLegacyVerificationState();
     setUser(null);
     setIsAuthenticated(false);
-    window.location.href = '/'; 
+    window.location.href = "/";
   };
 
   const updateUser = (updatedUserData) => {
     const newUserData = { ...user, ...updatedUserData };
-    localStorage.setItem('user', JSON.stringify(newUserData));
+    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(newUserData));
     setUser(newUserData);
   };
-  const sendVerificationOtp = async () => {
+
+  const sendVerificationOtp = async (email) => {
     try {
-      const { data } = await axiosInstance.post('/api/auth/send-verify-otp');
+      const data = await authService.sendVerificationOtp(email);
       if (data.success) {
-        toast.success(data.message || "OTP sent to your email!");
+        toast.success(data.message || "Verification code sent to your email!");
         return true;
-      } else {
-        toast.error(data.message || data.error || "Failed to send OTP");
-        return false;
       }
+
+      toast.error(data.message || data.error || "Failed to send verification code");
+      return false;
     } catch (error) {
-      toast.error(error.response?.data?.message || error.response?.data?.error || "Error sending verification code");
+      toast.error(error.message || "Error sending verification code");
       return false;
     }
   };
 
-  const verifyEmail = async (otp) => {
+  const verifyEmail = async (email, otp) => {
     try {
-      const { data } = await axiosInstance.post('/api/auth/verify-account', { otp });
-      if (data.success) {
-        toast.success("Email verified successfully!");
-        // Update user state to reflect they are now verified
-        updateUser({ isAccountVerified: true });
-        return true;
-      } else {
-        toast.error(data.message || data.error || "Verification failed");
-        return false;
+      const data = await authService.verifyEmail(email, otp);
+      if (data.success && data.user && data.token) {
+        login(data.user, data.token);
+        toast.success(data.message || "Logged in successfully!");
+        return data;
       }
+
+      toast.error(data.message || data.error || "Verification failed");
+      return false;
     } catch (error) {
-      toast.error(error.response?.data?.message || error.response?.data?.error || "Invalid or expired OTP");
+      toast.error(error.message || "Invalid or expired OTP");
       return false;
     }
   };
+
   const value = {
     user,
     loading,
@@ -108,7 +142,7 @@ export const AuthProvider = ({ children }) => {
     updateUser,
     checkAuthStatus,
     sendVerificationOtp,
-    verifyEmail
+    verifyEmail,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

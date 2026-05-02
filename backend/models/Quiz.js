@@ -16,6 +16,11 @@ const quizSchema = new mongoose.Schema({
         required: true,
         trim: true,
     },
+    level: {
+        type: String,
+        enum: ['easy', 'medium', 'hard'],
+        default: 'easy',
+    },
     questions: [{
         topic: {
             type: String,

@@ -28,6 +28,15 @@ const getUserDetails = async (id) => {
     }
 };
 
+const sendUserFeedback = async (id, payload) => {
+    try {
+        const response = await axiosInstance.post(API_PATHS.ADMIN.SEND_USER_FEEDBACK(id), payload);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { message: "An unknown error occurred." };
+    }
+};
+
 const getDocuments = async () => {
     try {
         const response = await axiosInstance.get(API_PATHS.ADMIN.GET_DOCUMENTS);
@@ -122,6 +131,7 @@ const adminService = {
     getOverview,
     getUsers,
     getUserDetails,
+    sendUserFeedback,
     getDocuments,
     deleteDocument,
     getFlashcards,

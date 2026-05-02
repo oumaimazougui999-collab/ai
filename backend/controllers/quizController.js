@@ -1,4 +1,26 @@
 import Quiz from '../models/Quiz.js';
+import { markQuizPassedForLevel, ensureLearningProgress, serializeLearningProgress } from '../utils/learningProgress.js';
+
+const normalizeQuizAnswer = (value = '') => value.trim().toLowerCase();
+
+const resolveCorrectAnswerText = (question) => {
+    const rawCorrectAnswer = question.correctAnswer?.trim() || '';
+    const directMatch = question.options.find(
+        (option) => normalizeQuizAnswer(option) === normalizeQuizAnswer(rawCorrectAnswer)
+    );
+
+    if (directMatch) {
+        return directMatch;
+    }
+
+    const optionRefMatch = rawCorrectAnswer.match(/^O?([1-4])$/i);
+    if (optionRefMatch) {
+        const optionIndex = Number(optionRefMatch[1]) - 1;
+        return question.options[optionIndex] || rawCorrectAnswer;
+    }
+
+    return rawCorrectAnswer;
+};
 export const getQuizzes = async (req, res, next) => {
 try {
     const quizzes = await Quiz.find({
@@ -74,7 +96,8 @@ export const submitQuiz = async (req, res, next) => {
             const{ questionIndex, selectedAnswer } = answer;
             if(questionIndex< quiz.questions.length) {
                 const question = quiz.questions[questionIndex];
-                const isCorrect = selectedAnswer === question.correctAnswer;
+                const correctAnswerText = resolveCorrectAnswerText(question);
+                const isCorrect = normalizeQuizAnswer(selectedAnswer) === normalizeQuizAnswer(correctAnswerText);
                 if (isCorrect) correctCount++;
                 userAnswers.push({
                    questionIndex,
@@ -90,6 +113,12 @@ export const submitQuiz = async (req, res, next) => {
         quiz.score = score;
         quiz.completedAt = new Date();
         await quiz.save();
+        const updatedProgress = await markQuizPassedForLevel(
+            req.user._id,
+            quiz.documentId,
+            quiz.level || 'easy',
+            score >= 70
+        );
         res.status(200).json({
             success: true,
             data: {
@@ -98,7 +127,8 @@ export const submitQuiz = async (req, res, next) => {
                 correctCount,
                 totalQuestions: quiz.totalQuestions,
                 percentage: score,
-                userAnswers
+                userAnswers,
+                learningProgress: serializeLearningProgress(updatedProgress),
             },
             message: "Quiz submitted successfully"
         });
@@ -106,8 +136,8 @@ export const submitQuiz = async (req, res, next) => {
      } catch (error) {
         next(error);
 }
-}
-;
+};
+
 export const getQuizResults = async (req, res, next) => {
  try {   const quiz = await Quiz.findOne({
     _id: req.params.id,
@@ -129,11 +159,12 @@ if (!quiz.completedAt) {
 }
 const detailedResults = quiz.questions.map((question, index) => {
     const userAnswer = quiz.userAnswers.find(a => a.questionIndex === index);
+    const correctAnswerText = resolveCorrectAnswerText(question);
     return {
         questionIndex: index,
         question: question.question,
         options: question.options,
-        correctAnswer: question.correctAnswer,
+        correctAnswer: correctAnswerText,
         selectedAnswer: userAnswer ?.selectedAnswer ||null,
         isCorrect: userAnswer ?.isCorrect || false,
         explanation: question.explanation 
@@ -148,14 +179,17 @@ res.status(200).json({
        document: quiz.documentId,
        score: quiz.score,
          totalQuestions: quiz.totalQuestions,
-         completedAt: quiz.completedAt
+       completedAt: quiz.completedAt
     },
-    results: detailedResults }
+    results: detailedResults,
+    learningProgress: serializeLearningProgress(await ensureLearningProgress(req.user._id, quiz.documentId)),
+ }
  });
 }catch (error) {
     next(error);
 }
 };
+
 export const deleteQuiz = async (req, res, next) => {
     try {
         const quiz = await Quiz.findOne({

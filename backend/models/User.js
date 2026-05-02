@@ -22,6 +22,7 @@ const userSchema = new mongoose.Schema({
     verifyOtp: {type: String,default:''},
     verifyOtpExpireAt: {type: Number, default:0},
     isAccountVerified: {type: Boolean, default:false},
+    skipEmailCodeUntil: {type: Number, default:0},
     resetOtp:{type:String ,default:''},
     resetOtpExpiredAt:{type:Number ,default:0},
     profileImage: {
@@ -37,6 +38,7 @@ const userSchema = new mongoose.Schema({
         enum: ['active', 'suspended', 'banned'],
         default: 'active',
     },
+
     },{timestamps:true});
     userSchema.pre('save', async function () {
         if (!this.isModified('password')) {

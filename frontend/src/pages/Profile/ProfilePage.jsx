@@ -172,15 +172,15 @@ const ProfilePage = () => {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="page-shell">
       <PageHeader title="Profile Settings" />
 
-      <div className="relative overflow-hidden rounded-[2rem] border border-slate-200/70 bg-[linear-gradient(135deg,rgba(240,253,250,0.95),rgba(255,255,255,0.9),rgba(239,246,255,0.95))] p-6 shadow-xl shadow-slate-200/50 md:p-8">
-        <div className="absolute -top-16 right-0 h-40 w-40 rounded-full bg-emerald-200/40 blur-3xl" />
+      <div className="relative overflow-hidden rounded-[2rem] border border-slate-200/70 bg-[linear-gradient(135deg,rgba(244,246,255,0.95),rgba(255,255,255,0.92),rgba(239,246,255,0.95))] p-6 shadow-xl shadow-slate-200/50 md:p-8 animate-fade-soft">
+        <div className="absolute -top-16 right-0 h-40 w-40 rounded-full bg-indigo-200/40 blur-3xl" />
         <div className="absolute bottom-0 left-0 h-40 w-40 rounded-full bg-sky-200/40 blur-3xl" />
 
         <div className="relative grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-          <section className="rounded-[1.75rem] border border-white/70 bg-white/75 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-xl">
+          <section className="rounded-[1.75rem] border border-white/70 bg-white/75 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-xl animate-pop-in">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-center gap-5">
                 <div className="relative">
@@ -188,10 +188,10 @@ const ProfilePage = () => {
                     <img
                       src={imagePreview}
                       alt={username || "User"}
-                      className="h-28 w-28 rounded-[1.5rem] object-cover ring-4 ring-white shadow-xl shadow-emerald-500/15"
+                      className="h-28 w-28 rounded-[1.5rem] object-cover ring-4 ring-white shadow-xl shadow-indigo-500/15"
                     />
                   ) : (
-                    <div className="flex h-28 w-28 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-emerald-500 to-teal-500 text-3xl font-semibold text-white shadow-xl shadow-emerald-500/20">
+                    <div className="flex h-28 w-28 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-indigo-600 to-blue-600 text-3xl font-semibold text-white shadow-xl shadow-indigo-500/20">
                       {initials}
                     </div>
                   )}
@@ -211,7 +211,7 @@ const ProfilePage = () => {
                 </div>
 
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-indigo-700">
                     <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} />
                     {role}
                   </div>
@@ -228,7 +228,7 @@ const ProfilePage = () => {
                     Account Status
                   </p>
                   <div className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" strokeWidth={2.5} />
+                    <CheckCircle2 className="h-4 w-4 text-indigo-500" strokeWidth={2.5} />
                     {status}
                   </div>
                 </div>
@@ -256,7 +256,7 @@ const ProfilePage = () => {
                       type="text"
                       value={username}
                       onChange={(event) => setUsername(event.target.value)}
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"
+                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
                       required
                     />
                   </div>
@@ -272,7 +272,7 @@ const ProfilePage = () => {
                       type="email"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"
+                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
                       required
                     />
                   </div>
@@ -305,7 +305,7 @@ const ProfilePage = () => {
                   />
                 </div>
                 {selectedImageFile && (
-                  <p className="mt-3 text-xs font-medium text-emerald-700">
+                  <p className="mt-3 text-xs font-medium text-indigo-700">
                     Selected: {selectedImageFile.name}
                   </p>
                 )}
@@ -320,9 +320,9 @@ const ProfilePage = () => {
           </section>
 
           <section className="space-y-6">
-            <div className="rounded-[1.75rem] border border-slate-200/70 bg-white/80 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-xl">
+            <div className="rounded-[1.75rem] border border-slate-200/70 bg-white/80 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-xl animate-pop-in" style={{ animationDelay: '0.06s' }}>
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-emerald-100 text-slate-700">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 text-slate-700">
                   <Shield className="h-5 w-5" strokeWidth={2.1} />
                 </div>
                 <div>
@@ -351,7 +351,7 @@ const ProfilePage = () => {
               </div>
             </div>
 
-            <div className="rounded-[1.75rem] border border-slate-200/70 bg-white/80 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-xl">
+            <div className="rounded-[1.75rem] border border-slate-200/70 bg-white/80 p-6 shadow-lg shadow-slate-200/40 backdrop-blur-xl animate-pop-in" style={{ animationDelay: '0.12s' }}>
               <div className="mb-5 flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-100 to-rose-100 text-slate-700">
                   <Lock className="h-5 w-5" strokeWidth={2.1} />
@@ -376,7 +376,7 @@ const ProfilePage = () => {
                       value={currentPassword}
                       onChange={(event) => setCurrentPassword(event.target.value)}
                       required
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"
+                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
                     />
                   </div>
                 </div>
@@ -392,7 +392,7 @@ const ProfilePage = () => {
                       value={newPassword}
                       onChange={(event) => setNewPassword(event.target.value)}
                       required
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"
+                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
                     />
                   </div>
                 </div>
@@ -408,7 +408,7 @@ const ProfilePage = () => {
                       value={confirmNewPassword}
                       onChange={(event) => setConfirmNewPassword(event.target.value)}
                       required
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"
+                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 outline-none transition-all duration-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
                     />
                   </div>
                 </div>

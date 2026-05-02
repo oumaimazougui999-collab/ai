@@ -28,6 +28,15 @@ const generateSummary = async (documentId) => {
   }
 };
 
+const generateAudioSummary = async (summaryText) => {
+  try {
+    const response = await axiosInstance.post(API_PATHS.AI.GENERATE_AUDIO_SUMMARY, { summaryText });
+    return response.data?.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to generate audio summary' };
+  }
+};
+
 const chat = async (documentId, message) => {
   try {
     const response = await axiosInstance.post(API_PATHS.AI.CHAT, { documentId, question: message }); // Removed history from payload
@@ -55,12 +64,23 @@ const getChatHistory = async (documentId) => {
   }
 };
 
+const getSuggestedQuestions = async (documentId) => {
+  try {
+    const response = await axiosInstance.get(API_PATHS.AI.GET_SUGGESTED_QUESTIONS(documentId));
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to fetch suggested questions' };
+  }
+};
+
 const aiService = {
   generateFlashcards,
   generateQuiz,
   generateSummary,
+  generateAudioSummary,
   chat,
   explainConcept,
   getChatHistory,
+  getSuggestedQuestions,
 };
 export default aiService;

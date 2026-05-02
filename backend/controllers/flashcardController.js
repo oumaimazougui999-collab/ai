@@ -1,4 +1,5 @@
 import Flashcard from '../models/Flashcard.js';
+import User from '../models/User.js';
 
 // @desc    Get all flashcards for a document
 // @route   GET /api/flashcards/:documentId
@@ -68,9 +69,12 @@ export const reviewFlashcard = async (req, res, next) => {
     flashcardSet.cards[cardIndex].lastReviewed = new Date();
     flashcardSet.cards[cardIndex].reviewCount += 1;
     await flashcardSet.save();
+
     res.status(200).json({
         success: true,
-        data: flashcardSet.cards[cardIndex],
+        data: {
+            card: flashcardSet.cards[cardIndex]
+        },
         message: 'Flashcard reviewed successfully'
     }); 
     
@@ -107,13 +111,71 @@ export const toggleStarFlashcard = async (req, res, next) => {
     flashcardSet.cards[cardIndex].lastReviewed = new Date();
     flashcardSet.cards[cardIndex].reviewCount += 1;
     await flashcardSet.save();
+
     res.status(200).json({
         success: true,
-        data: flashcardSet,
+        data: {
+            flashcardSet
+        },
         message: `Flashcard marked as ${flashcardSet.cards[cardIndex].isStarred ? "understood" : "not understood"}`
     });
     } catch (error) {
         next(error);        
+        }
+};
+
+// @desc    Set flashcard understanding status explicitly
+// @route   PUT /api/flashcards/:cardId/evaluation
+// @access  Private
+export const setFlashcardEvaluation = async (req, res, next) => {
+ try {
+    const { understood } = req.body;
+
+    if (typeof understood !== 'boolean') {
+        return res.status(400).json({
+            success: false,
+            error: "The 'understood' field must be a boolean",
+            statusCode: 400,
+        });
+    }
+
+    const flashcardSet = await Flashcard.findOne({
+        'cards._id': req.params.cardId,
+        userId: req.user._id
+    });
+
+    if (!flashcardSet) {
+        return res.status(404).json({
+            success: false,
+            error: "Flashcard set or card not found",
+            statusCode: 404,
+        });
+    }
+
+    const cardIndex = flashcardSet.cards.findIndex(card => card._id.toString() === req.params.cardId);
+    if (cardIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            error: "Card not found in flashcard set",
+            statusCode: 404,
+        });
+    }
+
+    flashcardSet.cards[cardIndex].isStarred = understood;
+    flashcardSet.cards[cardIndex].lastReviewed = new Date();
+    flashcardSet.cards[cardIndex].reviewCount += 1;
+    await flashcardSet.save();
+
+    res.status(200).json({
+        success: true,
+        data: {
+            flashcardSet,
+            card: flashcardSet.cards[cardIndex]
+        },
+        message: `Flashcard marked as ${understood ? "understood" : "not understood"}`
+    });
+    } catch (error) {
+        next(error);
         }
 };
 

@@ -23,7 +23,7 @@ export const register = async (req,res,next) => {
                 success: false,
                 error:
                 existingEmailUser
-                ? "Email already "
+                ? "Email already in use"
                 : "Username already taken",
                 statusCode: 400,
             });
@@ -38,30 +38,18 @@ export const register = async (req,res,next) => {
             status: 'active',
             isAccountVerified: role === 'admin',
         });
-        if (role !== 'admin') {
-            const otp = Math.floor(100000 + Math.random() * 900000).toString();
-            user.verifyOtp = otp;
-            user.verifyOtpExpireAt = Date.now() + 10 * 60 * 1000;
-            await user.save();
 
-            const verificationEmail = getVerificationEmailTemplate(otp);
-            const mailOptions ={
-                from: `"AI Assistant" <${process.env.SENDER_EMAIL}>`,
-                to: email,
-                subject: verificationEmail.subject,
-                text: verificationEmail.text,
-                html: verificationEmail.html
-            };
+        let token = null;
 
-            await transporter.sendMail(mailOptions);
+        if (role === 'admin') {
+            token = generateToken(user._id);
+            res.cookie("token", token, { 
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none":"strict",
+            maxAge: 7 * 24 * 60 * 60 * 1000 });
         }
 
-        const token = generateToken(user._id);
-         res.cookie("token", token, { 
-         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none":"strict",
-        maxAge: 7 * 24 * 60 * 60 * 1000 });
         res.status(201).json({
             success: true,
             user: {
@@ -75,9 +63,10 @@ export const register = async (req,res,next) => {
                 createdAt: user.createdAt,
             },
             token,
+            requiresEmailVerification: role !== 'admin',
             message: role === 'admin'
                 ? "Admin registered successfully."
-                : "User registered successfully. Verification email sent.",
+                : "User registered successfully. Sign in to receive your verification code.",
         });
         }catch (error) {
         next(error);
@@ -98,7 +87,7 @@ export const login = async (req,res,next) => {
     if (!user) {
         return res.status(401).json({
             success: false,
-            error: "Invalid credebtials",
+            error: "Invalid credentials",
             statusCode: 401,    
         });
     }
@@ -128,10 +117,10 @@ export const login = async (req,res,next) => {
             statusCode: 403,
         });
     }
+    const canSkipEmailCode =
+        user.role !== 'admin' && user.skipEmailCodeUntil > Date.now();
 
-    const token = generateToken(user._id);
-
-    if (user.role !== 'admin' && !user.isAccountVerified) {
+    if (user.role !== 'admin' && !canSkipEmailCode) {
         const otp = Math.floor(100000 + Math.random() * 900000).toString();
         user.verifyOtp = otp;
         user.verifyOtpExpireAt = Date.now() + 10 * 60 * 1000;
@@ -145,7 +134,21 @@ export const login = async (req,res,next) => {
             text: verificationEmail.text,
             html: verificationEmail.html,
         });
+
+        return res.status(200).json({
+            success: true,
+            requiresEmailVerification: true,
+            email: user.email,
+            message: "Verification code sent to your email. Enter it to complete sign in.",
+        });
     }
+
+    if (canSkipEmailCode) {
+        user.skipEmailCodeUntil = 0;
+        await user.save();
+    }
+
+    const token = generateToken(user._id);
 
     res.cookie("token", token, { 
     httpOnly: true,
@@ -164,9 +167,7 @@ export const login = async (req,res,next) => {
             isAccountVerified: user.isAccountVerified,
         },
         token,
-        message: user.isAccountVerified
-            ? "login successful"
-            : "login successful. Verification email sent.",
+        message: "Login successful.",
     });
     } catch (error) {
         next(error);
@@ -308,19 +309,44 @@ try {    const {currentPassword,newPassword} = req.body;
 }};
 export const sendVerifyOtp = async (req,res)=>{
     try{
-        const userId = req.user.id;
-        const user = await User.findById(userId);
+        const normalizedEmail = req.body?.email?.trim().toLowerCase();
+
+        if (!normalizedEmail) {
+            return res.status(400).json({
+                success: false,
+                message: 'Email is required',
+            });
+        }
+
+        const user = await User.findOne({ email: normalizedEmail });
         if (!user) {
             return res.status(404).json({
                 success: false,
                 error: "User not found",
             });
         }
-         if (user.isAccountVerified) {
+
+        if (user.role === 'admin') {
             return res.status(400).json({
-            success: false,
-            error: "Account already verified",
-              });}
+                success: false,
+                message: 'This account does not require email code sign-in',
+            });
+        }
+
+        if (user.status === 'suspended') {
+            return res.status(403).json({
+                success: false,
+                message: 'Your account has been suspended',
+            });
+        }
+
+        if (user.status === 'banned') {
+            return res.status(403).json({
+                success: false,
+                message: 'Your account has been banned',
+            });
+        }
+
         const otp = Math.floor(100000 + Math.random() * 900000).toString();
         user.verifyOtp = otp;
         user.verifyOtpExpireAt = Date.now() + 10 * 60 * 1000; 
@@ -336,7 +362,7 @@ export const sendVerifyOtp = async (req,res)=>{
         await transporter.sendMail(mailOptions); 
          res.status(200).json({
         success: true,
-        message: "OTP sent to email",
+        message: "Verification code sent to your email",
     });
 }
     catch (error){
@@ -346,16 +372,34 @@ export const sendVerifyOtp = async (req,res)=>{
 };
 export const verifyEmail = async(req,res)=>{
     try{
-    const userId = req.user.id;
+    const normalizedEmail = req.body?.email?.trim().toLowerCase();
     const {otp}= req.body;
-    if(!userId||!otp){
-        return res.json({ success:false,message:'Missing Details'});
+    if(!normalizedEmail || !otp){
+        return res.status(400).json({ success:false,message:'Email and OTP are required'});
     }
-    const user = await User.findById(userId);
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       return res.status(404).json({
         success: false,
         error: "User not found",
+      });
+    }
+    if (user.role === 'admin') {
+      return res.status(400).json({
+        success: false,
+        error: "This account does not require email code sign-in",
+      });
+    }
+    if (user.status === 'suspended') {
+      return res.status(403).json({
+        success: false,
+        error: "Your account has been suspended",
+      });
+    }
+    if (user.status === 'banned') {
+      return res.status(403).json({
+        success: false,
+        error: "Your account has been banned",
       });
     }
     if (user.verifyOtp ===''||user.verifyOtp !==otp) {
@@ -373,10 +417,30 @@ export const verifyEmail = async(req,res)=>{
     user.isAccountVerified = true;
     user.verifyOtp = "";
     user.verifyOtpExpireAt = 0;
+    user.skipEmailCodeUntil = 0;
     await user.save();
+
+    const token = generateToken(user._id);
+
+    res.cookie("token", token, { 
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none":"strict",
+    maxAge: 7 * 24 * 60 * 60 * 1000 });
+
     res.status(200).json({
       success: true,
-      message: "Email verified successfully",
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        profileImage: user.profileImage,
+        role: user.role,
+        status: user.status || 'active',
+        isAccountVerified: user.isAccountVerified,
+      },
+      token,
+      message: "Login successful.",
     });
     }
     catch(error){
@@ -445,12 +509,16 @@ export const resetPassword = async(req,res)=>{
             return res.status(400).json({ success: false,message:'OTP expired'});
         }
         user.password = newPassword;
+        user.isAccountVerified = true;
+        user.skipEmailCodeUntil = Date.now() + 15 * 60 * 1000;
+        user.verifyOtp = '';
+        user.verifyOtpExpireAt = 0;
         user.resetOtp = '';
         user.resetOtpExpiredAt = 0;
         await user.save();
         return res.status(200).json({
             success: true,
-            message: "Password reset successful",
+            message: "Password reset successful. You can sign in without an email code this time.",
         });
 
     }

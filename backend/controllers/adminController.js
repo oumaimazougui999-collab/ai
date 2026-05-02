@@ -3,6 +3,8 @@ import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import ChatHistory from '../models/ChatHistory.js';
+import transporter from '../config/nodemailer.js';
+import { getAdminFeedbackEmailTemplate } from '../utils/emailTemplates.js';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -178,11 +180,11 @@ const getUserLearningSnapshot = async (userId) => {
     flashcardSets.forEach((set) => {
         totalFlashcards += set.cards.length;
         selfEvaluatedFlashcards += set.cards.filter((card) => hasObservedFlashcardEvaluation(card)).length;
-        understoodFlashcards += set.cards.filter((card) => hasObservedFlashcardEvaluation(card) && card.isStarred).length;
+        understoodFlashcards += set.cards.filter((card) => card.isStarred).length;
     });
 
-    const selfEvaluationPercentage = selfEvaluatedFlashcards > 0
-        ? Math.round((understoodFlashcards / selfEvaluatedFlashcards) * 100)
+    const selfEvaluationPercentage = totalFlashcards > 0
+        ? Math.round((understoodFlashcards / totalFlashcards) * 100)
         : 0;
 
     const averageScore = completedQuizDocs.length > 0
@@ -221,6 +223,41 @@ const getUserLearningSnapshot = async (userId) => {
 
     const masteryScore = Math.round((averageScore * 0.6) + (selfEvaluationPercentage * 0.4));
 
+    const documentProgress = documents.map((document) => {
+        const docId = document._id.toString();
+        const docFlashcards = flashcardSets
+            .filter((set) => set.documentId && set.documentId._id.toString() === docId)
+            .flatMap((set) => set.cards);
+        const docTotalFlashcards = docFlashcards.length;
+        const docUnderstoodFlashcards = docFlashcards.filter((card) => card.isStarred).length;
+        const docFlashcardPercentage = docTotalFlashcards > 0
+            ? Math.round((docUnderstoodFlashcards / docTotalFlashcards) * 100)
+            : 0;
+
+        const docQuizzes = completedQuizDocs.filter((quiz) => quiz.documentId && quiz.documentId._id.toString() === docId);
+        const docQuizAverage = docQuizzes.length > 0
+            ? Math.round(docQuizzes.reduce((sum, quiz) => sum + quiz.score, 0) / docQuizzes.length)
+            : 0;
+
+        const docMasteryScore = docTotalFlashcards > 0 || docQuizzes.length > 0
+            ? Math.round((docQuizAverage * 0.6) + (docFlashcardPercentage * 0.4))
+            : 0;
+
+        return {
+            id: docId,
+            title: document.title,
+            fileName: document.fileName,
+            status: document.status,
+            createdAt: document.createdAt,
+            lastAccessed: document.lastaccessed,
+            progress: docMasteryScore,
+            flashcardCount: docTotalFlashcards,
+            understoodFlashcards: docUnderstoodFlashcards,
+            quizCount: docQuizzes.length,
+            averageQuizScore: docQuizAverage,
+        };
+    });
+
     return {
         overview: {
             totalDocuments,
@@ -238,14 +275,7 @@ const getUserLearningSnapshot = async (userId) => {
             quizTrend,
             flashcardBreakdown,
         },
-        documents: documents.map((document) => ({
-            id: document._id,
-            title: document.title,
-            fileName: document.fileName,
-            status: document.status,
-            createdAt: document.createdAt,
-            lastAccessed: document.lastaccessed,
-        })),
+        documents: documentProgress,
         recentQuizzes: recentQuizzes.map((quiz) => ({
             id: quiz._id,
             title: quiz.title,
@@ -361,6 +391,56 @@ export const getUserDetails = async (req, res, next) => {
                 user: formatUserResponse(user),
                 learning,
             },
+        });
+    } catch (error) {
+        return handleControllerError(res, error, next);
+    }
+};
+
+export const sendUserFeedbackEmail = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.params.id)
+            .select('username email role status');
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                error: 'User not found',
+                statusCode: 404,
+            });
+        }
+
+        const subject = req.body?.subject?.trim();
+        const message = req.body?.message?.trim();
+
+        if (!subject || !message) {
+            return res.status(400).json({
+                success: false,
+                error: 'Subject and message are required',
+                statusCode: 400,
+            });
+        }
+
+        const learning = await getUserLearningSnapshot(user._id);
+        const feedbackEmail = getAdminFeedbackEmailTemplate({
+            adminName: req.user?.username || 'Admin',
+            userName: user.username,
+            subject,
+            message,
+            learning,
+        });
+
+        await transporter.sendMail({
+            from: `"AI Assistant" <${process.env.SENDER_EMAIL || process.env.SMTP_USER}>`,
+            to: user.email,
+            subject: feedbackEmail.subject,
+            text: feedbackEmail.text,
+            html: feedbackEmail.html,
+        });
+
+        res.status(200).json({
+            success: true,
+            message: `Feedback email sent to ${user.email}`,
         });
     } catch (error) {
         return handleControllerError(res, error, next);

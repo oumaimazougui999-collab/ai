@@ -36,6 +36,18 @@ const toggleStar = async (cardId) => {
   }
 };
 
+const setEvaluation = async (cardId, understood) => {
+  try {
+    const response = await axiosInstance.put(
+      API_PATHS.FLASHCARDS.SET_EVALUATION(cardId),
+      { understood }
+    );
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to update flashcard progress' };
+  }
+};
+
 const deleteFlashcardSet = async (id) => {
   try {
     const response = await axiosInstance.delete(API_PATHS.FLASHCARDS.DELETE_FLASHCARD_SET(id));
@@ -45,11 +57,14 @@ const deleteFlashcardSet = async (id) => {
   }
 };
 
+
+
 const flashcardService = {
   getAllFlashcardSets,
   getFlashcardsForDocument,
   reviewFlashcard,
   toggleStar,
+  setEvaluation,
   deleteFlashcardSet,
 };
 

@@ -4,7 +4,7 @@ import { Play, BarChart2, Trash2, Award } from 'lucide-react';
 import moment from 'moment';
 const QuizCard = ({ quiz, onDelete }) => {
     return (
-        <div className="group relative bg-white/80 backdrop-blur-xl border-2 border-slate-200 hover:border-emerald-500 rounded-2xl p-4 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/10 flex flex-col justify-between">
+        <div className="group relative bg-white/80 backdrop-blur-xl border-2 border-slate-200 hover:border-indigo-500 rounded-2xl p-4 transition-all duration-200 hover:shadow-lg hover:shadow-indigo-500/10 flex flex-col justify-between">
             <button
                 onClick={(e) => {
                     e.stopPropagation();
@@ -18,9 +18,9 @@ const QuizCard = ({ quiz, onDelete }) => {
             <div className="space-y-4">
                 {/* Status Badge */}
                 <div className="inline-flex items-center gap-1.5 py-1 rounded-lg text-xs font-semibold">
-                    <div className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1">
-                        <Award className="w-3.5 h-3.5 text-emerald-600" strokeWidth={2.5} />
-                        <span className="text-emerald-700">Score: {quiz?.score}</span>
+                    <div className="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1">
+                        <Award className="w-3.5 h-3.5 text-indigo-600" strokeWidth={2.5} />
+                        <span className="text-indigo-700">Score: {quiz?.score}</span>
                     </div>
                 </div>
             
@@ -50,7 +50,7 @@ const QuizCard = ({ quiz, onDelete }) => {
             </div>
             {/* Action Button */}
             <div className="mt-2 pt-4 border-t border-slate-100">
-                {quiz?.userAnswers?.length > 0 ? (
+                {quiz?.completedAt ? (
                     <Link to={`/quizzes/${quiz._id}/results`}>
                         <button className="up/btn w-full inline-flex items-center justify-center gap-2 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-all duration-200 active:scale-95 cursor-pointer">
                             <BarChart2 className="w-4 h-4" strokeWidth={2.5} />
@@ -60,7 +60,7 @@ const QuizCard = ({ quiz, onDelete }) => {
                 ) : (
                     <Link
                 to={`/quizzes/${quiz._id}`}
-                className="group relative w-full h-11 flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-emerald-500/25 active:scale-95 overflow-hidden"
+                className="group relative w-full h-11 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 active:scale-95 overflow-hidden"
                 >
                 <Play className="w-4 h-4" strokeWidth={2.5} />
                 Start Quiz

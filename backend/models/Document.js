@@ -17,6 +17,10 @@ const documentSchema = new mongoose.Schema({
     filePath: {
         type: String,
         required: true},
+    previewFilePath: {
+        type: String,
+        default: '',
+    },
     fileSize: {
         type: Number,
         required: true},
@@ -50,6 +54,10 @@ status: {
     type: String,
     enum: ['processing', 'ready', 'failed'],
     default: 'processing',
+},
+errorMessage: {
+    type: String,
+    default: '',
 }}
 ,{ timestamps:true} );
 documentSchema.index({userId:1,uploadDate:-1});
