@@ -172,7 +172,7 @@ const AdminUserProgressPage = () => {
               </p>
             </div>
             <div className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${docAccent.badge}`}>
-              <Target className="h-4 w-4" />
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white/60 shadow-sm mr-1"><Target size={14} strokeWidth={2.4} /></div>
               <span>{describeScore(docScore)}</span>
             </div>
           </div>
@@ -194,7 +194,7 @@ const AdminUserProgressPage = () => {
                         : 'border-slate-200 bg-white text-slate-600 hover:border-violet-200 hover:bg-violet-50/40'
                     }`}
                   >
-                    <FileText className={`h-4 w-4 ${isSelected ? '' : 'text-slate-400 group-hover:text-slate-500'}`} />
+                    <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-all ${isSelected ? 'bg-white/60 shadow-sm' : 'bg-slate-100 group-hover:bg-violet-100 text-slate-400 group-hover:text-violet-500'}`}><FileText size={14} strokeWidth={2.2} /></div>
                     <span className="max-w-[120px] truncate">{doc.title}</span>
                     <ChevronRight className={`h-3.5 w-3.5 transition-transform ${isSelected ? 'rotate-90' : 'text-slate-300'}`} />
                   </button>
@@ -271,8 +271,10 @@ const AdminUserProgressPage = () => {
         <div className="feedback-orb feedback-orb-b" />
 
         <form onSubmit={handleSendFeedback} className="relative space-y-3">
-          <label htmlFor="feedback-message" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-violet-500">
-            <MessageSquareText size={14} strokeWidth={2.1} />
+          <label htmlFor="feedback-message" className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-violet-500">
+            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-violet-100 text-violet-600 shadow-sm">
+              <MessageSquareText size={14} strokeWidth={2.2} />
+            </div>
             Feedback
           </label>
 
@@ -286,8 +288,10 @@ const AdminUserProgressPage = () => {
               placeholder="Share encouragement, next steps, or specific advice based on this learner's progress."
               className="feedback-input min-h-[52px] w-full resize-none rounded-2xl border border-violet-100 bg-white/90 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-300 focus:bg-white"
             />
-            <Button type="submit" disabled={sendingFeedback} className="feedback-send-button min-w-[160px] self-start md:self-auto">
-              <Send size={14} strokeWidth={2.1} />
+            <Button type="submit" disabled={sendingFeedback} className="feedback-send-button min-w-[160px] self-start md:self-auto gap-2.5">
+              <div className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
+                <Send size={12} strokeWidth={2.4} />
+              </div>
               {sendingFeedback ? 'Sending...' : 'Send Feedback'}
             </Button>
           </div>

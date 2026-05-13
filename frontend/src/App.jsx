@@ -18,6 +18,11 @@ import FlashcardPage from './pages/Flashcards/FlashcardPage.jsx';
 import QuizTakePage from './pages/Quizzes/QuizTakePage.jsx';
 import QuizResultPage from './pages/Quizzes/QuizResultPage.jsx';
 import ProfilePage from './pages/Profile/ProfilePage.jsx';
+import NotesPage from './pages/Notes/NotesPage.jsx';
+import ProgressPage from './pages/Progress/ProgressPage.jsx';
+import Community from './pages/Community.jsx';
+import CommunityDocumentDetail from './pages/CommunityDocumentDetail.jsx';
+import MessagesPage from './pages/Messages/MessagesPage.jsx';
 import NotFoundPage from './pages/Quizzes/NotFoundPage.jsx';
 import AdminPage from './pages/Admin/AdminPage.jsx';
 import AdminUsersPage from './pages/Admin/AdminUsersPage.jsx';
@@ -89,11 +94,15 @@ const App = () => {
             <Route path="/exam-calendar" element={<Navigate to="/calendar" replace />} />
             <Route path="/favorites" element={<Navigate to="/calendar" replace />} />
             <Route path="/flashcards" element={<FlashcardsListPage />} />
-            <Route path="/progress" element={<Navigate to="/flashcards" replace />} />
             <Route path="/documents/:id/flashcards" element={<FlashcardPage />} />
             <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
             <Route path="/quizzes/:quizId/results" element={<QuizResultPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/notes" element={<NotesPage />} />
+            <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/community" element={<Community />} />
+            <Route path="/community/document/:id" element={<CommunityDocumentDetail />} />
+            <Route path="/messages" element={<MessagesPage />} />
           </Route>
 
           <Route element={<AdminRoute />}>

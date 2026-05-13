@@ -26,7 +26,7 @@ const getLogoMarkup = () => `
     </tr>
   </table>`;
 
-const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote, bodyContent, footerText }) => {
+const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote, bodyContent, footerText, headerMessage }) => {
     const html = `
     <!DOCTYPE html>
     <html lang="en">
@@ -47,7 +47,7 @@ const buildEmailLayout = ({ eyebrow, title, intro, code, expiresIn, footerNote, 
                       ${eyebrow}
                     </div>
                     <p style="margin:16px 0 0;color:rgba(255,255,255,0.9);font-size:15px;line-height:1.7;">
-                      Secure access for your learning workspace.
+                      ${headerMessage || 'Secure access for your learning workspace.'}
                     </p>
                   </td>
                 </tr>
@@ -184,3 +184,54 @@ export const getAdminFeedbackEmailTemplate = ({ adminName, userName, subject, me
         }),
     };
 };
+
+export const getExamReminderEmailTemplate = (userName, subject, date, time) => {
+    const safeUserName = escapeHtml(userName || 'Student');
+    const safeSubject = escapeHtml(subject || 'your upcoming exam');
+    
+    // Format the date for reading
+    const parsedDate = new Date(date);
+    const dateStr = isNaN(parsedDate.getTime()) ? date : parsedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const timeStr = time ? `at ${time}` : '';
+
+    return {
+        subject: `Reminder: ${subject} exam tomorrow!`,
+        text: `Hi ${safeUserName},\n\nJust a quick reminder that your exam for ${safeSubject} is scheduled for tomorrow, ${dateStr} ${timeStr}.\n\nDon't forget to review your materials on the platform!\n\nGood luck!`,
+        html: buildEmailLayout({
+            eyebrow: '🔔 EXAM REMINDER',
+            title: `Your exam is tomorrow!`,
+            intro: `Hi <strong>${safeUserName}</strong>, this is an automated reminder that your <strong>${safeSubject}</strong> exam is scheduled for tomorrow.`,
+            headerMessage: 'Stay prepared and conquer your upcoming exams.',
+            bodyContent: `
+              <div style="margin:0 0 24px;padding:32px;border:none;border-radius:24px;background:linear-gradient(145deg, #f8faff, #f1f5ff);box-shadow:inset 0 2px 4px rgba(255,255,255,0.8), 0 8px 24px rgba(79, 70, 229, 0.04);text-align:center;">
+                
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:24px;">
+                  <tr>
+                    <td align="center">
+                      <div style="width:64px;height:64px;background:linear-gradient(135deg, #f59e0b, #f97316);border-radius:20px;display:inline-block;line-height:64px;box-shadow:0 12px 24px rgba(245, 158, 11, 0.25);">
+                        <span style="font-size:32px;vertical-align:middle;color:white;">📅</span>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <div style="font-size:13px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#818cf8;margin-bottom:8px;">Exam Date</div>
+                <div style="font-size:28px;font-weight:900;color:#1e293b;margin-bottom:20px;letter-spacing:-0.02em;">${dateStr}</div>
+                ${time ? `
+                <div style="width:40px;height:2px;background:#e2e8f0;margin:0 auto 20px;"></div>
+                <div style="font-size:13px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#818cf8;margin-bottom:8px;">Exam Time</div>
+                <div style="font-size:24px;font-weight:800;color:#334155;">${time}</div>
+                ` : ''}
+              </div>
+              <div style="background:#fff7ed;border-left:4px solid #f59e0b;padding:16px 20px;border-radius:0 12px 12px 0;margin:0 0 16px;">
+                <p style="margin:0;font-size:15px;line-height:1.6;color:#9a3412;font-weight:500;">
+                  <strong>Pro Tip:</strong> Ensure you are fully prepared. Take a moment today to review your summaries, run through flashcards, and complete practice quizzes.
+                </p>
+              </div>
+            `,
+            footerNote: `We wish you the best of luck on your exam! You've got this.`,
+            footerText: `Sent by ${APP_NAME} to help you stay on track.`,
+        }),
+    };
+};
+

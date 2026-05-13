@@ -1,0 +1,145 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 1874 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 48 777.89 Tm
+(flutter) Tj
+/F1 11 Tf
+1 0 0 1 48 749.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 733.89 Tm
+(Chapitre 6) Tj
+/F1 11 Tf
+1 0 0 1 48 717.89 Tm
+(Navigation) Tj
+/F1 11 Tf
+1 0 0 1 48 701.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 685.89 Tm
+(-- 1 of 6 --) Tj
+/F1 11 Tf
+1 0 0 1 48 669.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 653.89 Tm
+(1- Routes on the fly) Tj
+/F1 11 Tf
+1 0 0 1 48 637.89 Tm
+(Source :) Tj
+/F1 11 Tf
+1 0 0 1 48 621.89 Tm
+(https://www.youtube.com/watch?v=QovYufMP6c0&list=PL3aG1K3LWCrdSez8heDG7Qi3Blh_7fRo) Tj
+/F1 11 Tf
+1 0 0 1 48 605.89 Tm
+(1&ab_channel=Code2Start) Tj
+/F1 11 Tf
+1 0 0 1 48 589.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 573.89 Tm
+(-- 2 of 6 --) Tj
+/F1 11 Tf
+1 0 0 1 48 557.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 541.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 525.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 509.89 Tm
+(-- 3 of 6 --) Tj
+/F1 11 Tf
+1 0 0 1 48 493.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 477.89 Tm
+(2- Named routes \(in the main.dart\)) Tj
+/F1 11 Tf
+1 0 0 1 48 461.89 Tm
+(Main.dart home.dart) Tj
+/F1 11 Tf
+1 0 0 1 48 445.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 429.89 Tm
+(-- 4 of 6 --) Tj
+/F1 11 Tf
+1 0 0 1 48 413.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 397.89 Tm
+(3- Named routes \(in a separate routes.dart file\)) Tj
+/F1 11 Tf
+1 0 0 1 48 381.89 Tm
+(main.dart routes.dart) Tj
+/F1 11 Tf
+1 0 0 1 48 365.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 349.89 Tm
+(-- 5 of 6 --) Tj
+/F1 11 Tf
+1 0 0 1 48 333.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 317.89 Tm
+(4- Passing arguments to named route) Tj
+/F1 11 Tf
+1 0 0 1 48 301.89 Tm
+(https://www.youtube.com/watch?v=ADMAwQHWcEw&list=PL3aG1K3LWCrdSez8heDG7Qi3Blh_7fRo) Tj
+/F1 11 Tf
+1 0 0 1 48 285.89 Tm
+(1&index=3&ab_channel=Code2Start) Tj
+/F1 11 Tf
+1 0 0 1 48 269.89 Tm
+(home.dart) Tj
+/F1 11 Tf
+1 0 0 1 48 253.89 Tm
+(student.dart) Tj
+/F1 11 Tf
+1 0 0 1 48 237.89 Tm
+(page1.dart) Tj
+/F1 11 Tf
+1 0 0 1 48 221.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 205.89 Tm
+(-- 6 of 6 --) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000002080 00000 n 
+0000002222 00000 n 
+0000002279 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+2328
+%%EOF

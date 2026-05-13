@@ -1,4 +1,5 @@
 export const EXAM_STORAGE_PREFIX = 'exam-calendar-events';
+export const EXAM_REMINDERS_CHANGED_EVENT = 'exam-reminders-changed';
 const EXAM_REMINDER_LOG_PREFIX = 'exam-calendar-reminded';
 const DEFAULT_EXAM_TIME = '09:00';
 const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;
@@ -6,6 +7,14 @@ const ONE_DAY_IN_MS = 24 * 60 * 60 * 1000;
 export const getExamStorageKey = (userId) => `${EXAM_STORAGE_PREFIX}:${userId || 'guest'}`;
 
 const getReminderLogKey = (userId) => `${EXAM_REMINDER_LOG_PREFIX}:${userId || 'guest'}`;
+
+export const emitExamRemindersChanged = () => {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  window.dispatchEvent(new window.CustomEvent(EXAM_REMINDERS_CHANGED_EVENT));
+};
 
 const parseReminderLog = (rawValue) => {
   if (!rawValue) {
@@ -27,6 +36,8 @@ export const getBrowserNotificationPermission = () => {
 
   return window.Notification.permission;
 };
+
+export const canSendBrowserNotifications = () => getBrowserNotificationPermission() === 'granted';
 
 export const requestBrowserNotificationPermission = async () => {
   if (typeof window === 'undefined' || !('Notification' in window)) {
@@ -50,6 +61,15 @@ export const readStoredExams = (userId) => {
   }
 };
 
+export const saveStoredExams = (userId, exams) => {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  window.localStorage.setItem(getExamStorageKey(userId), JSON.stringify(exams));
+  emitExamRemindersChanged();
+};
+
 const readReminderLog = (userId) => {
   if (typeof window === 'undefined') {
     return {};
@@ -64,6 +84,7 @@ const writeReminderLog = (userId, reminderLog) => {
   }
 
   window.localStorage.setItem(getReminderLogKey(userId), JSON.stringify(reminderLog));
+  emitExamRemindersChanged();
 };
 
 const buildExamDateTime = (exam) => new Date(`${exam.date}T${exam.time || DEFAULT_EXAM_TIME}`);
@@ -119,4 +140,21 @@ export const formatExamReminderMessage = (exam) => {
     : 'time not set';
 
   return `${exam.subject} is scheduled for ${dateLabel} at ${timeLabel}.`;
+};
+
+export const showBrowserExamNotification = ({ title, body, tag }) => {
+  if (typeof window === 'undefined' || !('Notification' in window) || window.Notification.permission !== 'granted') {
+    return false;
+  }
+
+  try {
+    new window.Notification(title, {
+      body,
+      tag,
+    });
+
+    return true;
+  } catch {
+    return false;
+  }
 };

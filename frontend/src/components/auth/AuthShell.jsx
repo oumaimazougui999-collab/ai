@@ -1,95 +1,61 @@
 import React from 'react';
-import { BookOpenCheck, BrainCircuit, ChartSpline, Sparkles, Target } from 'lucide-react';
-import BrandLogo from '../common/BrandLogo';
+import { BrainCircuit } from 'lucide-react';
 
-const highlights = [
-  {
-    icon: BrainCircuit,
-    title: 'AI study coach',
-    description: 'Generate summaries, quizzes, and flashcards from your course material in minutes.',
-  },
-  {
-    icon: Target,
-    title: 'Progress-driven learning',
-    description: 'Track momentum, revisit weak areas, and build a smarter study routine.',
-  },
-  {
-    icon: BookOpenCheck,
-    title: 'Built for real students',
-    description: 'A focused workspace for revision, comprehension, and long-term retention.',
-  },
-];
-
-const AuthShell = ({ title, subtitle, children, footer }) => {
+const AuthShell = ({ title, subtitle, children, footer, eyebrow = 'Welcome back!' }) => {
   return (
-    <div className="relative min-h-screen overflow-hidden px-4 py-8 sm:px-6 lg:px-10">
-      <div className="hero-orb left-[-120px] top-[-80px] h-72 w-72 bg-indigo-300/24" />
-      <div className="hero-orb right-[-120px] top-[22%] h-80 w-80 bg-blue-300/20" />
-      <div className="hero-orb bottom-[-120px] left-[20%] h-72 w-72 bg-amber-200/18" />
+    <div className="auth-page-bg relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
+      {/* Background Blobs */}
+      <div className="animate-blob absolute -left-20 -top-20 h-96 w-96 rounded-full bg-purple-300 opacity-30 mix-blend-multiply blur-3xl filter" />
+      <div className="animate-blob animation-delay-2000 absolute -right-20 -top-20 h-96 w-96 rounded-full bg-blue-300 opacity-30 mix-blend-multiply blur-3xl filter" />
+      <div className="animate-blob animation-delay-4000 absolute -bottom-20 left-20 h-96 w-96 rounded-full bg-pink-300 opacity-30 mix-blend-multiply blur-3xl filter" />
 
-      <div className="relative mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
-        <section className="hidden lg:block">
-          <div className="max-w-xl">
-            <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-indigo-200/80 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-indigo-700 shadow-lg shadow-indigo-100/70">
-              <Sparkles className="h-4 w-4" strokeWidth={2.5} />
-              Learning Platform
+      <div className="animate-entrance glass-auth-card relative z-10 w-full max-w-4xl shadow-2xl">
+        <div className="grid lg:grid-cols-[40%_60%]">
+          {/* Left Sidebar - Visual branding */}
+          <div className="auth-gradient-sidebar hidden flex-col items-center justify-center p-12 text-center lg:flex">
+            <div className="animate-float-gentle relative mb-8 flex h-24 w-24 items-center justify-center rounded-[32px] bg-white/40 shadow-xl backdrop-blur-md">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 shadow-lg">
+                <BrainCircuit className="h-10 w-10 text-white" />
+              </div>
+              
+              {/* Decorative elements around logo */}
+              <div className="absolute -left-4 top-0 h-2 w-2 rounded-full bg-white opacity-60" />
+              <div className="absolute -right-2 top-10 h-3 w-3 rounded-full bg-white opacity-40" />
+              <div className="absolute bottom-2 left-6 h-1.5 w-1.5 rounded-full bg-white opacity-50" />
             </div>
-            <h1 className="max-w-lg text-5xl font-bold leading-[1.02] text-slate-950">
-              Study with an interface that feels built for real momentum.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">
-              AI Assistant turns your notes, PDFs, and revision sessions into a guided learning system with structure, clarity, and progress you can actually feel.
+            
+            <h1 className="mb-3 text-2xl font-bold text-slate-800">{eyebrow}</h1>
+            <p className="max-w-[200px] text-sm leading-relaxed text-slate-600 opacity-80">
+              Sign in to continue your study session
             </p>
-
-            <div className="mt-10 grid gap-4">
-              {highlights.map((item) => (
-                <div key={item.title} className="app-panel rounded-[26px] p-5">
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 text-white shadow-lg shadow-indigo-200/80">
-                      <item.icon className="h-5 w-5" strokeWidth={2.4} />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-600">{item.description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex items-center gap-4 rounded-[26px] border border-slate-200/70 bg-white/70 p-5 shadow-lg shadow-slate-200/60 backdrop-blur-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950 text-white">
-                <ChartSpline className="h-6 w-6" strokeWidth={2.2} />
-              </div>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Designed for flow</p>
-                <p className="mt-1 text-sm text-slate-700">
-                  A calmer visual system, stronger hierarchy, and a cleaner study rhythm across the platform.
-                </p>
-              </div>
-            </div>
+            
+            {/* Soft decorative shapes */}
+            <div className="absolute -left-10 bottom-10 h-32 w-32 rounded-full bg-white/20 blur-2xl" />
+            <div className="absolute -right-5 top-20 h-24 w-24 rounded-full bg-purple-400/10 blur-xl" />
           </div>
-        </section>
 
-        <section className="auth-shell relative px-5 py-6 sm:px-8 sm:py-8">
-          <div className="relative">
-            <div className="mb-8 flex items-center gap-3">
-              <BrandLogo subtitle="Learning workspace" />
+          {/* Right Section - Form area */}
+          <div className="flex flex-col bg-white/40 px-8 py-10 sm:px-12 lg:py-14">
+            <div className="mb-10 text-center lg:text-left">
+              <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
+              {subtitle && <p className="mt-3 text-slate-500">{subtitle}</p>}
             </div>
 
-            <div className="mb-8">
-              <h2 className="text-3xl font-bold text-slate-950">{title}</h2>
-              <p className="mt-3 max-w-md text-sm leading-7 text-slate-600">{subtitle}</p>
+            <div className="flex-1">
+              {children}
             </div>
 
-            {children}
-
-            {footer && <div className="mt-8">{footer}</div>}
+            {footer && (
+              <div className="mt-10 border-t border-slate-200/50 pt-8 text-center lg:text-left">
+                {footer}
+              </div>
+            )}
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );
 };
 
 export default AuthShell;
+

@@ -83,9 +83,9 @@ export const extractTextFromUploadedFile = async (filePath, mimeType, originalNa
             model: "gemini-2.5-flash-lite",
             contents: [
                 `Extract all readable text from this file.
-Return only the extracted text in natural reading order.
-Preserve headings and line breaks when they help readability.
-If the file contains almost no readable text, return an empty response.`,
+                Return only the extracted text in natural reading order.
+                Preserve headings and line breaks when they help readability.
+                If the file contains almost no readable text, return an empty response.`,
                 createPartFromUri(readyFile.uri, readyFile.mimeType || mimeType),
             ],
         });
@@ -646,7 +646,7 @@ try {
         const generatedText = response.text;
         return generatedText;
     } catch (error) {
-        console.error('Gemini API error:', error);
+        console.error('Gemini API error details:', error.message, error.status);
         throw new Error('Failed to process chat request');
     }
 };
@@ -683,6 +683,38 @@ ${context.substring(0, 10000)}`;
     console.error('Gemini API error:', error);
     throw new Error('Failed to explain concept');
 }
+};
+
+/**
+ * Generate study notes from text
+ * @param {string} prompt - The full prompt for note generation
+ * @returns {Promise<Array<{title: string, content: string}>>}
+ */
+export const generateNotes = async (prompt) => {
+    try {
+        const response = await generateContentWithRetry(prompt);
+        const generatedText = response.text;
+
+        const notes = [];
+        const blocks = generatedText.split('---').filter(b => b.trim());
+
+        for (const block of blocks) {
+            const titleMatch = block.match(/TITLE:\s*(.+?)(?:\n|$)/i);
+            const contentMatch = block.match(/CONTENT:\s*([\s\S]+)/i);
+
+            if (titleMatch && contentMatch) {
+                notes.push({
+                    title: titleMatch[1].trim(),
+                    content: contentMatch[1].trim(),
+                });
+            }
+        }
+
+        return notes;
+    } catch (error) {
+        console.error('Gemini API error:', error);
+        throw new Error('Failed to generate notes');
+    }
 };
 
 /**

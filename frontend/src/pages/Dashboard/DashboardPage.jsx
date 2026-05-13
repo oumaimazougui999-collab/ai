@@ -1,32 +1,40 @@
 import React, { useEffect, useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import {
-  BookOpen,
-  BrainCircuit,
-  Clock3,
-  FileText,
-  ChartNoAxesCombined,
-  TrendingUp,
-} from 'lucide-react';
-import Spinner from '../../components/common/Spinner';
 import progressService from '../../services/progressService';
-
-const formatActivityDate = (value) => {
-  if (!value) {
-    return 'No date available';
-  }
-
-  const parsedDate = new Date(value);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return 'No date available';
-  }
-
-  return parsedDate.toLocaleString();
-};
+import Spinner from '../../components/common/Spinner';
+import { motion } from 'framer-motion';
+import InteractiveTilt from '../../components/common/InteractiveTilt';
+import {
+  Gift,
+  Clock,
+  CheckCircle2,
+  Flame,
+  Bookmark,
+  Calendar,
+  FileText,
+  BrainCircuit,
+  MessageSquare,
+  ChevronRight,
+  ExternalLink,
+  Crown
+} from 'lucide-react';
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts';
 
 const DashboardPage = () => {
+  const { user } = useAuth();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -50,201 +58,464 @@ const DashboardPage = () => {
     return <Spinner />;
   }
 
-  if (!dashboardData || !dashboardData.overview) {
-    return (
-      <div className="surface-card flex min-h-[60vh] items-center justify-center">
-        <div className="text-center">
-          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg shadow-slate-200/70">
-            <TrendingUp className="h-8 w-8 text-slate-400" />
-          </div>
-          <p className="text-sm text-slate-600">No dashboard data available.</p>
-        </div>
-      </div>
-    );
-  }
+  const overview = dashboardData?.overview || { totalDocuments: 0, totalFlashcards: 0, totalQuizzes: 0, studyStreak: 0, averageScore: 0 };
+  const recentDocs = dashboardData?.recentActivity?.documents || [];
+  const recentQuizzes = dashboardData?.recentActivity?.quizzes || [];
+  const progressTimeline = dashboardData?.progressTimeline || [];
+  const quizTrend = dashboardData?.charts?.quizTrend || [];
 
-  const stats = [
-    {
-      label: 'TOTAL DOCUMENTS',
-      value: dashboardData.overview.totalDocuments,
-      icon: FileText,
-      iconColor: 'text-blue-600',
-      iconBg: 'bg-blue-50',
-      note: `+ ${dashboardData.overview.totalDocuments > 0 ? 1 : 0} this week`,
-      noteColor: 'text-blue-600',
-    },
-    {
-      label: 'TOTAL FLASHCARDS',
-      value: dashboardData.overview.totalFlashcards,
-      icon: BookOpen,
-      iconColor: 'text-violet-600',
-      iconBg: 'bg-violet-50',
-      note: `+ ${dashboardData.overview.totalFlashcards > 0 ? Math.min(12, dashboardData.overview.totalFlashcards) : 0} this week`,
-      noteColor: 'text-violet-600',
-    },
-    {
-      label: 'TOTAL QUIZZES',
-      value: dashboardData.overview.totalQuizzes,
-      icon: BrainCircuit,
-      iconColor: 'text-emerald-600',
-      iconBg: 'bg-emerald-50',
-      note: `+ ${dashboardData.overview.totalQuizzes > 0 ? Math.min(2, dashboardData.overview.totalQuizzes) : 0} this week`,
-      noteColor: 'text-emerald-600',
-    },
-  ];
+  const progressData = progressTimeline.length > 0
+    ? progressTimeline
+        .slice(-7)
+        .map((item) => ({
+          name: new Date(item.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          value: Math.max(0, Math.min(item.value || 0, 100)),
+          fullLabel: item.fullLabel,
+        }))
+    : quizTrend.length > 0
+      ? quizTrend.slice(-7).map((item) => ({
+          name: item.label,
+          value: Math.max(0, Math.min(item.value || 0, 100)),
+          fullLabel: item.fullLabel,
+        }))
+      : [];
 
-  const activities = [
-    ...(dashboardData.recentActivity?.documents || []).map((doc) => ({
-      id: doc._id,
-      title: doc.title,
-      timestamp: doc.lastaccessed || doc.createdAt,
-      link: `/documents/${doc._id}`,
-      actionLabel: 'View',
-      actionText: 'Accessed Document',
-      icon: FileText,
-      iconClass: 'bg-blue-50 text-blue-600',
-      dotClass: 'bg-blue-500',
-    })),
-    ...(dashboardData.recentActivity?.quizzes || []).map((quiz) => ({
-      id: quiz._id,
-      title: quiz.title,
-      timestamp: quiz.completedAt || quiz.createdAt,
-      link: quiz.completedAt ? `/quizzes/${quiz._id}/results` : `/quizzes/${quiz._id}`,
-      actionLabel: 'View',
-      actionText: 'Attempted Quiz',
+  // Provide at least 1 value to make pie chart visible if all are 0
+  const activityData = overview.totalDocuments === 0 && overview.totalQuizzes === 0 && overview.totalFlashcards === 0
+    ? [{ name: 'No Activity', value: 1, color: '#e2e8f0' }]
+    : [
+        { name: 'Documents', value: overview.totalDocuments || 0, color: '#6366f1' },
+        { name: 'Quizzes', value: overview.totalQuizzes || 0, color: '#ec4899' },
+        { name: 'Flashcards', value: overview.totalFlashcards || 0, color: '#f59e0b' },
+      ].filter(item => item.value > 0);
+
+  const todayFocus = [
+    ...recentQuizzes.slice(0, 2).map((q, i) => ({
+      time: i === 0 ? '10:00 AM' : '03:00 PM',
+      title: `Quiz: ${q.title || 'Untitled'}`,
+      subtitle: `${q.totalQuestions} questions • Score: ${q.score}%`,
       icon: BrainCircuit,
-      iconClass: 'bg-violet-50 text-violet-600',
-      dotClass: 'bg-violet-500',
+      color: 'text-violet-500', bg: 'bg-violet-50',
+      action: 'Review',
+      link: q.completedAt ? `/quizzes/${q._id}/results` : `/quizzes/${q._id}`
     })),
-  ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    ...recentDocs.slice(0, 2).map((d, i) => ({
+      time: i === 0 ? '12:00 PM' : '05:00 PM',
+      title: `Read: ${d.title}`,
+      subtitle: 'Document',
+      icon: FileText,
+      color: 'text-emerald-500', bg: 'bg-emerald-50',
+      action: 'Read',
+      link: `/documents/${d._id}`
+    }))
+  ].sort((a, b) => a.time.localeCompare(b.time));
+
+  const mostRecentDoc = recentDocs.length > 0 ? recentDocs[0] : null;
+
+  // Helper for small charts in stat cards
+  const MiniChart = ({ color }) => (
+    <svg className="w-full h-8" viewBox="0 0 100 30" preserveAspectRatio="none">
+      <path
+        d="M0,25 C20,20 30,5 50,15 C70,25 80,10 100,5"
+        fill="none"
+        stroke={color}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { type: 'spring', stiffness: 300, damping: 24 }
+    }
+  };
 
   return (
-    <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-[30px] border border-[#edf0ff] bg-[linear-gradient(135deg,#ffffff_0%,#f8f9ff_58%,#eef3ff_100%)] px-7 py-7 shadow-[0_18px_50px_rgba(31,41,55,0.05)]">
-        <div className="absolute inset-y-0 right-0 hidden w-[36%] lg:block">
-          <div className="absolute right-6 top-5 h-[182px] w-[248px] rounded-[30px] bg-[linear-gradient(135deg,#edf2ff_0%,#e8eeff_50%,#dde7ff_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]" />
-          <div className="absolute right-6 top-5 h-[182px] w-[248px] rounded-[30px] bg-[radial-gradient(circle_at_46%_30%,rgba(255,255,255,0.88),transparent_34%),radial-gradient(circle_at_72%_56%,rgba(111,129,255,0.18),transparent_28%),radial-gradient(circle_at_84%_28%,rgba(132,164,255,0.14),transparent_24%)]" />
-          <div className="absolute bottom-[2px] right-8 h-[168px] w-[240px]">
-            <div className="absolute bottom-[24px] left-[22px] h-[58px] w-[24px] rounded-[13px] bg-[linear-gradient(180deg,#8c82ff_0%,#735df3_100%)] shadow-[0_18px_32px_rgba(115,93,243,0.26)]" />
-            <div className="absolute bottom-[72px] left-[28px] h-[22px] w-[4px] rounded-full bg-[#ecefff]" />
-            <div className="absolute bottom-[72px] left-[35px] h-[26px] w-[4px] rounded-full bg-[#d9ddff]" />
-            <div className="absolute bottom-[72px] left-[42px] h-[18px] w-[4px] rounded-full bg-[#c9d2ff]" />
+    <motion.div 
+      className="pb-10 font-sans"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      {/* Header Greeting */}
+      <motion.div variants={itemVariants} className="mb-8">
+        <h1 className="text-[2rem] font-bold text-slate-900">
+          Good morning, {user?.username || 'Oumaima'}!
+        </h1>
+        <p className="text-slate-500 mt-1">Ready to continue your learning journey?</p>
+      </motion.div>
 
-            <div className="absolute bottom-[18px] left-[96px] h-[16px] w-[96px] rounded-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#eef2ff_100%)] shadow-[0_8px_16px_rgba(125,104,247,0.14)]" />
-            <div className="absolute bottom-[28px] left-[89px] h-[16px] w-[108px] rounded-[14px] bg-[linear-gradient(180deg,#8f79ff_0%,#7963f4_100%)] shadow-[0_14px_24px_rgba(121,99,244,0.26)]" />
-            <div className="absolute bottom-[40px] left-[102px] h-[16px] w-[100px] rounded-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#edf1ff_100%)] shadow-[0_8px_16px_rgba(125,104,247,0.12)]" />
-            <div className="absolute bottom-[50px] left-[94px] h-[16px] w-[110px] rounded-[14px] bg-[linear-gradient(180deg,#86a4ff_0%,#6d88f5_100%)] shadow-[0_14px_24px_rgba(109,136,245,0.24)]" />
-            <div className="absolute bottom-[62px] left-[108px] h-[16px] w-[102px] rounded-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#edf1ff_100%)] shadow-[0_8px_16px_rgba(125,104,247,0.10)]" />
-            <div className="absolute bottom-[72px] left-[100px] h-[16px] w-[112px] rounded-[14px] bg-[linear-gradient(180deg,#9585ff_0%,#7c6bf6_100%)] shadow-[0_14px_24px_rgba(124,107,246,0.22)]" />
-
-            <div className="absolute bottom-[75px] left-[140px] h-[50px] w-[68px] rounded-[10px] bg-[linear-gradient(180deg,#2d356d_0%,#1f2757_100%)] shadow-[0_18px_28px_rgba(31,39,87,0.26)]" />
-            <div className="absolute bottom-[119px] left-[128px] h-0 w-0 border-l-[46px] border-r-[46px] border-b-[22px] border-l-transparent border-r-transparent border-b-[#3a447f]" />
-            <div className="absolute bottom-[122px] left-[163px] h-[10px] w-[10px] rotate-45 border-r-2 border-t-2 border-[#efb261]" />
-            <div className="absolute bottom-[106px] left-[171px] h-[20px] w-[2px] bg-[#efb261]" />
-            <div className="absolute bottom-[95px] left-[167px] h-[10px] w-[10px] rounded-full bg-[#efb261]" />
-          </div>
-        </div>
-
-        <div className="relative max-w-3xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#edf3ff] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563eb] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
-            <ChartNoAxesCombined className="h-3.5 w-3.5" strokeWidth={2.3} />
-            Study Overview
-          </div>
-          <h1 className="text-[3rem] font-semibold leading-none tracking-[-0.05em] text-slate-950">
-            Dashboard
-          </h1>
-          <p className="mt-3 text-[1.05rem] text-slate-500">
-            Track your learning progress and activity.
-          </p>
-        </div>
-      </section>
-
-      <section className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        {stats.map((stat) => (
-          <article
-            key={stat.label}
-            className="rounded-[28px] border border-[#edf0ff] bg-white px-6 py-5 shadow-[0_18px_45px_rgba(31,41,55,0.06)]"
-          >
-            <div className="flex items-center gap-5">
-              <div className={`flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[22px] ${stat.iconBg}`}>
-                <stat.icon className={`h-8 w-8 ${stat.iconColor}`} strokeWidth={2.2} />
+      {/* Stats Row */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        {/* Stat 1 */}
+        <motion.div variants={itemVariants}>
+          <InteractiveTilt className="h-full" contentClassName="h-full" maxTilt={8}>
+            <div className="h-full rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_8px_30px_rgb(139,92,246,0.12)]" style={{ transform: 'translateZ(28px)', transformStyle: 'preserve-3d' }}>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+                  <Gift className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-semibold text-slate-600">Study Streak</span>
               </div>
-
-              <div className="min-w-0">
-                <p className="text-[0.92rem] font-medium uppercase tracking-[-0.01em] text-slate-500">
-                  {stat.label}
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-slate-900">{overview.studyStreak || 0}</span>
+                <p className="text-xs font-medium text-slate-500 mt-1 flex items-center gap-1">
+                  days in a row <Flame className="w-3.5 h-3.5 text-orange-500" />
                 </p>
-                <p className="mt-1 text-[2.2rem] font-semibold leading-none tracking-[-0.04em] text-slate-950">
-                  {stat.value}
-                </p>
-                <p className={`mt-2 text-sm font-medium ${stat.noteColor}`}>{stat.note}</p>
               </div>
+              <MiniChart color="#8b5cf6" />
             </div>
-          </article>
-        ))}
-      </section>
+          </InteractiveTilt>
+        </motion.div>
 
-      <section className="relative overflow-hidden rounded-[30px] border border-[#edf0ff] bg-white shadow-[0_20px_60px_rgba(31,41,55,0.06)]">
-        <div className="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-5 sm:px-7">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-50 text-violet-600">
-              <Clock3 className="h-5 w-5" strokeWidth={2.2} />
+        {/* Stat 2 */}
+        <motion.div variants={itemVariants}>
+          <InteractiveTilt className="h-full" contentClassName="h-full" maxTilt={8}>
+            <div className="h-full rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)]" style={{ transform: 'translateZ(28px)', transformStyle: 'preserve-3d' }}>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-semibold text-slate-600">Total Documents</span>
+              </div>
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-slate-900">{overview.totalDocuments}</span>
+                <p className="text-xs font-semibold text-blue-600 mt-1">Active items</p>
+              </div>
+              <MiniChart color="#3b82f6" />
             </div>
-            <h2 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-slate-950">
-              Recent Activity
-            </h2>
-          </div>
+          </InteractiveTilt>
+        </motion.div>
 
-          <Link
-            to="/documents"
-            className="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-indigo-600 transition-all duration-200 hover:bg-slate-50"
-          >
-            View All
-          </Link>
-        </div>
+        {/* Stat 3 */}
+        <motion.div variants={itemVariants}>
+          <InteractiveTilt className="h-full" contentClassName="h-full" maxTilt={8}>
+            <div className="h-full rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_8px_30px_rgb(245,158,11,0.12)]" style={{ transform: 'translateZ(28px)', transformStyle: 'preserve-3d' }}>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <Bookmark className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-semibold text-slate-600">Total Flashcards</span>
+              </div>
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-slate-900">{overview.totalFlashcards}</span>
+                <p className="text-xs font-semibold text-amber-600 mt-1">Cards to review</p>
+              </div>
+              <MiniChart color="#f59e0b" />
+            </div>
+          </InteractiveTilt>
+        </motion.div>
 
-        {activities.length > 0 ? (
-          <div className="divide-y divide-slate-100">
-            {activities.map((activity) => (
-              <div
-                key={`${activity.actionText}-${activity.id}`}
-                className="flex flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7"
-              >
-                <div className="flex min-w-0 items-start gap-4">
-                  <div className="pt-4">
-                    <div className={`h-2.5 w-2.5 rounded-full ${activity.dotClass}`} />
+        {/* Stat 4 */}
+        <motion.div variants={itemVariants}>
+          <InteractiveTilt className="h-full" contentClassName="h-full" maxTilt={8}>
+            <div className="h-full rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow hover:shadow-[0_8px_30px_rgb(16,185,129,0.12)]" style={{ transform: 'translateZ(28px)', transformStyle: 'preserve-3d' }}>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <CheckCircle2 className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-semibold text-slate-600">Total Quizzes</span>
+              </div>
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-slate-900">{overview.totalQuizzes}</span>
+                <p className="text-xs font-semibold text-emerald-600 mt-1">Completed</p>
+              </div>
+              <MiniChart color="#10b981" />
+            </div>
+          </InteractiveTilt>
+        </motion.div>
+      </div>
+
+      <div className="flex flex-col xl:flex-row gap-6">
+        {/* Main Content Column */}
+        <div className="flex-1 space-y-6">
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Continue Learning */}
+            <motion.div variants={itemVariants}>
+              <InteractiveTilt className="h-full" contentClassName="h-full" maxTilt={10} scale={1.03}>
+                <div className="group relative h-full overflow-hidden rounded-[32px] border border-slate-100 bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]" style={{ transform: 'translateZ(34px)', transformStyle: 'preserve-3d' }}>
+                  <div className="absolute top-0 right-8 w-8 h-12 bg-indigo-500 rounded-b-md transform origin-top transition-transform group-hover:scale-y-110"></div>
+                  
+                  <div className="flex items-center gap-2 mb-6">
+                    <CheckCircle2 className="w-5 h-5 text-indigo-600" />
+                    <h3 className="text-lg font-bold text-slate-900">Continue Learning</h3>
                   </div>
 
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${activity.iconClass}`}>
-                    <activity.icon className="h-5 w-5" strokeWidth={2.2} />
-                  </div>
+                  {mostRecentDoc ? (
+                    <>
+                      <div className="flex items-center gap-5 mb-8">
+                        <div className="w-20 h-20 rounded-2xl bg-[#1A1C29] flex items-center justify-center shrink-0 shadow-lg">
+                          <FileText className="w-10 h-10 text-[#61DAFB]" />
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-bold text-slate-900 mb-2 truncate max-w-[180px]">{mostRecentDoc.title}</h4>
+                          <div className="flex items-center gap-3">
+                            <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                              <div className="h-full bg-indigo-600 rounded-full" style={{ width: '100%' }}></div>
+                            </div>
+                            <span className="text-xs font-bold text-slate-600">Ready</span>
+                          </div>
+                          <p className="text-xs text-slate-400 mt-2">Recently accessed</p>
+                        </div>
+                      </div>
 
-                  <div className="min-w-0">
-                    <p className="truncate text-[1rem] font-medium text-slate-800">
-                      {activity.actionText}:{' '}
-                      <span className="font-normal text-slate-600">{activity.title}</span>
-                    </p>
-                    <p className="mt-1 text-sm text-slate-500">{formatActivityDate(activity.timestamp)}</p>
+                      <div className="flex gap-3">
+                        <Link to={`/documents/${mostRecentDoc._id}`} className="flex-1 bg-indigo-600 text-white font-semibold py-3 rounded-xl hover:bg-indigo-700 transition-colors text-center inline-block">
+                          Continue
+                        </Link>
+                        <Link to="/documents" className="w-12 h-12 flex items-center justify-center border border-slate-200 rounded-xl text-slate-500 hover:bg-slate-50 transition-colors inline-block">
+                          <ExternalLink className="w-5 h-5 mx-auto" />
+                        </Link>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center py-6 text-center">
+                      <FileText className="w-12 h-12 text-slate-300 mb-3" />
+                      <p className="text-sm text-slate-500 mb-4">No recent documents found.</p>
+                      <Link to="/documents/upload" className="bg-indigo-600 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/25">
+                        Upload Document
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </InteractiveTilt>
+            </motion.div>
+
+            {/* Today's Focus */}
+            <motion.div variants={itemVariants} className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <Calendar className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900">Today's Focus</h3>
+                    <p className="text-xs text-slate-500">Your recent study tasks</p>
                   </div>
                 </div>
-
-                <Link
-                  to={activity.link}
-                  className="shrink-0 self-start text-sm font-semibold text-indigo-600 transition-colors duration-200 hover:text-indigo-700 sm:self-center"
-                >
-                  {activity.actionLabel}
-                </Link>
               </div>
-            ))}
+
+              {todayFocus.length > 0 ? (
+                <div className="space-y-5">
+                  {todayFocus.map((item, idx) => (
+                    <div key={idx} className="flex gap-4 relative">
+                      {idx !== todayFocus.length - 1 && (
+                        <div className="absolute left-[54px] top-8 bottom-[-20px] w-px bg-slate-100"></div>
+                      )}
+                      <div className="w-[60px] text-xs font-semibold text-slate-500 pt-1 shrink-0">
+                        {item.time}
+                      </div>
+                      <div className={`w-8 h-8 rounded-full ${item.bg} ${item.color} flex items-center justify-center shrink-0 z-10`}>
+                        <item.icon className="w-4 h-4" />
+                      </div>
+                      <div className="flex-1 pb-1">
+                        <div className="flex items-center justify-between">
+                          <div className="min-w-0 pr-2">
+                            <h4 className="text-sm font-bold text-slate-900 truncate max-w-[140px]">{item.title}</h4>
+                            <p className="text-xs text-slate-500 mt-0.5 truncate">{item.subtitle}</p>
+                          </div>
+                          <Link to={item.link} className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors shrink-0">
+                            {item.action}
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="py-10 text-center text-sm text-slate-500">
+                  Upload a document to generate a study focus plan.
+                </div>
+              )}
+            </motion.div>
           </div>
-        ) : (
-          <div className="px-6 py-14 text-center sm:px-7">
-            <p className="text-sm text-slate-600">No recent activity found.</p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Your Progress */}
+            <motion.div variants={itemVariants} className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <Crown className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-bold text-slate-900">Your Progress</h3>
+                </div>
+                <select className="text-xs font-semibold text-slate-500 bg-transparent border-none outline-none cursor-pointer">
+                  <option>Last 7 Days</option>
+                </select>
+              </div>
+              <div className="h-[220px] w-full">
+                {progressData.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={progressData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                      <defs>
+                        <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3}/>
+                          <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} dy={10} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} tickFormatter={(val) => `${val}%`} domain={[0, 100]} />
+                      <Tooltip
+                        formatter={(value) => [`${value}%`, 'Progress']}
+                        labelFormatter={(_, payload) => payload?.[0]?.payload?.fullLabel || _}
+                        contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                        itemStyle={{ color: '#8b5cf6', fontWeight: 'bold' }}
+                      />
+                      <Area type="monotone" dataKey="value" stroke="#8b5cf6" strokeWidth={3} fillOpacity={1} fill="url(#colorValue)" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="flex h-full items-center justify-center text-center text-sm text-slate-500">
+                    No real progress data yet. Study documents, review flashcards, or finish quizzes to see your chart.
+                  </div>
+                )}
+              </div>
+            </motion.div>
+
+            {/* Activity Overview */}
+            <motion.div variants={itemVariants} className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+              <h3 className="font-bold text-slate-900 mb-6">Activity Overview</h3>
+              <div className="flex items-center justify-center gap-8 h-[220px]">
+                <div className="w-[140px] h-[140px] relative">
+                  <PieChart width={140} height={140}>
+                      <Pie
+                        data={activityData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={50}
+                        outerRadius={70}
+                        paddingAngle={2}
+                        dataKey="value"
+                        stroke="none"
+                      >
+                        {activityData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span className="text-xl font-bold text-slate-900">{overview.totalDocuments + overview.totalQuizzes + overview.totalFlashcards}</span>
+                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Total Items</span>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  {activityData.map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-6">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }}></div>
+                        <span className="text-sm font-medium text-slate-600">{item.name}</span>
+                      </div>
+                      <span className="text-sm font-semibold text-slate-900 ml-auto">{item.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
           </div>
-        )}
-      </section>
-    </div>
+        </div>
+
+        {/* Right Sidebar Column */}
+        <div className="w-full xl:w-[320px] shrink-0 space-y-6">
+          
+          {/* Recent Documents */}
+          <motion.div variants={itemVariants} className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-2">
+                <FileText className="w-5 h-5 text-indigo-600" />
+                <h3 className="font-bold text-slate-900">Recent Documents</h3>
+              </div>
+              <Link to="/documents" className="text-xs font-semibold text-indigo-600">View all</Link>
+            </div>
+            {recentDocs.length > 0 ? (
+              <div className="space-y-4">
+                {recentDocs.slice(0, 3).map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0 border border-slate-100">
+                      <FileText className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div className="flex-1 pt-0.5 min-w-0">
+                      <Link to={`/documents/${item._id}`} className="text-sm font-bold text-slate-900 leading-tight hover:text-indigo-600 truncate block">
+                        {item.title}
+                      </Link>
+                      <p className="text-xs text-slate-400 mt-1">{new Date(item.createdAt).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-slate-500">No documents yet.</p>
+            )}
+          </motion.div>
+
+          {/* Recent Quiz Scores */}
+          <motion.div variants={itemVariants} className="bg-white rounded-[32px] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="font-bold text-slate-900">Recent Quiz Scores</h3>
+              <Link to="/quizzes" className="text-xs font-semibold text-indigo-600">View all</Link>
+            </div>
+            {recentQuizzes.length > 0 ? (
+              <div className="space-y-5">
+                {recentQuizzes.slice(0, 4).map((quiz, idx) => (
+                  <div key={idx}>
+                    <div className="flex justify-between text-sm font-semibold mb-2">
+                      <Link to={`/quizzes/${quiz._id}/results`} className="text-slate-700 hover:text-indigo-600 truncate max-w-[150px]">
+                        {quiz.title}
+                      </Link>
+                      <span className={quiz.score >= 70 ? 'text-emerald-500' : 'text-amber-500'}>{quiz.score}%</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div className={`h-full ${quiz.score >= 70 ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full`} style={{ width: `${quiz.score}%` }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-slate-500">No quizzes completed yet.</p>
+            )}
+          </motion.div>
+
+        </div>
+      </div>
+    </motion.div>
   );
 };
+
+function TrendingUp(props) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+      <polyline points="16 7 22 7 22 13" />
+    </svg>
+  );
+}
 
 export default DashboardPage;

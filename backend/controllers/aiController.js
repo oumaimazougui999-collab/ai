@@ -102,9 +102,7 @@ export const generateFlashcards = async (req, res, next) => {
     }
 };
 
-// @desc    Generate quiz from document
-// @route   POST /api/ai/generate-quiz
-// @access  Private
+
 export const generateQuiz = async (req, res, next) => {
 
     try {
@@ -179,9 +177,7 @@ export const generateQuiz = async (req, res, next) => {
         next(error);
 }};
 
-// @desc    Generate document summary
-// @route   POST /api/ai/generate-summary
-// @access  Private
+
 export const generateSummary = async (req, res, next) => {
     try{
         const { documentId } = req.body;
@@ -237,9 +233,7 @@ export const generateSummary = async (req, res, next) => {
     next(error)}
 };
 
-// @desc    Generate warm audio script from an existing summary
-// @route   POST /api/ai/generate-audio-summary
-// @access  Private
+
 export const generateAudioSummary = async (req, res, next) => {
     try {
         const { summaryText } = req.body;
@@ -398,9 +392,7 @@ export const getSuggestedQuestions = async (req, res, next) => {
 
 
 
-// @desc    Explain concept from document
-// @route   POST /api/ai/explain-concept
-// @access  Private
+
 export const explainConcept = async (req, res, next) => {
     try {
         const { documentId, concept } = req.body;

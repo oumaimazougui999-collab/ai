@@ -1,13 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useParams } from "react-router-dom";
-import {
-  BookOpen,
-  Download,
-  Lightbulb,
-  Sparkles,
-  Square,
-  Volume2,
-} from "lucide-react";
+import { BookOpen, Download, Lightbulb, Sparkles, Square, Volume2 } from "lucide-react";
 import toast from "react-hot-toast";
 import aiService from "../../services/aiService";
 import MarkdownRenderer from "../common/MarkdownRenderer";
@@ -27,513 +21,258 @@ const AIActions = ({ onLearningProgressChange, compact = false }) => {
     const activeSpeechTokenRef = useRef(0);
 
     const toPdfSafeText = (value = "") =>
-        value
-            .normalize("NFKD")
-            .replace(/[^\x20-\x7E\n]/g, "")
-            .replace(/\\/g, "\\\\")
-            .replace(/\(/g, "\\(")
-            .replace(/\)/g, "\\)");
+        value.normalize("NFKD").replace(/[^\x20-\x7E\n]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 
     const toSummaryPlainText = (value = "") =>
-        value
-            .replace(/\r/g, "")
-            .replace(/^#{1,6}\s*/gm, "")
-            .replace(/\*\*(.*?)\*\*/g, "$1")
-            .replace(/\*(.*?)\*/g, "$1")
-            .replace(/`(.*?)`/g, "$1")
-            .replace(/\[(.*?)\]\((.*?)\)/g, "$1")
-            .replace(/^\s*[-*+]\s+/gm, "* ")
-            .replace(/^\s*\d+\.\s+/gm, (match) => match.trim())
-            .replace(/\n{3,}/g, "\n\n")
-            .trim();
+        value.replace(/\r/g, "").replace(/^#{1,6}\s*/gm, "").replace(/\*\*(.*?)\*\*/g, "$1")
+            .replace(/\*(.*?)\*/g, "$1").replace(/`(.*?)`/g, "$1").replace(/\[(.*?)\]\((.*?)\)/g, "$1")
+            .replace(/^\s*[-*+]\s+/gm, "* ").replace(/^\s*\d+\.\s+/gm, m => m.trim()).replace(/\n{3,}/g, "\n\n").trim();
 
     const normalizeSpeechText = (text) =>
-        text
-            .replace(/[#*_`>-]/g, " ")
-            .replace(/\[(.*?)\]\((.*?)\)/g, "$1")
-            .replace(/\s+/g, " ")
-            .trim();
+        text.replace(/[#*_`>-]/g, " ").replace(/\[(.*?)\]\((.*?)\)/g, "$1").replace(/\s+/g, " ").trim();
 
     const splitIntoSpeechChunks = (text, maxLength = 220) => {
         const cleanedText = normalizeSpeechText(text);
-
-        if (!cleanedText) {
-            return [];
-        }
-
+        if (!cleanedText) return [];
         const sentences = cleanedText.match(/[^.!?]+[.!?]?/g) || [cleanedText];
         const chunks = [];
         let currentChunk = "";
-
-        sentences.forEach((sentence) => {
+        sentences.forEach(sentence => {
             const nextSentence = sentence.trim();
-            if (!nextSentence) {
-                return;
-            }
-
-            if (`${currentChunk} ${nextSentence}`.trim().length <= maxLength) {
-                currentChunk = `${currentChunk} ${nextSentence}`.trim();
-                return;
-            }
-
-            if (currentChunk) {
-                chunks.push(currentChunk);
-            }
-
-            if (nextSentence.length <= maxLength) {
-                currentChunk = nextSentence;
-                return;
-            }
-
+            if (!nextSentence) return;
+            if (`${currentChunk} ${nextSentence}`.trim().length <= maxLength) { currentChunk = `${currentChunk} ${nextSentence}`.trim(); return; }
+            if (currentChunk) chunks.push(currentChunk);
+            if (nextSentence.length <= maxLength) { currentChunk = nextSentence; return; }
             const words = nextSentence.split(" ");
             let wordChunk = "";
-
-            words.forEach((word) => {
-                if (`${wordChunk} ${word}`.trim().length <= maxLength) {
-                    wordChunk = `${wordChunk} ${word}`.trim();
-                    return;
-                }
-
-                if (wordChunk) {
-                    chunks.push(wordChunk);
-                }
-
+            words.forEach(word => {
+                if (`${wordChunk} ${word}`.trim().length <= maxLength) { wordChunk = `${wordChunk} ${word}`.trim(); return; }
+                if (wordChunk) chunks.push(wordChunk);
                 wordChunk = word;
             });
-
             currentChunk = wordChunk;
         });
-
-        if (currentChunk) {
-            chunks.push(currentChunk);
-        }
-
+        if (currentChunk) chunks.push(currentChunk);
         return chunks;
     };
 
+    const getSpeechVoices = () => new Promise(resolve => {
+        const voices = window.speechSynthesis.getVoices();
+        if (voices.length > 0) { resolve(voices); return; }
+        let timeoutId;
+        const handler = () => {
+            window.clearTimeout(timeoutId);
+            window.speechSynthesis.removeEventListener("voiceschanged", handler);
+            resolve(window.speechSynthesis.getVoices());
+        };
+        window.speechSynthesis.addEventListener("voiceschanged", handler);
+        timeoutId = window.setTimeout(handler, 800);
+    });
+
     const buildPdfBlob = (title, text) => {
-        const pageWidth = 612;
-        const pageHeight = 792;
-        const left = 56;
-        const right = 56;
-        const top = 730;
-        const bottom = 60;
-        const contentTop = top - 70;
-        const bodyFontSize = 12;
-        const bodyLineHeight = 18;
-        const titleFontSize = 22;
-        const subtitleFontSize = 10;
-        const usableWidth = pageWidth - left - right;
-        const averageCharWidth = bodyFontSize * 0.52;
-        const maxCharsPerLine = Math.max(40, Math.floor(usableWidth / averageCharWidth));
-
-        const wrapLine = (line) => {
+        const pw = 612, ph = 792, L = 56, R = 56, T = 730, B = 60, cT = T - 70, bFS = 12, bLH = 18, tFS = 22, sFS = 10;
+        const uw = pw - L - R, acw = bFS * 0.52, mCpl = Math.max(40, Math.floor(uw / acw));
+        const wrapLine = line => {
             if (!line.trim()) return [""];
-
-            const words = line.split(/\s+/);
-            const wrapped = [];
-            let current = "";
-
-            words.forEach((word) => {
-                const candidate = current ? `${current} ${word}` : word;
-                if (candidate.length <= maxCharsPerLine) {
-                    current = candidate;
-                } else {
-                    if (current) wrapped.push(current);
-                    current = word;
-                }
-            });
-
-            if (current) wrapped.push(current);
-            return wrapped;
+            const words = line.split(/\s+/), wrapped = []; let cur = "";
+            words.forEach(w => { const c = cur ? `${cur} ${w}` : w; if (c.length <= mCpl) { cur = c; } else { if (cur) wrapped.push(cur); cur = w; } });
+            if (cur) wrapped.push(cur); return wrapped;
         };
-
-        const paragraphs = text
-            .split(/\n{2,}/)
-            .map((paragraph) => paragraph.trim())
-            .filter(Boolean);
-
-        const contentLines = paragraphs.flatMap((paragraph, paragraphIndex) => {
-            const wrappedParagraph = paragraph
-                .split(/\n/)
-                .flatMap((line) => wrapLine(line.trim()));
-
-            if (paragraphIndex === paragraphs.length - 1) {
-                return wrappedParagraph;
-            }
-
-            return [...wrappedParagraph, ""];
+        const paras = text.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+        const cLines = paras.flatMap((p, i) => {
+            const wp = p.split(/\n/).flatMap(l => wrapLine(l.trim()));
+            return i === paras.length - 1 ? wp : [...wp, ""];
         });
-
-        const pages = [];
-        let currentPage = [];
-        let currentY = contentTop;
-
-        contentLines.forEach((line) => {
-            if (currentY < bottom) {
-                pages.push(currentPage);
-                currentPage = [];
-                currentY = contentTop;
-            }
-
-            currentPage.push({ text: line, y: currentY });
-            currentY -= line ? bodyLineHeight : bodyLineHeight * 0.7;
+        const pages = []; let cp = [], cy = cT;
+        cLines.forEach(line => {
+            if (cy < B) { pages.push(cp); cp = []; cy = cT; }
+            cp.push({ text: line, y: cy }); cy -= line ? bLH : bLH * 0.7;
         });
-
-        if (currentPage.length) pages.push(currentPage);
-
-        const objects = [];
-        const addObject = (content) => {
-            objects.push(content);
-            return objects.length;
-        };
-
-        const fontObjectId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-        const fontBoldObjectId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
-        const pageObjectIds = [];
-
-        pages.forEach((pageLines, pageIndex) => {
-            const titleText = toPdfSafeText(title || "Summary");
-            const dateText = toPdfSafeText(`Generated from REVEZLI.AI - ${new Date().toLocaleDateString()}`);
-            const pageText = toPdfSafeText(`Page ${pageIndex + 1} of ${pages.length}`);
-            const isFirstPage = pageIndex === 0;
-
-            const textCommands = [
-                ...(isFirstPage
-                    ? [
-                        "0.10 0.15 0.22 rg",
-                        `BT /F2 ${titleFontSize} Tf 1 0 0 1 ${left} ${top} Tm (${titleText}) Tj ET`,
-                        "0.45 0.50 0.58 rg",
-                        `BT /F1 ${subtitleFontSize} Tf 1 0 0 1 ${left} ${top - 20} Tm (${dateText}) Tj ET`,
-                    ]
-                    : []),
-                "0.88 0.92 0.96 RG",
-                `${left} ${isFirstPage ? top - 30 : top + 6} m ${pageWidth - right} ${isFirstPage ? top - 30 : top + 6} l S`,
-                "0.18 0.22 0.28 rg",
-                ...pageLines.map((line) => {
-                    const safeLine = toPdfSafeText(line.text);
-                    return `BT /F1 ${bodyFontSize} Tf 1 0 0 1 ${left} ${line.y} Tm (${safeLine}) Tj ET`;
-                }),
-                "0.55 0.60 0.68 rg",
-                `BT /F1 10 Tf 1 0 0 1 ${pageWidth - right - 70} 28 Tm (${pageText}) Tj ET`,
-            ].join("\n");
-
-            const streamObjectId = addObject(`<< /Length ${textCommands.length} >>\nstream\n${textCommands}\nendstream`);
-
-            pageObjectIds.push(
-                addObject(
-                    `<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 ${fontObjectId} 0 R /F2 ${fontBoldObjectId} 0 R >> >> /Contents ${streamObjectId} 0 R >>`
-                )
-            );
+        if (cp.length) pages.push(cp);
+        const objs = []; const addObj = c => { objs.push(c); return objs.length; };
+        const fId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+        const fbId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+        const pIds = [];
+        pages.forEach((pl, pi) => {
+            const tt = toPdfSafeText(title || "Summary"), dt = toPdfSafeText(`Generated from REVEZLI.AI - ${new Date().toLocaleDateString()}`), pt = toPdfSafeText(`Page ${pi + 1} of ${pages.length}`), isF = pi === 0;
+            const tc = [...(isF ? ["0.10 0.15 0.22 rg", `BT /F2 ${tFS} Tf 1 0 0 1 ${L} ${T} Tm (${tt}) Tj ET`, "0.45 0.50 0.58 rg", `BT /F1 ${sFS} Tf 1 0 0 1 ${L} ${T - 20} Tm (${dt}) Tj ET`] : []), "0.88 0.92 0.96 RG", `${L} ${isF ? T - 30 : T + 6} m ${pw - R} ${isF ? T - 30 : T + 6} l S`, "0.18 0.22 0.28 rg", ...pl.map(l => `BT /F1 ${bFS} Tf 1 0 0 1 ${L} ${l.y} Tm (${toPdfSafeText(l.text)}) Tj ET`), "0.55 0.60 0.68 rg", `BT /F1 10 Tf 1 0 0 1 ${pw - R - 70} 28 Tm (${pt}) Tj ET`].join("\n");
+            const sId = addObj(`<< /Length ${tc.length} >>\nstream\n${tc}\nendstream`);
+            pIds.push(addObj(`<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /Font << /F1 ${fId} 0 R /F2 ${fbId} 0 R >> >> /Contents ${sId} 0 R >>`));
         });
-
-        const pagesObjectId = addObject(
-            `<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageObjectIds.length} >>`
-        );
-
-        pageObjectIds.forEach((pageObjectId) => {
-            objects[pageObjectId - 1] = objects[pageObjectId - 1].replace("PAGES_ID", String(pagesObjectId));
-        });
-
-        const catalogObjectId = addObject(`<< /Type /Catalog /Pages ${pagesObjectId} 0 R >>`);
-
-        let pdf = "%PDF-1.4\n";
-        const offsets = [0];
-
-        objects.forEach((objectContent, index) => {
-            offsets.push(pdf.length);
-            pdf += `${index + 1} 0 obj\n${objectContent}\nendobj\n`;
-        });
-
-        const xrefOffset = pdf.length;
-        pdf += `xref\n0 ${objects.length + 1}\n`;
-        pdf += "0000000000 65535 f \n";
-        for (let index = 1; index < offsets.length; index += 1) {
-            pdf += `${String(offsets[index]).padStart(10, "0")} 00000 n \n`;
-        }
-        pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogObjectId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
-
+        const pgsId = addObj(`<< /Type /Pages /Kids [${pIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pIds.length} >>`);
+        pIds.forEach(id => { objs[id - 1] = objs[id - 1].replace("PAGES_ID", String(pgsId)); });
+        const catId = addObj(`<< /Type /Catalog /Pages ${pgsId} 0 R >>`);
+        let pdf = "%PDF-1.4\n"; const offs = [0];
+        objs.forEach((oc, i) => { offs.push(pdf.length); pdf += `${i + 1} 0 obj\n${oc}\nendobj\n`; });
+        const xo = pdf.length;
+        pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i < offs.length; i++) pdf += `${String(offs[i]).padStart(10, "0")} 00000 n \n`;
+        pdf += `trailer\n<< /Size ${objs.length + 1} /Root ${catId} 0 R >>\nstartxref\n${xo}\n%%EOF`;
         return new Blob([pdf], { type: "application/pdf" });
     };
 
     const handleDownloadSummary = () => {
-        if (!modalContent.trim()) {
-            toast.error("There is no summary to download.");
-            return;
-        }
-
+        if (!modalContent.trim()) { toast.error("There is no summary to download."); return; }
         try {
             const blob = buildPdfBlob("Generated Summary", toSummaryPlainText(modalContent));
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "summary.pdf";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        } catch {
-            toast.error("Failed to generate the PDF.");
-        }
+            const url = URL.createObjectURL(blob), link = document.createElement("a");
+            link.href = url; link.download = "summary.pdf";
+            document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+        } catch { toast.error("Failed to generate the PDF."); }
     };
 
-    useEffect(() => {
-        return () => {
-            if (typeof window !== "undefined" && window.speechSynthesis) {
-                window.speechSynthesis.cancel();
-            }
-        };
-    }, []);
+    useEffect(() => () => { if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel(); }, []);
 
     const stopSpeaking = () => {
         if (typeof window === "undefined" || !window.speechSynthesis) return;
-
-        activeSpeechTokenRef.current += 1;
-        speechQueueRef.current = [];
-        window.speechSynthesis.cancel();
-        setIsSpeaking(false);
+        activeSpeechTokenRef.current += 1; speechQueueRef.current = []; window.speechSynthesis.cancel(); setIsSpeaking(false);
     };
 
-    const handleModalClose = () => {
-        stopSpeaking();
-        setIsModalOpen(false);
-    };
+    const handleModalClose = () => { stopSpeaking(); setIsModalOpen(false); };
 
     const handleReadSummary = async () => {
-        if (typeof window === "undefined" || !window.speechSynthesis) {
-            toast.error("Text to speech is not supported in this browser.");
-            return;
-        }
-
-        if (!modalContent.trim()) {
-            toast.error("There is no summary to read.");
-            return;
-        }
-
-        let scriptToRead = audioScript;
-
-        if (!scriptToRead) {
+        if (typeof window === "undefined" || !window.speechSynthesis) { toast.error("Text to speech is not supported."); return; }
+        if (!modalContent.trim()) { toast.error("There is no summary to read."); return; }
+        let script = audioScript;
+        if (!script) {
             setIsPreparingAudio(true);
-
-            try {
-                const response = await aiService.generateAudioSummary(modalContent);
-                scriptToRead = response?.audioScript || "";
-                setAudioScript(scriptToRead);
-            } catch {
-                toast.error("Failed to prepare the audio script.");
-                setIsPreparingAudio(false);
-                return;
-            }
+            try { const r = await aiService.generateAudioSummary(modalContent); script = r?.audioScript || ""; setAudioScript(script); }
+            catch { script = toSummaryPlainText(modalContent); toast("Reading the summary directly."); }
+            finally { setIsPreparingAudio(false); }
         }
-
-        setIsPreparingAudio(false);
-
-        const chunks = splitIntoSpeechChunks(scriptToRead);
-        if (!chunks.length) {
-            toast.error("There is no readable summary content.");
-            return;
-        }
-
-        const speechToken = activeSpeechTokenRef.current + 1;
-        activeSpeechTokenRef.current = speechToken;
-        speechQueueRef.current = [...chunks];
-        window.speechSynthesis.cancel();
-
-        const availableVoices = window.speechSynthesis.getVoices();
-        const preferredVoice =
-            availableVoices.find((voice) => voice.lang?.toLowerCase().startsWith("en")) ||
-            availableVoices.find((voice) => voice.default) ||
-            availableVoices[0];
-
-        const speakNextChunk = () => {
-            if (activeSpeechTokenRef.current !== speechToken) return;
-
-            const nextChunk = speechQueueRef.current.shift();
-
-            if (!nextChunk) {
-                setIsSpeaking(false);
-                return;
-            }
-
-            const utterance = new SpeechSynthesisUtterance(nextChunk);
-            utterance.rate = 0.96;
-            utterance.pitch = 1.05;
-            utterance.lang = preferredVoice?.lang || "en-US";
-
-            if (preferredVoice) {
-                utterance.voice = preferredVoice;
-            }
-
-            utterance.onend = () => {
-                window.setTimeout(speakNextChunk, 120);
-            };
-
-            utterance.onerror = () => {
-                setIsSpeaking(false);
-                speechQueueRef.current = [];
-                toast.error("Failed to read the summary aloud.");
-            };
-
-            window.speechSynthesis.speak(utterance);
+        const chunks = splitIntoSpeechChunks(script);
+        if (!chunks.length) { toast.error("No readable content."); return; }
+        const token = activeSpeechTokenRef.current + 1;
+        activeSpeechTokenRef.current = token; speechQueueRef.current = [...chunks]; window.speechSynthesis.cancel();
+        const voices = await getSpeechVoices();
+        const voice = voices.find(v => v.lang?.toLowerCase().startsWith("en")) || voices.find(v => v.default) || voices[0];
+        const speak = () => {
+            if (activeSpeechTokenRef.current !== token) return;
+            const chunk = speechQueueRef.current.shift();
+            if (!chunk) { setIsSpeaking(false); return; }
+            const u = new SpeechSynthesisUtterance(chunk); u.rate = 0.96; u.pitch = 1.05; u.lang = voice?.lang || "en-US";
+            if (voice) u.voice = voice;
+            u.onend = () => window.setTimeout(speak, 120);
+            u.onerror = () => { if (activeSpeechTokenRef.current !== token) return; setIsSpeaking(false); speechQueueRef.current = []; toast.error("Speech error."); };
+            window.speechSynthesis.speak(u); window.speechSynthesis.resume();
         };
-
-        setIsSpeaking(true);
-        speakNextChunk();
+        setIsSpeaking(true); speak();
     };
 
     const handleGenerateSummary = async () => {
         setLoadingAction("summary");
         try {
             const response = await aiService.generateSummary(documentId);
-            const { summary, learningProgress: updatedProgress } = response;
-            setModalTitle("Generated Summary");
-            setModalContent(summary);
-            setAudioScript("");
-            setIsModalOpen(true);
-
-            if (updatedProgress && onLearningProgressChange) {
-                onLearningProgressChange(updatedProgress);
-            }
-        } catch {
-            toast.error("Failed to generate summary.");
-        } finally {
-            setLoadingAction(null);
-        }
+            const { summary, learningProgress: prog } = response;
+            setModalTitle("Generated Summary"); setModalContent(summary); setAudioScript(""); setIsModalOpen(true);
+            if (prog && onLearningProgressChange) onLearningProgressChange(prog);
+        } catch { toast.error("Failed to generate summary."); }
+        finally { setLoadingAction(null); }
     };
 
     const handleExplainConcept = async (event) => {
         event.preventDefault();
-        if (!concept.trim()) {
-            toast.error("Please enter a concept to explain.");
-            return;
-        }
-
+        if (!concept.trim()) { toast.error("Please enter a concept to explain."); return; }
         setLoadingAction("explain");
         try {
             const { explanation } = await aiService.explainConcept(documentId, concept);
-            setModalTitle(`Explanation of "${concept}"`);
-            setModalContent(explanation);
-            setIsModalOpen(true);
-            setConcept("");
-        } catch {
-            toast.error("Failed to explain concept.");
-        } finally {
-            setLoadingAction(null);
-        }
+            setModalTitle(`Explanation of "${concept}"`); setModalContent(explanation); setIsModalOpen(true); setConcept("");
+        } catch { toast.error("Failed to explain concept."); }
+        finally { setLoadingAction(null); }
     };
-
-    const containerClassName = compact
-        ? "surface-card overflow-hidden"
-        : "surface-card overflow-hidden";
 
     return (
         <>
-            <div className={containerClassName}>
-                <div className="border-b border-slate-200 px-5 py-5">
-                    <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-500/20">
-                            <Sparkles className="h-5 w-5" strokeWidth={2} />
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40">
+                {/* Header — single indigo */}
+                <div className="relative overflow-hidden bg-indigo-600 px-6 py-5">
+                    <motion.div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-indigo-500/40"
+                        animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }} />
+                    <div className="relative z-10 flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
+                            <Sparkles className="h-5 w-5 text-white" strokeWidth={2} />
                         </div>
                         <div>
-                            <h3 className="text-xl font-semibold text-indigo-700">AI Assistant</h3>
-                            <p className="text-sm text-slate-500">How can I help with this document?</p>
+                            <h3 className="text-base font-bold text-white">AI Tools</h3>
+                            <p className="text-xs text-indigo-200">Powered by Gemini AI</p>
                         </div>
                     </div>
                 </div>
 
-                <div className="space-y-4 p-5">
-                    <button
-                        type="button"
-                        onClick={handleGenerateSummary}
-                        disabled={loadingAction === "summary"}
-                        className="flex w-full items-center justify-between rounded-[22px] border border-slate-200 bg-white px-4 py-4 text-left transition hover:border-indigo-200 hover:bg-slate-50 disabled:opacity-60"
-                    >
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-                                <BookOpen className="h-4 w-4" strokeWidth={2.2} />
+                <div className="space-y-4 p-6">
+                    {/* Summarize */}
+                    <motion.button type="button" onClick={handleGenerateSummary} disabled={loadingAction === "summary"}
+                        whileHover={{ y: -2 }} whileTap={{ scale: 0.99 }}
+                        className="group flex w-full items-center justify-between rounded-2xl border-2 border-slate-100 bg-slate-50 p-5 text-left transition-all hover:border-indigo-200 hover:bg-indigo-50 disabled:opacity-60">
+                        <div className="flex items-center gap-4">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 shadow-lg shadow-indigo-500/30">
+                                <BookOpen className="h-6 w-6 text-white" strokeWidth={2} />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-slate-900">Summarize this document</p>
-                                <p className="text-xs text-slate-500">Get the main ideas in a clean overview.</p>
+                                <p className="text-sm font-bold text-slate-900">Summarize Document</p>
+                                <p className="mt-0.5 text-xs text-slate-500">Get the main ideas in a clean, structured overview.</p>
                             </div>
                         </div>
-                        <span className="text-sm font-semibold text-indigo-600">
-                            {loadingAction === "summary" ? "Loading..." : "Open"}
-                        </span>
-                    </button>
+                        {loadingAction === "summary" ? (
+                            <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                                className="h-5 w-5 rounded-full border-2 border-indigo-200 border-t-indigo-600" />
+                        ) : (
+                            <span className="rounded-xl bg-indigo-100 px-3 py-1.5 text-xs font-bold text-indigo-700 group-hover:bg-indigo-200 transition-colors">
+                                Generate
+                            </span>
+                        )}
+                    </motion.button>
 
-                    <form onSubmit={handleExplainConcept} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                        <div className="mb-3 flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                                <Lightbulb className="h-4 w-4" strokeWidth={2.2} />
+                    {/* Explain Concept */}
+                    <form onSubmit={handleExplainConcept} className="rounded-2xl border-2 border-slate-100 bg-slate-50 p-5 transition-all hover:border-indigo-200">
+                        <div className="mb-4 flex items-center gap-4">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 shadow-lg shadow-indigo-500/30">
+                                <Lightbulb className="h-6 w-6 text-white" strokeWidth={2} />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-slate-900">Explain key concept</p>
-                                <p className="text-xs text-slate-500">Ask about a term or topic from the file.</p>
+                                <p className="text-sm font-bold text-slate-900">Explain a Concept</p>
+                                <p className="mt-0.5 text-xs text-slate-500">Ask about any term or topic from the file.</p>
                             </div>
                         </div>
-
                         <div className="flex gap-3">
-                            <input
-                                type="text"
-                                value={concept}
-                                onChange={(event) => setConcept(event.target.value)}
-                                placeholder="e.g. Network layer"
-                                className="soft-input flex-1"
-                                disabled={loadingAction === "explain"}
-                            />
-                            <button
-                                type="submit"
+                            <input type="text" value={concept} onChange={e => setConcept(e.target.value)}
+                                placeholder="e.g. Network layer, DNA replication..."
+                                className="flex-1 rounded-xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 outline-none transition-all focus:border-indigo-400 focus:shadow-lg focus:shadow-indigo-100/50"
+                                disabled={loadingAction === "explain"} />
+                            <motion.button type="submit" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                                 disabled={loadingAction === "explain" || !concept.trim()}
-                                className="rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:from-indigo-700 hover:to-blue-700 disabled:opacity-60"
-                            >
-                                {loadingAction === "explain" ? "Loading..." : "Explain"}
-                            </button>
+                                className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-700 disabled:opacity-60">
+                                {loadingAction === "explain" ? (
+                                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                                        className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white" />
+                                ) : "Explain"}
+                            </motion.button>
                         </div>
                     </form>
-
-                    {compact && (
-                        <div className="rounded-[22px] border border-slate-200 bg-slate-50 px-4 py-4">
-                            <p className="text-sm font-medium text-slate-500">Ask anything about this document...</p>
-                        </div>
-                    )}
                 </div>
             </div>
 
             <Modal isOpen={isModalOpen} onClose={handleModalClose} title={modalTitle}>
                 {modalTitle.startsWith("Generated Summary") ? (
-                    <div className="mb-4 flex items-center justify-end gap-2">
-                        <button
-                            type="button"
-                            onClick={handleDownloadSummary}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
-                        >
-                            <Download className="h-4 w-4" />
-                            Download PDF
+                    <div className="mb-5 flex items-center justify-end gap-2">
+                        <button type="button" onClick={handleDownloadSummary}
+                            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+                            <Download className="h-4 w-4" /> Download PDF
                         </button>
                         {isSpeaking ? (
-                            <button
-                                type="button"
-                                onClick={stopSpeaking}
-                                className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
-                            >
-                                <Square className="h-4 w-4" />
-                                Stop
+                            <button type="button" onClick={stopSpeaking}
+                                className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-100">
+                                <Square className="h-4 w-4" /> Stop
                             </button>
                         ) : (
-                            <button
-                                type="button"
-                                onClick={handleReadSummary}
-                                disabled={isPreparingAudio}
-                                className="inline-flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
-                            >
+                            <button type="button" onClick={handleReadSummary} disabled={isPreparingAudio}
+                                className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60">
                                 <Volume2 className="h-4 w-4" />
                                 {isPreparingAudio ? "Preparing..." : "Listen"}
                             </button>
                         )}
                     </div>
                 ) : null}
-
                 <div className="prose prose-sm max-h-[60vh] max-w-none overflow-y-auto prose-slate">
                     <MarkdownRenderer content={modalContent} />
                 </div>

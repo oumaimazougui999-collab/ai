@@ -1,0 +1,4567 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2476 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 48 777.89 Tm
+(Chapter4_ServicesReseaux_2024 \(1\)) Tj
+/F1 11 Tf
+1 0 0 1 48 749.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 733.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 717.89 Tm
+(Chapitre 4:) Tj
+/F1 11 Tf
+1 0 0 1 48 701.89 Tm
+(Les sockets) Tj
+/F1 11 Tf
+1 0 0 1 48 685.89 Tm
+(Enseignante: Imen Khadhraoui) Tj
+/F1 11 Tf
+1 0 0 1 48 669.89 Tm
+(Date: 11-2024) Tj
+/F1 11 Tf
+1 0 0 1 48 653.89 Tm
+(Module: Services des Réseaux) Tj
+/F1 11 Tf
+1 0 0 1 48 637.89 Tm
+(1) Tj
+/F1 11 Tf
+1 0 0 1 48 621.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 605.89 Tm
+(-- 1 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 589.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 573.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 557.89 Tm
+(Plan) Tj
+/F1 11 Tf
+1 0 0 1 48 541.89 Tm
+(2) Tj
+/F1 11 Tf
+1 0 0 1 48 525.89 Tm
+(Num Chapitre Titre) Tj
+/F1 11 Tf
+1 0 0 1 48 509.89 Tm
+(1 Introduction aux réseaux) Tj
+/F1 11 Tf
+1 0 0 1 48 493.89 Tm
+(2 Administration du réseau IP) Tj
+/F1 11 Tf
+1 0 0 1 48 477.89 Tm
+(3 DHCP et DNS) Tj
+/F1 11 Tf
+1 0 0 1 48 461.89 Tm
+(4 Les sockets) Tj
+/F1 11 Tf
+1 0 0 1 48 445.89 Tm
+(5 Routage) Tj
+/F1 11 Tf
+1 0 0 1 48 429.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 413.89 Tm
+(-- 2 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 397.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 381.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 365.89 Tm
+(Plan) Tj
+/F1 11 Tf
+1 0 0 1 48 349.89 Tm
+(3) Tj
+/F1 11 Tf
+1 0 0 1 48 333.89 Tm
+( Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 317.89 Tm
+( Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 301.89 Tm
+( Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 285.89 Tm
+( Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 269.89 Tm
+( Serveur en gestion multi-clients) Tj
+/F1 11 Tf
+1 0 0 1 48 253.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 237.89 Tm
+(-- 3 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 221.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 205.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 4) Tj
+/F1 11 Tf
+1 0 0 1 48 189.89 Tm
+(Partie 1: Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 173.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 157.89 Tm
+(-- 4 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 141.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 125.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 109.89 Tm
+(Définitions) Tj
+/F1 11 Tf
+1 0 0 1 48 93.89 Tm
+(Clients et Serveurs sont des entités distinctes fonctionnant de concert) Tj
+/F1 11 Tf
+1 0 0 1 48 77.89 Tm
+(sur un réseau pour accomplir une tâche) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3004 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Modèle d’architecture applicative où les programmes sont répartis) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(entre processus clients et serveurs communiquant à travers un) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(système de requêtes/réponses) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Différencier les notions de:) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(processus client et serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(machines client et serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Client :) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Processus demandant l’exécution d’une opération à un autre) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(processus par envoi d’un message contenant le descriptif de) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(l’opération à exécuter, et attendant la réponse à cette opération par) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(un message en retour.) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Serveur :) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Processus à l’écoute, accomplissant une opération sur demande d’un) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(client, et transmettant la réponse à ce client.) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(5) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(-- 5 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Requêtes/Réponses) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Requête :) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Message transmis par un client à un serveur, décrivant l’opération à) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(exécuter pour le compte du client) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Réponse :) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Message transmis par un serveur à un client, en réponse à une requête suite) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(à l’exécution d’une opération contenant les paramètres de retour de) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(l’opération) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Plusieurs Clients/Serveurs:) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(– serveurs de fichiers) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(– serveurs de base de données) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(– serveurs de transactions) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(– serveurs d’objets) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(– serveurs Web) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(6) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(-- 6 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Dialogue Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(7) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Réponse) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Client) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2557 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Application Application) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(« service ») Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Requête) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Plusieurs clients émettent des requêtes vers un serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Déclenche le) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(dialogue En attente) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(d’une requête) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(En attente) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(d’une requête) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(En attente de) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(la réponse) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(-- 7 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Architecture:) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Architecture Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(– 2 entités parallèles qui communiquent) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(– Le client fait une requête au serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(– Le serveur répond à la requête) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(=> Architecture Asymétrique) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Le client initie TOUJOURS la communication) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(8) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(-- 8 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Architecture:) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Client) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(– Consommateur) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(– Proactif : initie la requête) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(– Simple:) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Matériel :) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(ne nécessite pas de grandes ressources) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(matérielles) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Exemple : PC, PDA) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Logiciel) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Réalise une partie réduite du travail, le reste) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(est délégué au serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(9) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(-- 9 of 85 --) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2784 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Architecture:) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(– Fournisseur) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(– Réactif) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(– Contrôle : accès, logique, cohérence) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(– Complexe:) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Matériel) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Logiciel) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(– Séparation des couches) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Présentation) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Responsable de l'affichage) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Métier) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Responsable des fonctionnalités logiques de l'application) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Accès aux données) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Responsable de la persistance \(stockage\)) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(10) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(-- 10 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Architecture: Couche présentation) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Responsable de l'affichage) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Notée aussi) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(UI : User Interface) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(GUI : Graphical User Interface) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(View : Vue utilisateur) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Logique d'affichage /Esthétique) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Quels composants afficher/cacher) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Quels sont les propriétés des composants affichés \(forme, activation,) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(édition..\)) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Que faire suite à une action \(gestion des évènements, du clavier....\)) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Logique de présentation) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Formattage pour dates, nombres, etc...) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Validation \(ex: vérifier si les valeurs entrées pour l'âge sont bien) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(numériques...\)) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(11) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(-- 11 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Architecture: Couche métier) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2703 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Responsable des traitements) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Notée aussi) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(BL :Business Layer) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(BAL : Business Access Layer) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(BO : Business Objects \(par abus de langage\)) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(La plus spécifique à l'application) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Appelée uniquement par la présentation) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Ex:) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Ajout d'une Commande) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Réalisation d'un achat) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(12) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(-- 12 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(13) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Architecture: Couche accès aux données) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Responsable) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(– du stockage et de la récupération des données) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(– De la persistance \(stockage long termes\)) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(– De la correspondance données structurées) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(applicatives<==>Données brutes) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Correspondance Objet /Relationnel si le langage utilisé est orienté objet et) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(que l'on utilise une base de données relationnelle pour le stockage effectif) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Notée aussi) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(DAL : Data Access Layer) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(DAO : Data \(Access\) Objects \(par abus de langage\)) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Exemple:) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Hibernate, Neormf) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(-- 13 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Présentation) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Métier) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Métier) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Métier) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2754 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Métier) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(PrésentationPrésentationPrésentationPrésentationPrésentationPrésentation) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Métier Métier Métier Métier) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Client) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(\(1\) \(2\) \(3\) \(4\) \(5\) \(6\)) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Architecture:) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(-- 14 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(\(1\) Modèle Présentation distribuée) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Seule une partie de la présentation est déportée vers le client) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Le client est supposé « Léger ») Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Simplifie considérablement la présentation coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Une partie de la présentation \(validation, et préparation des) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(données\) est réalisée par le serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Applicable dans le cas des applications WEB) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(15) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(-- 15 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(\(2\) Modèle Présentation déportée) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Toute la logique de présentation est déportée vers le client) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Le métier et l'accès aux données sont laissés coté serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Il s'agit généralement d'applications riches clientes) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Forms/Desktop) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(16) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(-- 16 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+() Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 3374 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(\(3\) Modèle Métier déporté) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Toute la logique de présentation ainsi que la logique métier) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(sont déportées vers le client) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Il s'agit généralement d'applications riches clientes/lourdes :) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Forms/Desktop) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Le serveur est responsable uniquement de l'accès au données) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Base de données) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(17) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(-- 17 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(\(4\) Modèle Métier distribué) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Toute la logique de présentation est réalisée coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(applications riches clientes/lourdes \(Forms/Desktop\)) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Une partie de la logique métier est déportée vers le client) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Vérification des contraintes logiques) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Optimisation de l'accès réseau :) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(si de la logique peut être vérifiée coté client il est plus rapide de) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(le faire à ce niveau) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Une partie de la logique métier est réalisée coté serveur:) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Redondance de vérification, traitement nécessitant l'accès aux) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(données) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Le serveur est responsable de l'accès au données:) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Base de données / Correspondance Types structurés/données) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(brutes) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(18) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(-- 18 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(\(5\) Modèle Métier et Données distribués) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Toute la logique de présentation est réalisée coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(applications riches clientes/lourdes \(Forms/Desktop\)) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Une partie de la logique métier est déportée vers le client) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Vérification des contraintes logiques) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Optimisation de l'accès réseau :) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(si de la logique peut être vérifiée coté client il est) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(plus rapide de le faire à ce niveau) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Une partie de l’accès au données vers le client) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Transcription des données client en données génériques \(indépendante du client\)) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(=> portabilité) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 3087 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Une partie de la logique métier est réalisée coté serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Redondance de vérification, traitement nécessitant l'accès aux données) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Traitement sur les données portables et non les données utilisateur) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Le serveur est responsable de l'accès au données) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Base de données / Correspondance Types structurés portables/données brutes) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(19) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(-- 19 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(\(6\) Modèle Données distribuées) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Le client est responsable de la plupart du traitement:) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Application riche/Desktop) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Toute vérification, traitement métier et transtypage en données) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(brutes est réalisé par le client) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Le serveur est uniquement responsable de la persistance:) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Il s’agit généralement d’un serveur Base de données) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(20) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(-- 20 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Caractéristiques de la communication) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(1. Mode connecté/Mode non connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Traitements en lots dans le cadre d’une seule « Session ») Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(2. Mode fiable/Mode non fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Garantie de l’exécution de la requête) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(3. Mode synchrone/Mode asynchrone) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Blocage du client en attente de la réponse) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(21) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(-- 21 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Mode connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Connexion explicite) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Nécessaire pour un système sécurisé) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(\(avec authentification\) ou avec Session) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(\(traçabilité\)) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Traitement) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Généralement plusieurs) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Déconnexion) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 2661 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Explicite \(Si erreur que faire?\)) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Ou après timeout \(=> garder trace de) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(l’heure de la dernière requête\)) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(22) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(…) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Connexion\(login+pwd?\)) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(déconnexion) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Requête 2) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Requête N) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(-- 22 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Mode connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(TCP/IP) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Mode connecté au niveau 4) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Bénéficie de la fiabilité) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Garantit une session) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Il n’est pas nécessaire d’authentifier l’utilisateur à chaque requête) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Intéressant si traitement par lots , Session, Authentification) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Mode non connecté au niveau 4) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Non fiable => gérer la fiabilité \(ACK\) au niveau 7) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Intéressant pour limiter la charge du système) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(23) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(-- 23 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Mode non connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Traitement unitaire) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Authentification \(lorsque nécessaire\)) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(au niveau de chaque requête) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Optimise la charge réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Intéressant avec UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Mais UDP est non fiable!) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(24) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(…) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Requête 1) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2414 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Requête 2) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Requête N) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(-- 24 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Mode fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Hériter de la fiabilité du réseau \(TCP\)) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Application fiable sur réseau non fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Gestion des acquittement et) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(retransmission de requêtes qui) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(échouent au niveau 7) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(25) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Requête 2) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Requête 2) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Ack) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(timeout) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Ack) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(-- 25 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Mode non fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Hériter de la non fiabilité du réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(\(UDP\)) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Application non fiable sur réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Ignorer les erreurs applicatives) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Ne pas attendre la) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(réponse/erreur serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(26) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Requête 2) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Requête 3 \(ignore 2\)) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Ack si tcp) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(timeout) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(erreur) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Requête 4 \(ignore 3\)) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(-- 26 of 85 --) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 2626 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Mode Synchrone) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Le client attend la fin du traitement) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(\(coté serveur\) avant de passer au) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(traitement suivant\(coté client\)) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(La fin du traitement du serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(permet de renvoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Un Ack \(applicatif\) \(pour les) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(fonctions void\)) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Une valeur de retour) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Une erreur \(Exception\)) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(27) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Ack si tcp) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Retour void/valeur/Exception) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Client attend) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(\(ZZZ\)) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Ack si tcp) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Retour void/valeur/Exception) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Client attend) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(\(ZZZ\)) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(-- 27 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Mode Asynchrone) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Le client n’attend pas la fin du) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(traitement \(coté serveur\)) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Il peut passer au traitement) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(suivant\(coté client\) dès que la) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(requête est envoyée \(et non) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(exécutée\)) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(La fin du traitement du serveur ne) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(permet pas de renvoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Un Ack \(applicatif\) \(pour les) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(fonctions void\)) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(\(Ni\) Une valeur de retour) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(\(Ni\) Une erreur \(Exception\)) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(28) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Client Serveur) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 3035 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Ack si tcp) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Aucun retour) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Client n’attend) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(pas) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Sauf au meilleur) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(des cas l’ack TCP Requête 2) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Si erreur ignorée) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(-- 28 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Accessibilité) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Le modèle Client/Serveur suppose que le client initie la communication) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Si le serveur nécessite l’initiation d'une requête \(notifier le client d’un) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(changement, message …\) deux solutions sont possibles:) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Polling) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Callback) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(29) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(-- 29 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Polling) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Ne nécessite aucune accessibilité du client \(peux être derrière un pare-feu\)) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Le client appelle périodiquement le serveur pour savoir si le serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(possède une information/notification à communiquer) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Si la fréquence est élevée le réseau est surchargé inutilement) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Si la fréquence est faible le client risque de manquer une notification) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(critique) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(30) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(-- 30 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Callback) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Rappel \(du client\)) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Nécessite que le client soit accessible de l’extérieur \(ouverture d’un port de) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(rappel au niveau du pare-feu\) => le Client joue le rôle d’un serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Principe) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(le client se connecte initialement pour s’identifier) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Le serveur garde trace \(liste\) de tous les clients connectés) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Lorsque le serveur nécessite la communication avec le client, il ouvre) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2583 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(une connexion directe avec le client \(parmi la liste\) et joue le rôle) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(d’un client) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(31) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(-- 31 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Type de Serveur : Mono) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(tâche) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Les traitement coté serveur sont) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(sérialisés \(les un après les autres\)) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Nécessite une file d’attente coté) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Généralement on utilise la file) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(d’attente de la pile protocolaire) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(réseau.) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Les fonctions socket \(accept\) sont) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(bloquantes et garantissent ce) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(mécanisme) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(32) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Client) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(attend) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(\(ZZZ\)) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Client2Client3) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Mettre) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Requête) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Dans file) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(D’attente) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(-- 32 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Type de Serveur : Multi-tâches) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Les traitement coté serveur sont en) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(parallèles \(en même temps\)) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Nécessite la création de plusieurs fils) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(d’exécution) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Nouveau Processus par requête) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(\(fork,exec\)) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Nouveau Thread par requête) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(\(pthread_create\)) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 2843 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Possibilité de Pooling \(réutilisation\) des) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(processus/thread déjà créés) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(33) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Architecture Client/Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Requête 1) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Client) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(attend) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(\(ZZZ\)) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Client2Client3) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(-- 33 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 34) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Partie 2: Sockets) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(-- 34 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Rappel sur les réseaux) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(TCP ou UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(3) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(-- 35 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 3) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Communication inter-applications) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Adressage) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Deux application en communication, on a besoin de:) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Deux informations) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Adresse IP et un numéro de port) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Information 1: Au niveau couche réseau : adresse IP , Ex : 192.168.50.2) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Information 2: Au niveau couche transport : numéro de port TCP ou UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Correspond a une valeur numérique quelconque) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Ports inférieurs a 1024 : réservés pour les applications ou protocoles) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(systèmes Exemples : 22: SSH, 80 = HTTP, 21 = FTP, ...) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Sur un port : réception ou envoi de données) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(La forme suivante: @IP:port ou nomPoste:port) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(192.168.50.2:80 : Machine d'adresse IP 192.168.50.2 où se trouve le) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(serveur HTTP \(Web\)) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Rappel sur les réseaux) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(-- 36 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 3) Tj
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 2943 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Socket : prise) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Associée, liée à un port) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Plusieurs services lors de la communication sur la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(via le port) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(En mode connecté \(TCP\)) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Connexion = tuyau entre 2 applications distantes) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Une socket est un des deux bouts du tuyau) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Chaque application possède une socket locale pour manipuler la) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(communication à distance) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Socket: liée) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Sur un port précis lors de la demande du programme) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Sur un port quelconque libre déterminé par le système) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Partie 2: Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(-- 37 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 8) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Partie 2: Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Socket: récapitulation) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(-- 38 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 9) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Une socket est) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Un point d'accès aux couches réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(TCP/UDP Liée localement à un port) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Adressage de l'application sur le réseau : @IP:port) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Elle permet la communication avec un port distant sur une) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(machine distante : c'est-à-dire avec une application distante) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Partie 2: Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Socket: Principe) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(-- 39 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 40) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Partie 3: Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(-- 40 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 41) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Mode datagramme) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Envois de paquets de données \(datagrammes\)) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Pas de connexion entre parties client et serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Pas de fiabilité) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Un paquet peut ne pas arrivé \(perdu par le réseau\)) Tj
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 3166 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Un paquet P2 envoyé après un paquet P1 peut arriver avant ce) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(paquet P1 \(selon la gestion des routes dans le réseau\)) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+( Principe de communication) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Création d’une socket coté serveur et la associer à un) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(port UDP particulier) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(La partie client crée une socket pour accéder à la) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(couche UDP et la lie sur un port quelconque) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(-- 41 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 42) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Sockets UDP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(• Le serveur est en écoute de réception de paquet sur sa socket) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(• Le client émet un paquet via sa socket en indiquant l'adresse) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(du destinataire) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(• Couple @IP/port) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(• Destinataire = partie serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(@IP est celle de la machine sur laquelle se trouve l‘application) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(serveur et numéro de port sur lequel est liée la socket serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(•Il est reçu par le serveur \(sauf pb réseau\)) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(•Perte de paquet en cas où le client envoie un paquet avant) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(que le serveur ne soit prêt à recevoir.) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(-- 42 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 43) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+( Java manipule tout besoin de communication) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(réseau au dessus de TCP-UDP/IP) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Package java.net) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Trois classes pour communication en mode UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(InetAddress: codage des adresses IP) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(DatagramSocket: socket mode non connecté \(UDP\)) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(DatagramPacket: paquet de données envoyé via une) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(socket sans connexion \(UDP\)) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(-- 43 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 44) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Classe InetAddress) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Constructeurs) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Pas de constructeurs, on utilise des méthodes statiques pour) Tj
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 3063 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(créer un objet) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Méthodes) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(public static InetAddress getByName\(String host\)) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(throws UnknownHostException) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(• Crée un objet InetAddress décrivant une machine dont le nom est) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(donné en paramètre) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(• L'exception est levée si le service de nom \(DNS...\) du système ne trouve pas) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(de machine du nom passé en paramètre sur le réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(• Pas d’utilisation de service des noms si on passe en paramètre une adresse) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(IP sous forme de chaîne \(''192.168.50.24''\)) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(-- 44 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 45) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Classe InetAddress) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Méthodes \(suite\)) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(public static InetAddress getLocalHost\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(throws UnknownHostException) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Retourne l'adresse IP locale de la machine sur laquelle se) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(trouve le programme) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(public String getHostName\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Retourne le nom de la machine identifiée par l'adresse et) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(repérée par l'objet InetAddress) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(-- 45 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 46) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Classe DatagramPacket) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Structure des données en mode datagramme) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Constructeurs) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(public DatagramPacket\(byte[] buf, int length\)) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Créer un paquet pour recevoir des données \(sous forme d'un) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(tableau d'octets\)) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Les données reçues seront mis dans buf) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(length précise la taille max de données à lire) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Ne pas spécifier une taille plus grande que celle du tableau) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(En général, length = taille de buf) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(-- 46 of 85 --) Tj
+ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 3087 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 47) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Classe DatagramPacket) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Constructeurs \(suite\)) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(public DatagramPacket\(byte[] buf, int) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(length, InetAddress address, int port\)) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Création d'un paquet pour envoyer des données \(sous forme d'un) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(tableau d'octets\)) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(buf : contient les données à envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(length : longueur des données à envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Ne pas préciser une taille supérieure à celle de buf) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(address : adresse IP de la machine destinataire des données) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(port : numéro de port distant \(sur la machine destinataire\) où) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(envoyer les données) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(-- 47 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 48) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Classe DatagramPacket) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Méthodes « get ») Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(InetAddress getAddress\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Si paquet à envoyer : adresse de la machine destinataire) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Si paquet reçu : adresse de la machine qui a envoyé le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(int getPort\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Si paquet à envoyer : port destinataire sur la machine distante) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Si paquet reçu : port utilisé par le programme distant pour envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(byte[] getData) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Données contenues dans le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(int getLength\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Si paquet à envoyer : longueur des données à envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Si paquet reçu : longueur des données reçues) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(-- 48 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 49) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Classe DatagramPacket) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Méthodes « set ») Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(void setAddress\(InetAdress adr\)) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Positionne l'adresse IP de la machine destinataire du paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(void setPort\(int port\)) Tj
+ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 3231 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Positionne le port destinataire du paquet pour la machine distante) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(void setData\(byte[] data\)) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Positionne les données à envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(int setLength\(int length\)) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Positionne la longueur des données à envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(-- 49 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 50) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Classe DatagramPacket: Tailles des données envoyées) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Java n'impose aucune limite en taille pour les tableaux) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(d'octets en mode UDP, mais) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Pour tenir dans un seul datagramme IP, le datagramme UDP ne doit) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(pas contenir plus de 65467 octets de données) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Un datagramme UDP est rarement envoyé via plusieurs datagrammes IP) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Mais en pratique : il est conseillé de ne pas dépasser 8176 octets) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Car la plupart des systèmes limitent à 8 Ko la taille des datagrammes UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Pour être certain de ne pas perdre de données : 512 octets max) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Si datagramme UDP trop grand : les données sont tronquées) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Si tableau d'octets en réception est plus petit que les) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(données envoyées) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(-- 50 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 51) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Classe DatagramSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Socket en mode datagramme) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Constructeurs) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(public DatagramSocket\(\) throws SocketException) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Crée une nouvelle socket en la liant à un port quelconque libre) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Exception levée en cas de problème \(a priori il doit pas y en avoir\)) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(public DatagramSocket\(int port\) throws) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(SocketException) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Crée une nouvelle socket en la liant au port local précisé par le) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(paramètre port) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Exception levée en cas de problème : notamment quand le port est) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(déjà occupé) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(-- 51 of 85 --) Tj
+ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 3273 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Classe DatagramSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Méthodes d'émission/réception de paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(public void send\(DatagramPacket p\) throws IOException) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Envoie le paquet passé en paramètre. Le destinataire est identifié par le) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(couple @IP/port précisé dans le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Exception levée en cas de problème d'entrée/sortie) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(public void receive\(DatagramPacket p\) throws) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(IOException) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Reçoit un paquet de données, Bloquant tant qu'un paquet n'est pas reçu) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Quand paquet arrive, les attributs de p sont modifiés) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Les données reçues sont copiées dans le tableau passé en paramètre) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(lors de la création de p et sa longueur est positionnée avec la taille des) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(données reçues) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Les attributs d'@IP et de port de p contiennent l'@IP et le port de la) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(socket distante qui a émis le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(-- 52 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 53) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Classe DatagramSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Autres méthodes) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(public void close\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Ferme la socket et libère le port à laquelle elle était liée) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(public int getLocalPort\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Retourne le port local sur lequel est liée la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Possibilité de créer un canal \(mais toujours en mode) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(non connecté\)) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Pour restreindre la communication avec un seul) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(destinataire distant) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Car par défaut peut recevoir sur la socket des paquets) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(venant de n'importe où) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(-- 53 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 54) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Classe DatagramSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Réception de données : via méthode receive) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Méthode bloquante sans contrainte de temps : peut rester en) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(attente indéfiniment si aucun paquet n'est jamais reçu) Tj
+ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 3414 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Possibilité de préciser un délai maximum d'attente) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(public void setSoTimeout\(int timeout\)) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(throws SocketException) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(L'appel de la méthode receive sera bloquante pendant au plus) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(timeout millisecondes) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Une méthode receive se terminera alors de 2 façons) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Elle retourne normalement si un paquet est reçu en moins du temps) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(positionné par l'appel de setSoTimeout) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(L'exception SocketTimeoutException est levée pour indiquer que le délai) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(s'est écoulé avant qu'un paquet ne soit reçu) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(SocketTimeoutException est une sous-classe de IOException) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Sockets UDP en Java) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(-- 54 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 55) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(InetAddress adr; DatagramPacket packet; DatagramSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(socket;) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(// adr contient l'@IP de la partie serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(adr = InetAddress.getByName\("server7777"\);) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(// données à envoyer : chaîne de caractères) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(byte[] data = \(new String\("firstMsg"\)\).getBytes\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(// création du paquet avec les données et en précisant l'adresse du serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(// \(@IP et port sur lequel il écoute : 7777\)) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(packet = new DatagramPacket\(data, data.length, adr, 7777\);) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(// création d'une socket, sans la lier à un port particulier) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(socket = new DatagramSocket\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(// envoi du paquet via la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(socket.send\(packet\);) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Sockets UDP Java – exemple coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(-- 55 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 56) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(DatagramSocket socket;) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(DatagramPacket packet;) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(// création d'une socket liée au port 7777) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(DatagramSocket socket = new DatagramSocket\(7777\);) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(// tableau de 15 octets qui contiendra les données reçues) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(byte[] data = new byte[15];) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(// création d'un paquet en utilisant le tableau d'octets) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(packet = new DatagramPacket\(data, data.length\);) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(// attente de la réception d'un paquet. Le paquet reçu est placé dans) Tj
+ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 3114 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(// packet et ses données dans data.) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(socket.receive\(packet\);) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(// récupération et affichage des données \(une chaîne de caractères\)) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(String chaine = new String\(packet.getData\(\), 0,) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(packet.getLength\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(System.out.println\(" recu : "+chaine\);) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Sockets UDP Java – exemple coté serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(-- 56 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 57) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(La communication se fait souvent dans les 2 sens) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Le serveur doit donc connaître la localisation du client) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Elle est précisée dans le paquet qu'il reçoit du client) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Réponse au client, coté serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(System.out.println\(" sent by:) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+("+packet.getAddress\(\)+":"+ packet.getPort\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(// on met une nouvelle donnée dans le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(// \(qui contient donc le couple @IP/port de la socket coté client\)) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(packet.setData\(\(new String\("got it"\)\).getBytes\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(// on envoie le paquet au client) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(socket.send\(packet\);) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Sockets UDP Java – exemple) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(-- 57 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 58) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Réception réponse du serveur, coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(// attente paquet envoyé sur la socket du client) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(socket.receive\(packet\);) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(// récupération et affichage de la donnée contenue dans le paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(String chaine = new String\(packet.getData\(\), 0,) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(packet.getLength\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(System.out.println\(" received from server :) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+("+chaine\);) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Sockets UDP Java – exemple) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(-- 58 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 59) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Avantages) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Simple à programmer) Tj
+ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 3090 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Inconvénients) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Non fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Ne permet d'envoyer que des tableaux de byte) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Critique sockets UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(-- 59 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 60) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Format des données à transmettre) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Très limité a priori : tableaux de byte) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Et attention à la taille réservée : si le récepteur réserve un) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(tableau trop petit par rapport à celui envoyé, une partie des) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(données est perdue) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Doit donc pouvoir convertir) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Un objet quelconque en byte[] pour l'envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Un byte[] en un objet d'un certain type après réception) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Deux solutions) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Créer les méthodes qui font cela : lourd et dommage de faire des) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(tâches de si « bas-niveau » avec un langage évolué comme Java) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Utiliser les flux Java pour conversion automatique) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Structure des données échangées) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(-- 60 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 61) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Pour émettre et recevoir n'importe quel objet via des) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(sockets UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(En écriture : conversion de Object en byte[]) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(ByteArrayOutputStream byteStream =) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(new ByteArrayOutputStream\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(ObjectOutputStream objectStream =) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(new ObjectOutputStream\(byteStream\);) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(objectStream.writeObject\(object\);) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(byte[] byteArray = byteStream.toByteArray\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(En lecture : conversion de byte[] en Object) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(ByteArrayInputStream byteStream =) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(new ByteArrayInputStream\(byteArray\);) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(ObjectInputStream objectStream =) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(new ObjectInputStream\(byteStream\);) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(object = objectStream.readObject\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Socket UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Conversion Object <-> byte[]) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+() Tj
+ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 47 0 R >>
+endobj
+49 0 obj
+<< /Length 3005 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(-- 61 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 62) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Partie 4: Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(-- 62 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Fonctionnement en mode connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Données envoyées dans un « tuyau » et non pas par paquet) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Flux de données) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Correspond aux flux Java dans la mise en oeuvre Java des sockets) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Fiable : la couche TCP assure que) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Les données envoyées sont toutes reçues par la machine destinataire) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Les données sont reçues dans l'ordre où elles ont été envoyées) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(63) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(-- 63 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 64) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(-- 64 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 31) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Principe de communication) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(• Le serveur: écoute sur un certain port puis appelle un service) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(d'attente de connexion d'un client) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(• Le client demande un service pour ouvrir une connexion) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(avec le serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Il récupère une socket \(associée à un port quelconque par le système\)) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Du coté du serveur, le service d'attente de connexion retourne une) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(socket de service \(associée à un port quelconque\)) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(C'est la socket qui permet de dialoguer avec ce client) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Comme avec sockets UDP : le client et le serveur communiquent en) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(envoyant et recevant des données via leur socket) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(-- 65 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+() Tj
+ET
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 49 0 R >>
+endobj
+51 0 obj
+<< /Length 3141 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 66) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Classes du package java.net utilisées pour) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(communication via TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(InetAddress : codage des adresses IP) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Même classe que celle décrite dans la partie UDP et) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(usage identique) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Socket : socket mode connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(ServerSocket : socket d'attente de connexion du coté) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(server) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(-- 66 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 67) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Classe Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Socket mode connecté) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Constructeurs) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(public Socket\(InetAddress address, int port\)) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(throws IOException) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Crée une socket locale et la connecte à un port distant d'une machine) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(distante identifié par le couple address/port) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(public Socket\(String address, int port\)) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(throws IOException,UnknownHostException) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Idem mais avec nom de la machine au lieu de son adresse IP codée) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Lève l'exception UnknownHostException si le service de nom ne) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(parvient pas à identifier la machine) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(-- 67 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 68) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Classe Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Méthodes d'émission/réception de données) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Contrairement aux sockets UDP, les sockets TCP n'offre pas) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(directement de services pour émettre/recevoir des données) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(On récupère les flux d'entrée/sorties associés à la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(OutputStream getOutputStream\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Retourne le flux de sortie permettant d'envoyer des données via la) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(socket) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(InputStream getInputStream\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Retourne le flux d'entrée permettant de recevoir des données via la) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(socket) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Fermeture d'une socket) Tj
+ET
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 51 0 R >>
+endobj
+53 0 obj
+<< /Length 3033 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(public close\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Ferme la socket et rompt la connexion avec la machine distante) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(-- 68 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 69) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Classe Socket) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(Méthodes « get ») Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(int getPort\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Renvoie le port distant avec lequel est connecté la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(InetAddress getAddress\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Renvoie l'adresse IP de la machine distante) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(int getLocalPort\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Renvoie le port local sur lequel est liée la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(public void setSoTimeout\(int timeout\) throws) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(SocketException) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Positionne l'attente maximale en réception de données sur) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(le flux d'entrée de la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Si temps dépassé lors d'une lecture : exception) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(SocketTimeoutException est levée) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Par défaut : temps infini en lecture sur le flux) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(-- 69 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 70) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Classe ServerSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Socket d'attente de connexion, coté serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(uniquement Constructeurs) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(public ServerSocket\(int port\) throws IOException) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Crée une socket d'écoute \(d'attente de connexion de la part de clients\)) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(La socket est liée au port dont le numéro est passé en paramètre) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(L'exception est levée notamment si ce port est déjà lié à une socket) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(-- 70 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 71) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Méthodes) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Socket accept\(\) throws IOException) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Attente de connexion d'un client distant) Tj
+ET
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 53 0 R >>
+endobj
+55 0 obj
+<< /Length 3268 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Quand connexion est faite, retourne une socket permettant de communiquer) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(avec le client : socket de service) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(void setSoTimeout\(int timeout\) throws SocketException) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Positionne le temps maximum d'attente de connexion sur un accept) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Si temps écoulé, l'accept lève l'exception SocketTimeoutException) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Par défaut, attente infinie sur l'accept) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(Classe ServerSocket) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Sockets TCP : principe) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(-- 71 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 72) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Même exemple qu'avec UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Connexion d'un client à un serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Envoi d'une chaîne par le client et réponse sous forme) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(d'une chaîne par le serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(// adresse IP du serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(InetAddress adr = InetAddress.getByName\("server7777"\);) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(// ouverture de connexion avec le serveur sur le port 7777) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Socket socket = new Socket\(adr, 7777\);) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Sockets TCP Java – exemple coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(-- 72 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 73) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(// construction de flux objets à partir des flux de la socket) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(ObjectOutputStream output =) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(new ObjectOutputStream\(socket.getOutputStream\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(ObjectInputStream input =) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(new ObjectInputStream\(socket.getInputStream\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(// écriture d'une chaîne dans le flux de sortie : c'est-à-dire envoi de) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(// données au serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(output.writeObject\(new String\("firstMsg"\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(// attente de réception de données venant du serveur \(avec le readObject\)) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(// on sait qu'on attend une chaîne, on peut donc faire un cast directement) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(String chaine = \(String\)input.readObject\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(System.out.println\(" received from server: "+chaine\);) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Sockets TCP Java – exemple coté client) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(-- 73 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+() Tj
+ET
+endstream
+endobj
+56 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 55 0 R >>
+endobj
+57 0 obj
+<< /Length 3268 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 74) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(// serveur positionne sa socket d'écoute sur le port local 7777) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(ServerSocket serverSocket = new ServerSocket\(7777\);) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(// se met en attente de connexion de la part d'un client distant) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Socket socket = serverSocket.accept\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(// connexion acceptée : récupère les flux objets pour communiquer) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(// avec le client qui vient de se connecter) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(ObjectOutputStream output =) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(new ObjectOutputStream\(socket.getOutputStream\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(ObjectInputStream input =) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(new ObjectInputStream\(socket.getInputStream\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(// attente les données venant du client) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(String chaine = \(String\)input.readObject\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(System.out.println\(" received : "+chaine\);) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Sockets TCP Java – exemple coté Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(-- 74 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 75) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Coté serveur \(suite\)) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(// affiche les coordonnées du client qui vient de se connecter) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(System.out.println\(" from : ") Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(+socket.getInetAddress\(\)+":"+socket.getPort\(\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(// envoi d'une réponse au client) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(output.writeObject\(new String\("got it"\)\);) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(Quand manipule des flux d'objets) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Souvent utile de vérifier le type de l'objet reçu) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Utilise instanceof) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Exemple) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(String chaine; Personne pers;) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Object obj = input.readObject\(\);) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(if \(obj instanceof String\) chaine = \(String\)obj;) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(if \(obj instanceof Personne\) pers = \(Personne\)obj;) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Sockets TCP Java – exemple coté Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(-- 75 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 76) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Critique sockets TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Avantages) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(Niveau d'abstraction plus élevé qu'avec UDP) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Mode connecté avec phase de connexion explicite) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Flux d'entrée/sortie) Tj
+ET
+endstream
+endobj
+58 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 57 0 R >>
+endobj
+59 0 obj
+<< /Length 2971 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Fiable) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(Inconvénients) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Plus difficile de gérer plusieurs clients en même temps) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Nécessite du parallélisme avec des threads \(voir suite cours\)) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Mais oblige une bonne structuration coté serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(Sockets TCP Java) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(-- 76 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 77) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Choix entre UDP et TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(A priori simple) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(TCP est fiable et mieux structuré) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Mais intérêt tout de même pour UDP dans certains cas) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Si la fiabilité n'est pas essentielle) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Si la connexion entre les 2 applications n'est pas) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(utile Exemple) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Un thermomètre envoie toutes les 5 secondes la température de) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(l'air ambiant à un afficheur distant) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(Pas grave de perdre une mesure de temps en temps) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Pas grave d'envoyer les mesures même si l'afficheur est absent) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(Socket TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(Sockets UDP ou TCP ?) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(-- 77 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 78) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Partie 5: Serveur en gestion multi-clients) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(-- 78 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 51) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Par principe, les éléments distants communiquants) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(sont actifs en parallèle) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Plusieurs processus concurrents) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Avec processus en pause lors d'attente de messages) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Exemple de flux d'exécution pour notre exemple de) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(client/serveur précédent) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Serveur en gestion multi-clients) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Concurrence) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(-- 79 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 52) Tj
+ET
+endstream
+endobj
+60 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 59 0 R >>
+endobj
+61 0 obj
+<< /Length 3198 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+(Serveur en gestion multi-clients) Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(temps) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+(Concurrence) Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(send\(“first msg”\)) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(receive\(…\)) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(Client Serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(receive\(…\)) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(send\(“got it”\)) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(Message échangé via le réseau) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(-- 80 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 81) Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(Particularité coté serveur en TCP) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+(Une socket d'écoute des clients) Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(A la connexion d'un client, une socket de service est) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(initialisée pour communiquer avec ce client) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Plusieurs clients avec le serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Envoi de données à un client) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(UDP : on précise l'adresse du client dans le paquet à envoyer) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(TCP : utilise la socket correspondant au client) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Réception de données d'un client) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(UDP : se met en attente d'un paquet et regarde de qui il vient) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(TCP : doit se mettre en attente de données sur toutes les sockets actives) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Serveur en gestion multi-clients) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Sockets TCP – gestion plusieurs clients) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(-- 81 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024 82) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Contrainte) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(Lecture sur une socket : opération bloquante) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(Tant que des données ne sont pas reçues) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+(Attente de connexion : opération bloquante) Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(Jusqu'à la prochaine connexion d'un client distant) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+(Avec un seul flot d'exécution \(processus/thread\)) Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Si ne sait pas quel est l'ordonnancement des arrivées des données) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(des clients ou de leur connexion au serveur) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(Impossible à gérer) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+(Donc nécessité de plusieurs processus ou threads) Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(Un processus en attente sur le port d'écoute) Tj
+/F1 11 Tf
+1 0 0 1 48 121.89 Tm
+(Nouvelle connexion : nouveau processus créé pour gérer la) Tj
+/F1 11 Tf
+1 0 0 1 48 105.89 Tm
+(communication avec le nouveau client) Tj
+/F1 11 Tf
+1 0 0 1 48 89.89 Tm
+(Sockets TCP – gestion plusieurs clients) Tj
+/F1 11 Tf
+1 0 0 1 48 73.89 Tm
+(Serveur en gestion multi-clients) Tj
+ET
+endstream
+endobj
+62 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 61 0 R >>
+endobj
+63 0 obj
+<< /Length 2509 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 48 777.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 761.89 Tm
+(-- 82 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 745.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 729.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 713.89 Tm
+(Boucle de fonctionnement général d'un serveur pour gérer plusieurs) Tj
+/F1 11 Tf
+1 0 0 1 48 697.89 Tm
+(clients) Tj
+/F1 11 Tf
+1 0 0 1 48 681.89 Tm
+(while\(true\)) Tj
+/F1 11 Tf
+1 0 0 1 48 665.89 Tm
+(socketClient = acceptConnection\(\)) Tj
+/F1 11 Tf
+1 0 0 1 48 649.89 Tm
+(newThread\(socketClient\)) Tj
+/F1 11 Tf
+1 0 0 1 48 633.89 Tm
+(83) Tj
+/F1 11 Tf
+1 0 0 1 48 617.89 Tm
+(Sockets TCP – gestion plusieurs clients) Tj
+/F1 11 Tf
+1 0 0 1 48 601.89 Tm
+(Serveur en gestion multi-clients) Tj
+/F1 11 Tf
+1 0 0 1 48 585.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 569.89 Tm
+(-- 83 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 553.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 537.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 521.89 Tm
+(Références:) Tj
+/F1 11 Tf
+1 0 0 1 48 505.89 Tm
+(Socket en java: https://docs.oracle.com/javase/7/docs/api/java/net/Socket.html) Tj
+/F1 11 Tf
+1 0 0 1 48 489.89 Tm
+(Livre: TCP/IP Illustrated, Volume 1: The Protocols, Addison-Wesley, 1994, ISBN) Tj
+/F1 11 Tf
+1 0 0 1 48 473.89 Tm
+(0-201-) Tj
+/F1 11 Tf
+1 0 0 1 48 457.89 Tm
+(63346-9.) Tj
+/F1 11 Tf
+1 0 0 1 48 441.89 Tm
+(Livre: UNIX Network Programming Volume 1, Third Edition: The Sockets Networking) Tj
+/F1 11 Tf
+1 0 0 1 48 425.89 Tm
+(API, By) Tj
+/F1 11 Tf
+1 0 0 1 48 409.89 Tm
+(W. Richard Stevens, Bill Fenner, Andrew M. Rudoff) Tj
+/F1 11 Tf
+1 0 0 1 48 393.89 Tm
+(Publisher: Addison Wesley) Tj
+/F1 11 Tf
+1 0 0 1 48 377.89 Tm
+(Pub Date: November 21, 2003) Tj
+/F1 11 Tf
+1 0 0 1 48 361.89 Tm
+(ISBN: 0-13-141155-1) Tj
+/F1 11 Tf
+1 0 0 1 48 345.89 Tm
+(Pages: 1024) Tj
+/F1 11 Tf
+1 0 0 1 48 329.89 Tm
+(Livre: Guide to Network Programming Using Internet Sockets) Tj
+/F1 11 Tf
+1 0 0 1 48 313.89 Tm
+(Brian “Beej Jorgensen” Hall) Tj
+/F1 11 Tf
+1 0 0 1 48 297.89 Tm
+(Version 3.0.15) Tj
+/F1 11 Tf
+1 0 0 1 48 281.89 Tm
+(July 3, 2012) Tj
+/F1 11 Tf
+1 0 0 1 48 265.89 Tm
+(84) Tj
+/F1 11 Tf
+1 0 0 1 48 249.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 233.89 Tm
+(-- 84 of 85 --) Tj
+/F1 11 Tf
+1 0 0 1 48 217.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 201.89 Tm
+(Imen Khadhraoui / Services des Réseaux/ Chapitre 4 / 2024) Tj
+/F1 11 Tf
+1 0 0 1 48 185.89 Tm
+(Fin Chapitre 4) Tj
+/F1 11 Tf
+1 0 0 1 48 169.89 Tm
+(85) Tj
+/F1 11 Tf
+1 0 0 1 48 153.89 Tm
+() Tj
+/F1 11 Tf
+1 0 0 1 48 137.89 Tm
+(-- 85 of 85 --) Tj
+ET
+endstream
+endobj
+64 0 obj
+<< /Type /Page /Parent 65 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 63 0 R >>
+endobj
+65 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R 58 0 R 60 0 R 62 0 R 64 0 R] /Count 31 >>
+endobj
+66 0 obj
+<< /Type /Catalog /Pages 65 0 R >>
+endobj
+xref
+0 67
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000002682 00000 n 
+0000002825 00000 n 
+0000005881 00000 n 
+0000006024 00000 n 
+0000008633 00000 n 
+0000008776 00000 n 
+0000011612 00000 n 
+0000011756 00000 n 
+0000014512 00000 n 
+0000014657 00000 n 
+0000017464 00000 n 
+0000017609 00000 n 
+0000021036 00000 n 
+0000021181 00000 n 
+0000024321 00000 n 
+0000024466 00000 n 
+0000027180 00000 n 
+0000027325 00000 n 
+0000029792 00000 n 
+0000029937 00000 n 
+0000032616 00000 n 
+0000032761 00000 n 
+0000035849 00000 n 
+0000035994 00000 n 
+0000038630 00000 n 
+0000038775 00000 n 
+0000041671 00000 n 
+0000041816 00000 n 
+0000044812 00000 n 
+0000044957 00000 n 
+0000048176 00000 n 
+0000048321 00000 n 
+0000051437 00000 n 
+0000051582 00000 n 
+0000054722 00000 n 
+0000054867 00000 n 
+0000058151 00000 n 
+0000058296 00000 n 
+0000061622 00000 n 
+0000061767 00000 n 
+0000065234 00000 n 
+0000065379 00000 n 
+0000068546 00000 n 
+0000068691 00000 n 
+0000071834 00000 n 
+0000071979 00000 n 
+0000075037 00000 n 
+0000075182 00000 n 
+0000078376 00000 n 
+0000078521 00000 n 
+0000081607 00000 n 
+0000081752 00000 n 
+0000085073 00000 n 
+0000085218 00000 n 
+0000088539 00000 n 
+0000088684 00000 n 
+0000091708 00000 n 
+0000091853 00000 n 
+0000095104 00000 n 
+0000095249 00000 n 
+0000097811 00000 n 
+0000097956 00000 n 
+0000098223 00000 n 
+trailer
+<< /Size 67 /Root 66 0 R >>
+startxref
+98274
+%%EOF

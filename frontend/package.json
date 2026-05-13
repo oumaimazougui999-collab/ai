@@ -4,14 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --configLoader native",
+    "build": "vite build --configLoader native",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
     "axios": "^1.14.0",
+    "framer-motion": "^12.38.0",
     "lucide-react": "^1.7.0",
     "moment": "^2.30.1",
     "react": "^19.2.4",
@@ -21,6 +22,7 @@
     "react-router-dom": "^7.14.0",
     "react-syntax-highlighter": "^16.1.1",
     "react-toastify": "^11.1.0",
+    "recharts": "^3.8.1",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.2.2"
   },

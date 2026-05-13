@@ -1,75 +1,65 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Play, BarChart2, Trash2, Award } from 'lucide-react';
+import { motion } from 'framer-motion';
 import moment from 'moment';
+
 const QuizCard = ({ quiz, onDelete }) => {
     return (
-        <div className="group relative bg-white/80 backdrop-blur-xl border-2 border-slate-200 hover:border-indigo-500 rounded-2xl p-4 transition-all duration-200 hover:shadow-lg hover:shadow-indigo-500/10 flex flex-col justify-between">
-            <button
-                onClick={(e) => {
-                    e.stopPropagation();
-                    onDelete(quiz);
-                }}
-                className="absolute top-4 right-4 p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
-            >
-                <Trash2 className="w-4 h-4" strokeWidth={2} />
+        <motion.div whileHover={{ y: -4 }} whileTap={{ scale: 0.98 }}
+            className="group relative overflow-hidden rounded-2xl border-2 border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 flex flex-col justify-between">
+
+            {/* Hover tint */}
+            <div className="pointer-events-none absolute inset-0 rounded-2xl bg-indigo-50 opacity-0 transition-opacity group-hover:opacity-100" />
+
+            <button onClick={e => { e.stopPropagation(); onDelete(quiz); }}
+                className="absolute top-4 right-4 z-10 rounded-lg p-2 text-slate-300 transition hover:bg-red-50 hover:text-red-500 opacity-0 group-hover:opacity-100">
+                <Trash2 className="h-4 w-4" strokeWidth={2} />
             </button>
 
-            <div className="space-y-4">
-                {/* Status Badge */}
-                <div className="inline-flex items-center gap-1.5 py-1 rounded-lg text-xs font-semibold">
-                    <div className="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-1">
-                        <Award className="w-3.5 h-3.5 text-indigo-600" strokeWidth={2.5} />
-                        <span className="text-indigo-700">Score: {quiz?.score}</span>
-                    </div>
+            <div className="relative space-y-4">
+                {/* Score badge */}
+                <div className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5">
+                    <Award className="h-3.5 w-3.5 text-indigo-600" strokeWidth={2.5} />
+                    <span className="text-xs font-bold text-indigo-700">Score: {quiz?.score ?? '—'}</span>
                 </div>
-            
 
-            <div >
-                <h3
-                    className="text-base font-semibold text-slate-900 mb-1 line-clamp-2"
-                    title={quiz.title}
-                >
-                    {quiz.title || 
-                        `Quiz - ${moment(quiz.createdAt).format("MMM D, YYYY")}`}
-                </h3>
-                <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-                    Created {moment(quiz.createdAt).format("MMM D, YYYY")}
-                </p>
-            </div>
+                <div>
+                    <h3 className="text-sm font-bold text-slate-900 mb-1 line-clamp-2" title={quiz.title}>
+                        {quiz.title || `Quiz — ${moment(quiz.createdAt).format("MMM D, YYYY")}`}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">
+                        {moment(quiz.createdAt).format("MMM D, YYYY")}
+                    </p>
+                </div>
 
-            {/* Quiz Info */}
-            <div className="flex items-center gap-3 pt-2 border-t border-slate-100">
-                <div className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg">
-                    <span className="text-sm font-semibold text-slate-700">
-                        {quiz.questions.length}{" "}
-                        {quiz.questions.length === 1 ? "Question" : "Questions"}
+                <div className="flex items-center gap-2 border-t border-slate-100 pt-3">
+                    <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700">
+                        {quiz.questions.length} {quiz.questions.length === 1 ? "Question" : "Questions"}
                     </span>
                 </div>
             </div>
-            </div>
-            {/* Action Button */}
-            <div className="mt-2 pt-4 border-t border-slate-100">
+
+            <div className="relative mt-4">
                 {quiz?.completedAt ? (
                     <Link to={`/quizzes/${quiz._id}/results`}>
-                        <button className="up/btn w-full inline-flex items-center justify-center gap-2 h-11 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-all duration-200 active:scale-95 cursor-pointer">
-                            <BarChart2 className="w-4 h-4" strokeWidth={2.5} />
-                            View Results
-                        </button>
+                        <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
+                            className="flex w-full h-10 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white text-sm font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700">
+                            <BarChart2 className="h-4 w-4" strokeWidth={2.5} /> View Results
+                        </motion.button>
                     </Link>
                 ) : (
-                    <Link
-                to={`/quizzes/${quiz._id}`}
-                className="group relative w-full h-11 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-600 hover:to-blue-600 text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 active:scale-95 overflow-hidden"
-                >
-                <Play className="w-4 h-4" strokeWidth={2.5} />
-                Start Quiz
-                <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                </Link>
+                    <Link to={`/quizzes/${quiz._id}`}
+                        className="group/btn relative flex w-full h-10 items-center justify-center gap-2 overflow-hidden rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-700">
+                        <Play className="h-4 w-4" strokeWidth={2.5} />
+                        Start Quiz
+                        <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                            animate={{ x: ['-100%', '100%'] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'linear' }} />
+                    </Link>
                 )}
             </div>
-       </div>
-    )
-}
+        </motion.div>
+    );
+};
 
-export default QuizCard
+export default QuizCard;

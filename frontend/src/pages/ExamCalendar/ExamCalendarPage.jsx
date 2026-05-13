@@ -1,31 +1,121 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
-  BellRing,
   CalendarDays,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock3,
+  NotebookPen,
   Plus,
   Trash2,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
-import {
-  getBrowserNotificationPermission,
-  getExamStorageKey,
-  requestBrowserNotificationPermission,
-} from '../../utils/examReminders';
+import { examService } from '../../services/examService';
 
-const WEEK_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const WEEK_DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+const SUBJECT_STYLES = [
+  {
+    dot: 'bg-violet-500',
+    text: 'text-violet-600',
+    badge: 'bg-violet-50 text-violet-600',
+    soft: 'from-violet-50 to-fuchsia-50',
+    tint: 'border-violet-200 bg-[linear-gradient(135deg,#f5f0ff_0%,#fff7fd_100%)] shadow-[inset_0_0_0_1px_rgba(139,92,246,0.08)]',
+  },
+  {
+    dot: 'bg-rose-500',
+    text: 'text-rose-500',
+    badge: 'bg-rose-50 text-rose-500',
+    soft: 'from-rose-50 to-orange-50',
+    tint: 'border-rose-200 bg-[linear-gradient(135deg,#fff1f2_0%,#fff7ed_100%)] shadow-[inset_0_0_0_1px_rgba(244,63,94,0.08)]',
+  },
+  {
+    dot: 'bg-emerald-500',
+    text: 'text-emerald-600',
+    badge: 'bg-emerald-50 text-emerald-600',
+    soft: 'from-emerald-50 to-teal-50',
+    tint: 'border-emerald-200 bg-[linear-gradient(135deg,#ecfdf5_0%,#effffd_100%)] shadow-[inset_0_0_0_1px_rgba(16,185,129,0.08)]',
+  },
+  {
+    dot: 'bg-blue-500',
+    text: 'text-blue-500',
+    badge: 'bg-blue-50 text-blue-500',
+    soft: 'from-blue-50 to-cyan-50',
+    tint: 'border-blue-200 bg-[linear-gradient(135deg,#eff6ff_0%,#ecfeff_100%)] shadow-[inset_0_0_0_1px_rgba(59,130,246,0.08)]',
+  },
+  {
+    dot: 'bg-amber-500',
+    text: 'text-amber-600',
+    badge: 'bg-amber-50 text-amber-600',
+    soft: 'from-amber-50 to-orange-50',
+    tint: 'border-amber-200 bg-[linear-gradient(135deg,#fffbeb_0%,#fff7ed_100%)] shadow-[inset_0_0_0_1px_rgba(245,158,11,0.08)]',
+  },
+  {
+    dot: 'bg-fuchsia-500',
+    text: 'text-fuchsia-500',
+    badge: 'bg-fuchsia-50 text-fuchsia-500',
+    soft: 'from-fuchsia-50 to-violet-50',
+    tint: 'border-fuchsia-200 bg-[linear-gradient(135deg,#fdf4ff_0%,#f5f3ff_100%)] shadow-[inset_0_0_0_1px_rgba(217,70,239,0.08)]',
+  },
+];
+
+const WEEKDAY_STYLES = [
+  'from-violet-100 to-indigo-100 text-violet-700 border-violet-200',
+  'from-blue-100 to-cyan-100 text-blue-700 border-blue-200',
+  'from-emerald-100 to-teal-100 text-emerald-700 border-emerald-200',
+  'from-amber-100 to-orange-100 text-amber-700 border-amber-200',
+  'from-rose-100 to-pink-100 text-rose-700 border-rose-200',
+  'from-fuchsia-100 to-violet-100 text-fuchsia-700 border-fuchsia-200',
+  'from-orange-100 to-red-100 text-orange-700 border-orange-200',
+];
+
+const DAY_BACKGROUNDS = [
+  'bg-[linear-gradient(135deg,#ffffff_0%,#f5f3ff_100%)] border-violet-100',
+  'bg-[linear-gradient(135deg,#ffffff_0%,#eff6ff_100%)] border-blue-100',
+  'bg-[linear-gradient(135deg,#ffffff_0%,#ecfdf5_100%)] border-emerald-100',
+  'bg-[linear-gradient(135deg,#ffffff_0%,#fff7ed_100%)] border-orange-100',
+  'bg-[linear-gradient(135deg,#ffffff_0%,#fdf2f8_100%)] border-pink-100',
+];
+
+const pageVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.04 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 220, damping: 22 },
+  },
+};
 
 const formatMonthLabel = (date) =>
   new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(date);
 
-const formatTimeLabel = (timeValue) => {
-  if (!timeValue) {
-    return 'Time not set';
+const normalizeDateKey = (dateValue) => {
+  if (typeof dateValue === 'string' && /^\d{4}-\d{2}-\d{2}/.test(dateValue)) {
+    return dateValue.slice(0, 10);
   }
 
+  const date = new Date(dateValue);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  const year = date.getFullYear();
+  const month = `${date.getMonth() + 1}`.padStart(2, '0');
+  const day = `${date.getDate()}`.padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const formatTimeLabel = (timeValue) => {
+  if (!timeValue) return '--:--';
   const [hours, minutes] = timeValue.split(':').map(Number);
   const date = new Date();
   date.setHours(hours || 0, minutes || 0, 0, 0);
@@ -35,103 +125,148 @@ const formatTimeLabel = (timeValue) => {
   }).format(date);
 };
 
-const startOfCalendarGrid = (date) => {
+const formatUpcomingDate = (dateString, timeString) => {
+  if (!dateString) {
+    return `No date - ${formatTimeLabel(timeString)}`;
+  }
+
+  const formattedDate = new Date(dateString).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+  return `${formattedDate} - ${formatTimeLabel(timeString)}`;
+};
+
+const startOffsetForMonth = (date) => {
   const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
-  const dayOfWeek = (firstDay.getDay() + 6) % 7;
-  firstDay.setDate(firstDay.getDate() - dayOfWeek);
-  return firstDay;
+  return (firstDay.getDay() + 6) % 7;
 };
 
-const endOfMonth = (date) => new Date(date.getFullYear(), date.getMonth() + 1, 0);
+const buildCalendarDays = (date) => {
+  const offset = startOffsetForMonth(date);
+  const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const monthDays = Array.from({ length: daysInMonth }, (_, index) => (
+    new Date(date.getFullYear(), date.getMonth(), index + 1)
+  ));
 
-const normalizeDateKey = (dateValue) => {
-  const date = new Date(dateValue);
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return [
+    ...Array.from({ length: offset }, (_, index) => ({ type: 'empty', id: `empty-${index}` })),
+    ...monthDays.map((day) => ({ type: 'day', date: day, id: normalizeDateKey(day) })),
+  ];
 };
+
+const getDaysUntil = (dateString) => {
+  if (!dateString) return Number.NaN;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(dateString);
+  if (Number.isNaN(target.getTime())) return Number.NaN;
+
+  target.setHours(0, 0, 0, 0);
+  return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+};
+
+const formatDaysUntil = (dateString) => {
+  const daysLeft = getDaysUntil(dateString);
+  if (Number.isNaN(daysLeft)) return 'Unscheduled';
+  if (daysLeft < 0) return 'Past';
+  if (daysLeft === 0) return 'Today';
+  if (daysLeft === 1) return 'Tomorrow';
+  return `In ${daysLeft} days`;
+};
+
+const getSubjectStyle = (subject = '') => {
+  const safeSubject = String(subject || '');
+  const code = safeSubject.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return SUBJECT_STYLES[code % SUBJECT_STYLES.length];
+};
+
+const normalizeExam = (exam = {}) => ({
+  ...exam,
+  id: exam.id || exam._id,
+  subject: exam.subject || 'Untitled exam',
+  date: exam.date || '',
+  time: exam.time || '',
+});
 
 const ExamCalendarPage = () => {
   const { user } = useAuth();
-  const storageKey = getExamStorageKey(user?._id);
+  const userId = user?._id || user?.id;
   const [currentMonth, setCurrentMonth] = useState(() => {
     const today = new Date();
     return new Date(today.getFullYear(), today.getMonth(), 1);
   });
   const [events, setEvents] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [formState, setFormState] = useState({
     subject: '',
     date: '',
     time: '',
+    notes: '',
   });
-  const [notificationPermission, setNotificationPermission] = useState(() => getBrowserNotificationPermission());
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(storageKey);
-      setEvents(raw ? JSON.parse(raw) : []);
-    } catch (error) {
-      console.error('Failed to load exam calendar events.', error);
-      setEvents([]);
-    }
-  }, [storageKey]);
-
-  useEffect(() => {
-    window.localStorage.setItem(storageKey, JSON.stringify(events));
-  }, [events, storageKey]);
-
-  useEffect(() => {
-    setNotificationPermission(getBrowserNotificationPermission());
-  }, []);
-
-  const eventsByDate = useMemo(() => {
-    return events.reduce((accumulator, event) => {
-      const dateKey = normalizeDateKey(event.date);
-      if (!accumulator[dateKey]) {
-        accumulator[dateKey] = [];
+    const fetchExams = async () => {
+      try {
+        const data = await examService.getExams();
+        setEvents(Array.isArray(data) ? data.map(normalizeExam) : []);
+      } catch {
+        toast.error('Failed to load exams.');
+        setEvents([]);
+      } finally {
+        setIsLoading(false);
       }
-      accumulator[dateKey].push(event);
-      return accumulator;
-    }, {});
-  }, [events]);
+    };
 
-  const calendarDays = useMemo(() => {
-    const firstVisibleDay = startOfCalendarGrid(currentMonth);
-    const lastDayOfMonth = endOfMonth(currentMonth);
-    const totalDays =
-      Math.floor((lastDayOfMonth.getTime() - firstVisibleDay.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+    if (!userId) {
+      setIsLoading(false);
+      return;
+    }
 
-    return Array.from({ length: totalDays }, (_, index) => {
-      const date = new Date(firstVisibleDay);
-      date.setDate(firstVisibleDay.getDate() + index);
-      return date;
-    });
-  }, [currentMonth]);
+    fetchExams();
+  }, [userId]);
+
+  const eventsByDate = useMemo(
+    () =>
+      events.reduce((accumulator, event) => {
+        const key = normalizeDateKey(event.date);
+        if (!key) return accumulator;
+
+        if (!accumulator[key]) accumulator[key] = [];
+        accumulator[key].push(event);
+        return accumulator;
+      }, {}),
+    [events],
+  );
+
+  const calendarDays = useMemo(() => buildCalendarDays(currentMonth), [currentMonth]);
 
   const upcomingExams = useMemo(() => {
-    const now = new Date();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     return [...events]
-      .sort((a, b) => new Date(`${a.date}T${a.time || '00:00'}`) - new Date(`${b.date}T${b.time || '00:00'}`))
-      .filter((event) => new Date(`${event.date}T${event.time || '00:00'}`) >= new Date(now.setHours(0, 0, 0, 0)));
+      .sort(
+        (a, b) =>
+          new Date(`${a.date}T${a.time || '00:00'}`) -
+          new Date(`${b.date}T${b.time || '00:00'}`),
+      )
+      .filter((event) => event.date && new Date(event.date) >= today)
+      .slice(0, 5);
   }, [events]);
 
-  const handlePreviousMonth = () => {
-    setCurrentMonth((previous) => new Date(previous.getFullYear(), previous.getMonth() - 1, 1));
-  };
-
-  const handleNextMonth = () => {
-    setCurrentMonth((previous) => new Date(previous.getFullYear(), previous.getMonth() + 1, 1));
-  };
+  const legendItems = useMemo(() => {
+    const subjects = Array.from(new Set(events.map((event) => event.subject).filter(Boolean))).slice(0, 6);
+    return subjects.map((subject) => ({ subject, style: getSubjectStyle(subject) }));
+  }, [events]);
 
   const handleInputChange = (field) => (event) => {
-    setFormState((previous) => ({
-      ...previous,
-      [field]: event.target.value,
-    }));
+    setFormState((previous) => ({ ...previous, [field]: event.target.value }));
   };
 
-  const handleAddExam = (event) => {
+  const handleAddExam = async (event) => {
     event.preventDefault();
 
     if (!formState.subject.trim() || !formState.date) {
@@ -139,276 +274,393 @@ const ExamCalendarPage = () => {
       return;
     }
 
-    const newEvent = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      subject: formState.subject.trim(),
-      date: formState.date,
-      time: formState.time,
-    };
+    try {
+      const newExam = await examService.addExam({
+        subject: formState.subject.trim(),
+        date: formState.date,
+        time: formState.time,
+        notes: formState.notes,
+      });
 
-    setEvents((previous) => [...previous, newEvent]);
-    setFormState({
-      subject: '',
-      date: '',
-      time: '',
-    });
-    toast.success('Exam added to your calendar.');
-  };
-
-  const handleDeleteExam = (eventId) => {
-    setEvents((previous) => previous.filter((event) => event.id !== eventId));
-    toast.success('Exam removed.');
-  };
-
-  const handleEnableReminders = async () => {
-    const permission = await requestBrowserNotificationPermission();
-    setNotificationPermission(permission);
-
-    if (permission === 'granted') {
-      toast.success('Exam reminders enabled.');
-      return;
-    }
-
-    if (permission === 'denied') {
-      toast.error('Browser notifications are blocked for this site.');
-      return;
-    }
-
-    if (permission === 'unsupported') {
-      toast.error('This browser does not support notifications.');
+      setEvents((previous) => [...previous, normalizeExam(newExam)]);
+      setFormState({ subject: '', date: '', time: '', notes: '' });
+      toast.success('Exam added to your calendar.');
+    } catch {
+      toast.error('Failed to add exam.');
     }
   };
+
+  const handleDeleteExam = async (eventId) => {
+    try {
+      await examService.deleteExam(eventId);
+      setEvents((previous) =>
+        previous.filter((event) => event.id !== eventId && event._id !== eventId),
+      );
+      toast.success('Exam removed.');
+    } catch {
+      toast.error('Failed to remove exam.');
+    }
+  };
+
+  const goToToday = () => {
+    const today = new Date();
+    setCurrentMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-violet-500 border-t-transparent" />
+      </div>
+    );
+  }
 
   return (
-    <div className="page-shell relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(251,146,60,0.10),transparent_22%),radial-gradient(circle_at_top_right,rgba(96,165,250,0.10),transparent_26%),linear-gradient(180deg,#fbfcff_0%,#f5f8ff_100%)]" />
+    <motion.div
+      className="min-h-screen bg-transparent"
+      initial="hidden"
+      animate="visible"
+      variants={pageVariants}
+    >
+      <div className="mx-auto max-w-[1520px]">
+        <motion.section
+          variants={itemVariants}
+          className="relative overflow-hidden rounded-[24px] border border-violet-100/80 bg-[linear-gradient(120deg,#fbfbff_0%,#fff7f2_48%,#f6efff_100%)] px-6 py-7 shadow-[0_22px_60px_rgba(137,107,255,0.10)] sm:px-8 lg:px-10"
+        >
+          <div className="absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+            <div className="absolute right-32 top-6 h-4 w-4 rounded-full bg-violet-300/60" />
+            <div className="absolute right-12 top-16 h-3 w-3 rotate-45 rounded-sm bg-orange-200/80" />
+            <div className="absolute right-44 top-28 h-3 w-3 rotate-45 rounded-sm bg-indigo-200/80" />
+            <div className="absolute bottom-6 right-16 h-36 w-36 rounded-full bg-violet-200/30 blur-3xl" />
 
-      <section className="rounded-[30px] border border-[#e9edf7] bg-[linear-gradient(135deg,#ffffff_0%,#fefaf3_24%,#f6f8ff_100%)] px-6 py-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
-        <h1 className="text-[2.4rem] font-semibold leading-tight tracking-[-0.05em] text-slate-950">
-          Exam Calendar
-        </h1>
-      </section>
-
-      <div className="grid gap-6 xl:grid-cols-[1.45fr_0.95fr]">
-        <section className="rounded-[32px] border border-[#dbe7fb] bg-[radial-gradient(circle_at_top_left,rgba(251,146,60,0.12),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.12),transparent_22%),linear-gradient(180deg,#ffffff_0%,#f6f9ff_100%)] p-6 shadow-[0_20px_60px_rgba(15,23,42,0.08)] animate-fade-soft">
-          <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-[0_16px_34px_rgba(249,115,22,0.32)]">
-                <CalendarDays className="h-5 w-5" strokeWidth={2.2} />
-              </div>
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-slate-950">{formatMonthLabel(currentMonth)}</h2>
-                <p className="text-sm text-slate-500">Plan ahead and keep every exam in view.</p>
+            <div className="absolute bottom-0 right-36 h-28 w-20 rounded-t-[28px] bg-gradient-to-b from-indigo-200/70 to-violet-300/20 blur-[1px]" />
+            <div className="absolute bottom-7 right-24 h-28 w-28 rounded-[22px] bg-gradient-to-br from-violet-500 to-indigo-500 shadow-[0_18px_40px_rgba(99,102,241,0.28)]">
+              <div className="absolute left-5 top-0 h-7 w-3 -translate-y-1/2 rounded-full bg-violet-300" />
+              <div className="absolute right-5 top-0 h-7 w-3 -translate-y-1/2 rounded-full bg-violet-300" />
+              <div className="absolute inset-x-0 top-0 h-8 rounded-t-[22px] bg-violet-600/90" />
+              <div className="grid grid-cols-3 gap-3 px-5 pb-5 pt-12">
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <div key={index} className="aspect-square rounded-md bg-white/70" />
+                ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handlePreviousMonth}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d7e1f4] bg-white text-slate-700 shadow-sm transition hover:bg-[#f8fbff]"
-              >
-                <ChevronLeft className="h-5 w-5" strokeWidth={2.4} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNextMonth}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d7e1f4] bg-white text-slate-700 shadow-sm transition hover:bg-[#f8fbff]"
-              >
-                <ChevronRight className="h-5 w-5" strokeWidth={2.4} />
-              </button>
+            <div className="absolute bottom-6 right-4 flex h-28 w-28 items-center justify-center rounded-full border-[10px] border-violet-500 bg-white shadow-[0_20px_40px_rgba(168,85,247,0.18)]">
+              <div className="absolute h-1 w-1 rounded-full bg-violet-500" />
+              <div className="absolute h-9 w-[3px] -translate-y-2 rounded-full bg-violet-500" />
+              <div className="absolute h-[3px] w-7 translate-x-2 rounded-full bg-violet-500" />
+              <div className="absolute inset-3 rounded-full border border-violet-100" />
             </div>
           </div>
 
-          <div className="grid grid-cols-7 gap-3">
-            {WEEK_DAYS.map((day) => (
-              <div
-                key={day}
-                className="rounded-2xl bg-[linear-gradient(180deg,#eef4ff_0%,#e8f0ff_100%)] px-3 py-3 text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
-              >
-                {day}
-              </div>
-            ))}
-
-            {calendarDays.map((date) => {
-              const dateKey = normalizeDateKey(date);
-              const dayEvents = eventsByDate[dateKey] || [];
-              const isCurrentMonth = date.getMonth() === currentMonth.getMonth();
-              const isToday = normalizeDateKey(date) === normalizeDateKey(new Date());
-
-              return (
-                <div
-                  key={dateKey}
-                  className={`min-h-[122px] rounded-[24px] border p-3 transition-all hover-lift-soft ${
-                    isCurrentMonth
-                      ? 'border-[#d9e4f6] bg-[linear-gradient(180deg,#ffffff_0%,#fbfdff_100%)]'
-                      : 'border-[#e3e9f4] bg-[linear-gradient(180deg,#f8fbff_0%,#f3f6fb_100%)]'
-                  } ${isToday ? 'border-sky-300 ring-2 ring-sky-200 shadow-[0_12px_28px_rgba(56,189,248,0.14)]' : 'hover:border-violet-200 hover:shadow-[0_10px_24px_rgba(91,76,246,0.08)]'}`}
-                >
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className={`text-sm font-semibold ${isCurrentMonth ? 'text-slate-900' : 'text-slate-400'}`}>
-                      {date.getDate()}
-                    </span>
-                    {dayEvents.length > 0 && (
-                      <span className="rounded-full bg-gradient-to-r from-sky-100 to-violet-100 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
-                        {dayEvents.length}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="space-y-2">
-                    {dayEvents.slice(0, 2).map((exam) => (
-                      <div
-                        key={exam.id}
-                        className="rounded-2xl bg-gradient-to-r from-sky-50 via-indigo-50 to-violet-50 px-2.5 py-2 text-xs text-slate-700 ring-1 ring-sky-100/70"
-                      >
-                        <p className="truncate font-semibold text-slate-900">{exam.subject}</p>
-                        <p className="mt-1 truncate text-slate-500">{formatTimeLabel(exam.time)}</p>
-                      </div>
-                    ))}
-                    {dayEvents.length > 2 && (
-                      <p className="text-xs font-medium text-slate-500">+{dayEvents.length - 2} more</p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="relative z-10 flex items-center gap-5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_14px_28px_rgba(99,102,241,0.25)]">
+              <CalendarDays className="h-7 w-7" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-[2.45rem]">
+                Exam Calendar
+              </h1>
+              <p className="mt-2 text-sm font-medium text-slate-600 sm:text-lg">
+                Plan ahead and stay prepared for every exam.
+              </p>
+            </div>
           </div>
-        </section>
+        </motion.section>
 
-        <aside className="space-y-6">
-          <section className="rounded-[32px] border border-[#dbe7fb] bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_100%)] p-6 shadow-[0_20px_55px_rgba(15,23,42,0.08)] animate-fade-soft" style={{ animationDelay: '0.06s' }}>
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white shadow-lg shadow-sky-500/25">
-                <Plus className="h-5 w-5" strokeWidth={2.4} />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-slate-950">Add exam</h2>
-                <p className="text-sm text-slate-500">Keep your schedule updated in seconds.</p>
-              </div>
-            </div>
-
-            <div className="mb-4 rounded-[24px] border border-[#dbe7fb] bg-[linear-gradient(180deg,#f8fbff_0%,#f2f7ff_100%)] p-4">
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600">
-                  <BellRing className="h-4 w-4" strokeWidth={2.2} />
+        <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_410px]">
+          <motion.section
+            variants={itemVariants}
+            className="rounded-[24px] border border-violet-100/80 bg-[radial-gradient(circle_at_top_left,rgba(168,85,247,0.10),transparent_28%),radial-gradient(circle_at_top_right,rgba(59,130,246,0.09),transparent_24%),linear-gradient(180deg,#ffffff_0%,#fbfcff_100%)] p-4 shadow-[0_18px_48px_rgba(15,23,42,0.06)] sm:p-6"
+          >
+            <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-[linear-gradient(135deg,#ffedd5,#fed7aa)] text-orange-500 shadow-sm">
+                  <CalendarDays className="h-6 w-6" />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-slate-900">Exam reminders</p>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Get a browser notification 1 day before each exam on this device.
-                  </p>
-                  <div className="mt-3">
-                    {notificationPermission === 'granted' ? (
-                      <span className="inline-flex rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
-                        Reminders enabled
-                      </span>
-                    ) : notificationPermission === 'denied' ? (
-                      <span className="inline-flex rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700">
-                        Notifications blocked in browser settings
-                      </span>
-                    ) : notificationPermission === 'unsupported' ? (
-                      <span className="inline-flex rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600">
-                        This browser does not support notifications
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={handleEnableReminders}
-                        className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:from-indigo-600 hover:to-blue-600"
-                      >
-                        <BellRing className="h-4 w-4" strokeWidth={2.2} />
-                        Enable reminders
-                      </button>
-                    )}
-                  </div>
+                <div>
+                  <h2 className="text-2xl font-black tracking-tight text-slate-950 sm:text-[2rem]">
+                    {formatMonthLabel(currentMonth)}
+                  </h2>
+                  <p className="text-sm font-semibold text-violet-500">Only this month is shown</p>
                 </div>
-              </div>
-            </div>
-
-            <form onSubmit={handleAddExam} className="space-y-4">
-              <input
-                type="text"
-                value={formState.subject}
-                onChange={handleInputChange('subject')}
-                placeholder="Subject name"
-                className="soft-input w-full"
-              />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input
-                  type="date"
-                  value={formState.date}
-                  onChange={handleInputChange('date')}
-                  className="soft-input w-full"
-                />
-                <input
-                  type="time"
-                  value={formState.time}
-                  onChange={handleInputChange('time')}
-                  className="soft-input w-full"
-                />
-              </div>
-              <button
-                type="submit"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 text-sm font-semibold text-white shadow-lg shadow-sky-300/40 transition hover:from-sky-600 hover:via-indigo-600 hover:to-violet-600"
-              >
-                <Plus className="h-4 w-4" strokeWidth={2.4} />
-                Add to calendar
-              </button>
-            </form>
-          </section>
-
-          <section className="rounded-[32px] border border-[#dbe7fb] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf4_100%)] p-6 shadow-[0_20px_55px_rgba(15,23,42,0.08)] animate-fade-soft" style={{ animationDelay: '0.12s' }}>
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/25">
-                <Clock3 className="h-5 w-5" strokeWidth={2.4} />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-slate-950">Upcoming exams</h2>
-                <p className="text-sm text-slate-500">A quick list of what’s next.</p>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              {upcomingExams.length === 0 ? (
-                <div className="rounded-[24px] border border-[#e7edf7] bg-[linear-gradient(180deg,#f8fbff_0%,#f4f7fb_100%)] px-4 py-5 text-sm text-slate-500">
-                  No exams added yet.
-                </div>
-              ) : (
-                upcomingExams.map((exam) => (
-                  <div
-                    key={exam.id}
-                    className="rounded-[24px] border border-[#dfe7f5] bg-[linear-gradient(180deg,#ffffff_0%,#f6f9ff_55%,#fffaf5_100%)] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.04)]"
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() =>
+                      setCurrentMonth(
+                        (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+                      )
+                    }
+                    className="flex h-11 w-11 items-center justify-center rounded-[16px] border border-violet-100 bg-white text-violet-500 shadow-sm transition-colors hover:bg-violet-50"
+                    aria-label="Previous month"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">{exam.subject}</p>
-                        <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">
-                          {new Date(exam.date).toLocaleDateString()}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteExam(exam.id)}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
-                      >
-                        <Trash2 className="h-4 w-4" strokeWidth={2.2} />
-                      </button>
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={() =>
+                      setCurrentMonth(
+                        (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+                      )
+                    }
+                    className="flex h-11 w-11 items-center justify-center rounded-[16px] border border-violet-100 bg-white text-violet-500 shadow-sm transition-colors hover:bg-violet-50"
+                    aria-label="Next month"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 self-start xl:self-auto">
+                <button
+                  onClick={goToToday}
+                  className="rounded-[16px] border border-violet-200 bg-[linear-gradient(135deg,#f5f3ff,#ede9fe)] px-5 py-3 text-sm font-bold text-violet-600 shadow-sm"
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex min-w-[132px] items-center justify-between rounded-[16px] border border-blue-100 bg-[linear-gradient(135deg,#ffffff,#eff6ff)] px-5 py-3 text-sm font-bold text-slate-800 shadow-sm"
+                >
+                  Month
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-7 gap-2 sm:gap-3">
+              {WEEK_DAYS.map((day, index) => (
+                <div
+                  key={day}
+                  className={`rounded-[12px] border bg-gradient-to-br py-3 text-center text-xs font-black tracking-wide sm:text-sm ${WEEKDAY_STYLES[index]}`}
+                >
+                  {day}
+                </div>
+              ))}
+
+              {calendarDays.map((calendarItem, index) => {
+                if (calendarItem.type === 'empty') {
+                  return <div key={calendarItem.id} className="min-h-[96px] rounded-[12px] border border-dashed border-slate-100 bg-white/35 sm:min-h-[112px]" />;
+                }
+
+                const date = calendarItem.date;
+                const key = normalizeDateKey(date);
+                const dayEvents = eventsByDate[key] || [];
+                const todayMatch = key === normalizeDateKey(new Date());
+                const firstEvent = dayEvents[0];
+                const subjectStyle = firstEvent ? getSubjectStyle(firstEvent.subject) : null;
+                const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+                const baseDayStyle = isWeekend
+                  ? 'bg-[linear-gradient(135deg,#fff7ed_0%,#fdf2f8_100%)] border-orange-100'
+                  : DAY_BACKGROUNDS[index % DAY_BACKGROUNDS.length];
+
+                return (
+                  <div
+                    key={key}
+                    className={[
+                      'min-h-[96px] rounded-[12px] border p-2.5 transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(99,102,241,0.10)] sm:min-h-[112px] sm:p-3.5',
+                      todayMatch
+                        ? 'border-violet-400 bg-[linear-gradient(135deg,#ede9fe_0%,#fce7f3_100%)] shadow-[inset_0_0_0_1px_rgba(168,85,247,0.24),0_12px_28px_rgba(139,92,246,0.12)]'
+                        : subjectStyle
+                          ? subjectStyle.tint
+                          : baseDayStyle,
+                    ].join(' ')}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      {todayMatch ? (
+                        <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-violet-500 px-1 text-xs font-black text-white">
+                          {date.getDate()}
+                        </span>
+                      ) : (
+                        <span
+                          className={[
+                            'text-base font-black sm:text-[1.05rem]',
+                            isWeekend ? 'text-orange-600' : 'text-slate-950',
+                          ].join(' ')}
+                        >
+                          {date.getDate()}
+                        </span>
+                      )}
                     </div>
 
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <span className="rounded-xl border border-sky-200 bg-gradient-to-r from-sky-50 to-violet-50 px-3 py-1.5 text-xs font-semibold text-sky-700">
-                        {formatTimeLabel(exam.time)}
-                      </span>
+                    <div className="mt-2 space-y-1.5">
+                      {dayEvents.slice(0, 2).map((event) => {
+                        const style = getSubjectStyle(event.subject);
+                        return (
+                          <div
+                            key={event.id || event._id}
+                            className={`flex items-start gap-1.5 text-xs font-semibold sm:text-sm ${style.text}`}
+                          >
+                            <span className={`mt-1 inline-block h-2 w-2 shrink-0 rounded-full ${style.dot}`} />
+                            <span className="line-clamp-2">{event.subject}</span>
+                          </div>
+                        );
+                      })}
                     </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-5 rounded-[16px] border border-slate-200 bg-white px-5 py-3 shadow-sm">
+              {legendItems.length > 0 ? (
+                legendItems.map(({ subject, style }) => (
+                  <div key={subject} className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                    <span className={`h-3 w-3 rounded-full ${style.dot}`} />
+                    {subject}
                   </div>
                 ))
+              ) : (
+                <div className="text-sm text-slate-400">Add exams to build your legend</div>
               )}
             </div>
-          </section>
-        </aside>
+          </motion.section>
+
+          <motion.aside variants={itemVariants} className="space-y-5">
+            <section className="rounded-[24px] border border-slate-200/80 bg-[linear-gradient(180deg,#ffffff_0%,#fbfcff_100%)] p-5 shadow-[0_18px_48px_rgba(15,23,42,0.06)] sm:p-6">
+              <div className="mb-5 flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-[0_14px_28px_rgba(99,102,241,0.25)]">
+                  <Plus className="h-7 w-7" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-black tracking-tight text-slate-950 sm:text-[1.7rem]">
+                    Add exam
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-slate-500">
+                    Keep your schedule updated in seconds.
+                  </p>
+                </div>
+              </div>
+
+              <form onSubmit={handleAddExam} className="space-y-4">
+                <input
+                  type="text"
+                  value={formState.subject}
+                  onChange={handleInputChange('subject')}
+                  placeholder="Subject name"
+                  className="h-12 w-full rounded-[12px] border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 outline-none transition-all focus:border-violet-200 focus:ring-2 focus:ring-violet-100"
+                />
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="relative">
+                    <input
+                      type="date"
+                      value={formState.date}
+                      onChange={handleInputChange('date')}
+                      className="h-12 w-full rounded-[12px] border border-slate-200 bg-white px-4 pr-11 text-sm font-medium text-slate-700 outline-none transition-all focus:border-violet-200 focus:ring-2 focus:ring-violet-100"
+                    />
+                    <CalendarDays className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  </div>
+
+                  <div className="relative">
+                    <input
+                      type="time"
+                      value={formState.time}
+                      onChange={handleInputChange('time')}
+                      className="h-12 w-full rounded-[12px] border border-slate-200 bg-white px-4 pr-11 text-sm font-medium text-slate-700 outline-none transition-all focus:border-violet-200 focus:ring-2 focus:ring-violet-100"
+                    />
+                    <Clock3 className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  </div>
+                </div>
+
+                <input
+                  type="text"
+                  value={formState.notes}
+                  onChange={handleInputChange('notes')}
+                  placeholder="Notes (optional)"
+                  className="h-12 w-full rounded-[12px] border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 outline-none transition-all focus:border-violet-200 focus:ring-2 focus:ring-violet-100"
+                />
+
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-violet-600 to-blue-500 px-5 py-3.5 text-base font-bold text-white shadow-[0_16px_32px_rgba(99,102,241,0.22)] transition-all hover:from-violet-700 hover:to-blue-600"
+                >
+                  <Plus className="h-4 w-4" />
+                  Add to calendar
+                </button>
+              </form>
+            </section>
+
+            <section className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-[linear-gradient(180deg,#ffffff_0%,#fbfcff_100%)] shadow-[0_18px_48px_rgba(15,23,42,0.06)]">
+              <div className="p-5 sm:p-6">
+              <div className="mb-5 flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-orange-50 text-orange-500">
+                  <Clock3 className="h-7 w-7" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-black tracking-tight text-slate-950 sm:text-[1.65rem]">
+                    Upcoming exams
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-slate-500">
+                    A quick list of what&apos;s next.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {upcomingExams.length > 0 ? (
+                  upcomingExams.map((exam) => {
+                    const style = getSubjectStyle(exam.subject);
+
+                    return (
+                      <div
+                        key={exam.id || exam._id}
+                        className="group flex items-start gap-3 rounded-[14px] bg-white py-2.5 transition-colors hover:bg-slate-50/80"
+                      >
+                        <div
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] bg-gradient-to-br ${style.soft}`}
+                        >
+                          <NotebookPen className={`h-5 w-5 ${style.text}`} />
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                            <div className="min-w-0">
+                              <p className="truncate text-[1.02rem] font-black text-slate-950">
+                                {exam.subject}
+                              </p>
+                              <p className="mt-1 text-sm font-medium text-slate-500">
+                                {formatUpcomingDate(exam.date, exam.time)}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <span className={`rounded-[10px] px-3 py-1.5 text-xs font-bold sm:text-sm ${style.badge}`}>
+                                {formatDaysUntil(exam.date)}
+                              </span>
+                              <button
+                                onClick={() => handleDeleteExam(exam.id || exam._id)}
+                                className="rounded-xl p-2 text-slate-300 opacity-0 transition-all hover:bg-rose-50 hover:text-rose-500 group-hover:opacity-100"
+                                aria-label={`Delete ${exam.subject}`}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="rounded-[20px] border border-dashed border-slate-200 bg-slate-50 p-5 text-sm font-medium text-slate-500">
+                    No exams added yet.
+                  </div>
+                )}
+              </div>
+              </div>
+
+              <button
+                type="button"
+                className="flex w-full items-center gap-2 border-t border-slate-100 px-5 py-5 text-base font-bold text-violet-600 transition-colors hover:text-violet-700 sm:px-6"
+              >
+                View all exams
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </section>
+
+          </motion.aside>
+        </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -1,14 +1,26 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useParams, Link } from 'react-router-dom';
 import quizService from '../../services/quizService';
-import PageHeader from '../../components/common/PageHeader';
 import Spinner from '../../components/common/Spinner';
 import toast from 'react-hot-toast';
 import { ArrowLeft, CheckCircle2, XCircle, Trophy, Target, BookOpen } from 'lucide-react';
 
+const pageVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+const slideUp = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 220, damping: 24 } },
+};
+
+const staggerCards = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.06 } } };
+const cardItem = { hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 22 } } };
+
 const QuizResultPage = () => {
   const normalizeAnswer = (value = '') => value.trim().toLowerCase();
-
   const { quizId } = useParams();
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,234 +32,183 @@ const QuizResultPage = () => {
         setResults(data);
       } catch (error) {
         toast.error('Failed to fetch quiz results.');
-        console.error(error)
-      } finally{
-        setLoading(false)
+        console.error(error);
+      } finally {
+        setLoading(false);
       }
     };
     fetchResults();
   }, [quizId]);
-      if (loading) {
-        return (
-          <div className="flex items-center justify-center min-h-[60vh]">
-            <Spinner />
-          </div>
-        );
-      }
 
-      if (!results || !results.data) {
-        return (
-          <div className="flex items-center justify-center min-h-[60vh]">
-            <div className="text-center">
-              <p className="text-slate-600 text-lg">Quiz results not found.</p>
-            </div>
-          </div>
-        );
-      }
-      
-      const { data: { quiz, results: detailedResults } } = results;
-      const score = quiz.score;
-      const totalQuestions = detailedResults.length;
-      const correctAnswers = detailedResults.filter(r => r.isCorrect).length;
-      const incorrectAnswers = totalQuestions - correctAnswers;
+  if (loading) return <div className="flex min-h-[60vh] items-center justify-center"><Spinner /></div>;
+  if (!results || !results.data) {
+    return <div className="flex min-h-[60vh] items-center justify-center"><p className="text-slate-600">Quiz results not found.</p></div>;
+  }
 
-      const getScoreColor = (score) => {
-        if (score >= 80) return 'from-indigo-500 to-blue-500';
-        if (score >= 60) return 'from-amber-500 to-orange-500';
-        return 'from-rose-500 to-red-500';
-      };
+  const { data: { quiz, results: detailedResults } } = results;
+  const score = quiz.score;
+  const totalQuestions = detailedResults.length;
+  const correctAnswers = detailedResults.filter(r => r.isCorrect).length;
+  const incorrectAnswers = totalQuestions - correctAnswers;
 
-      const getScoreMessage = (score) => {
-        if (score >= 90) return 'Outstanding!';
-        if (score >= 80) return 'Great job!';
-        if (score >= 70) return 'Good work!';
-        if (score >= 60) return 'Not bad!';
-        return 'Keep practicing!';
-      };
-
+  const getScoreMessage = (s) => {
+    if (s >= 90) return 'Outstanding! 🎉';
+    if (s >= 80) return 'Great job! 🙌';
+    if (s >= 70) return 'Good work! 👍';
+    if (s >= 60) return 'Not bad! 💪';
+    return 'Keep practicing!';
+  };
 
   return (
-    <div className="max-w-5xl mx-auto">
-      {/* Back Button */}
-      <div className="mb-6">
-        <Link
-          to={`/documents/${quiz.document._id}`}
-          className="group inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors duration-200"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-200" strokeWidth={2} />
-          Back to Document
+    <motion.div className="max-w-5xl mx-auto" initial="hidden" animate="visible" variants={pageVariants}>
+      {/* Back link */}
+      <motion.div variants={slideUp} className="mb-6">
+        <Link to={`/documents/${quiz.document._id}`}
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:text-indigo-700 hover:shadow-md">
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} /> Back to Document
         </Link>
-      </div>
+      </motion.div>
 
-      <PageHeader title={`${quiz.title || 'Quiz'} Results`} />
-    {/* Score Card */}
-      <div className="bg-white/80 backdrop-blur-xl border-2 border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 p-8 mb-8">
-        <div className="text-center space-y-6 ">
-          <div className="inline-flex items-center justify-center w-15 h-15 rounded-2xl bg-linear-to-br from-indigo-100 to-blue-100 shadow-lg shadow-indigo-500/25">
-            <Trophy className="w-7 h-7 text-indigo-600" strokeWidth={2} />
-          </div>
+      <motion.div variants={slideUp} className="mb-6">
+        <h1 className="text-3xl font-black text-slate-900">{quiz.title || 'Quiz'} Results</h1>
+        <p className="mt-1 text-slate-500">Here's how you performed.</p>
+      </motion.div>
 
-          <div>
-            <p className="text-sm font-semibold text-slate-600 uppercase tracking-wide mb-2">
-              Your Score
-            </p>
-            <div className={`inline-block text-5xl font-bold bg-linear-to-r ${getScoreColor(score)} bg-clip-text text-transparent mb-2`}>
-              {score}%
-            </div>
-            <p className="text-lg font-medium text-slate-700">
-              {getScoreMessage(score)}
-            </p>
-          </div>
-                {/* Stats */}
-        <div className="flex items-center justify-center gap-4 pt-4">
-          <div className="flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-            <Target className="w-4 h-4 text-slate-600" strokeWidth={2} />
-            <span className="text-sm font-semibold text-slate-700">
-              {totalQuestions} Total
-            </span>
-          </div>
-          <div className="flex items-center gap-2 px-4 py-2 bg-indigo-50 border border-indigo-200 rounded-xl">
-            <CheckCircle2 className="w-4 h-4 text-indigo-600 " strokeWidth={2} />
-            <span className="text-sm font-semibold text-indigo-700">
-              {correctAnswers} Correct
-            </span>
-          </div>
-          <div className="flex items-center ga^-2 px-4 py-2 bg-rose-50 border border-rose-200 rounded-xl">
-            <XCircle className="w-4 h-4 text-rose-600" strokeWidth={2} />
-            <span className="text-sm font-semibold text-rose-700">
-              {incorrectAnswers} Incorrect
-            </span>
-          </div>
-        </div>
-        </div>
-        </div>
-        {/* Questions Review */}
-          <div className="space-y-6">
-            <div className="flex-items-center gap-3 mb-2">
-              <BookOpen className="w-5 h-5 text-slate-600" strokeWidth={2} />
-              <h3 className="text-lg font-semibold text-slate-900">Detailed Review</h3>
-            </div>
-          
+      {/* Score Card */}
+      <motion.div variants={slideUp} className="relative mb-8 overflow-hidden rounded-3xl bg-indigo-600 p-8 text-center shadow-2xl shadow-indigo-500/30">
+        <motion.div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-indigo-500/40"
+          animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} />
+        <motion.div className="pointer-events-none absolute -left-8 bottom-0 h-32 w-32 rounded-full bg-indigo-400/30 blur-2xl"
+          animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} />
 
+        <div className="relative z-10">
+          <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
+            transition={{ delay: 0.3, type: 'spring', stiffness: 300, damping: 15 }}
+            className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20">
+            <Trophy className="h-8 w-8 text-white" strokeWidth={2} />
+          </motion.div>
+
+          <p className="text-sm font-bold uppercase tracking-widest text-indigo-200 mb-2">Your Score</p>
+          <motion.div initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
+            className="text-6xl font-black text-white mb-2">{score}%</motion.div>
+          <p className="text-lg font-semibold text-indigo-100">{getScoreMessage(score)}</p>
+
+          {/* Stats row */}
+          <motion.div variants={staggerCards} className="mt-6 flex items-center justify-center gap-4 flex-wrap">
+            {[
+              { icon: Target, label: `${totalQuestions} Total`, bg: 'bg-white/15', text: 'text-white' },
+              { icon: CheckCircle2, label: `${correctAnswers} Correct`, bg: 'bg-white/20', text: 'text-white' },
+              { icon: XCircle, label: `${incorrectAnswers} Incorrect`, bg: 'bg-white/10', text: 'text-indigo-200' },
+            ].map(({ icon: Icon, label, bg, text }) => (
+              <motion.div key={label} variants={cardItem}
+                className={`flex items-center gap-2 rounded-xl ${bg} px-4 py-2.5`}>
+                <Icon className={`h-4 w-4 ${text}`} strokeWidth={2} />
+                <span className={`text-sm font-bold ${text}`}>{label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Detailed Review */}
+      <motion.div variants={slideUp} className="space-y-5">
+        <div className="flex items-center gap-3 mb-2">
+          <BookOpen className="h-5 w-5 text-indigo-600" strokeWidth={2} />
+          <h3 className="text-xl font-black text-slate-900">Detailed Review</h3>
+        </div>
+
+        <motion.div variants={staggerCards} className="space-y-4">
           {detailedResults.map((result, index) => {
-            const userAnswerIndex = result.options.findIndex(
-              (opt) => normalizeAnswer(opt) === normalizeAnswer(result.selectedAnswer || '')
-            );
-            const correctAnswerIndex = result.options.findIndex(
-              (opt) => normalizeAnswer(opt) === normalizeAnswer(result.correctAnswer || '')
-            );
+            const userAnswerIndex = result.options.findIndex(opt => normalizeAnswer(opt) === normalizeAnswer(result.selectedAnswer || ''));
+            const correctAnswerIndex = result.options.findIndex(opt => normalizeAnswer(opt) === normalizeAnswer(result.correctAnswer || ''));
             const isCorrect = result.isCorrect;
-          return (
-            <div
-              key={index}
-              className="bg-white/80 backdrop-blur-xl border-2 border-slate-200 rounded-2xl p-6 shadow-lg shadow-slate-50"
-            >
-              <div className="flex items-center justify-between gap-4 mb-3">
-                <div className="flex-1">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 border-slate-50 border border-slate-200 rounded-lg mb-3">
-                    <span className="text-xs font-semibold text-slate-600">
-                      Question {index + 1}
-                    </span>
-                  </div>
-                  <h4 className="text-base font-semibold text-slate-900 leading-relaxed">
-                    {result.question}
-                  </h4>
-                </div>
-                <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${
-                  isCorrect
-          ? 'bg-indigo-50 border-2 border-indigo-200'
-          : 'bg-rose-50 border-2 border-rose-200'
-              }`}>
-                {isCorrect ? (
-                  <CheckCircle2 className="w-5 h-5 text-indigo-600" strokeWidth={2.5} />
-                ) : (
-                  <XCircle className="w- h- text-rose-600" strokeWidth={2.5} />
-                )}
-              </div>
-            </div>
 
-            <div className="space-y- mb-4">
-              {result.options.map((option, optIndex) => {
-                const isCorrectOption = optIndex === correctAnswerIndex;
-                const isUserAnswer = optIndex === userAnswerIndex;
-                const isWrongAnswer = isUserAnswer && !isCorrect;
-              return (
-            <div
-              key={optIndex}
-              className={`relative px-4 py-3 rounded-lg border-2 transition-all duration-200 ${
-                isCorrectOption
-                  ? 'bg-indigo-50 border-indigo-300 shadow-lg shadow-indigo-500/10'
-                  : isWrongAnswer
-                  ? 'bg-rose-50 border-rose-300'
-                  : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className={`text-sm font-medium ${
-                  isCorrectOption
-                    ? 'text-indigo-900'
-                    : isWrongAnswer
-                    ? 'text-rose-900'
-                    : 'text-slate-700'
-                }`}>
-                  {option}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {isCorrectOption && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 bg-indigo-100 border border-indigo-300 rounded-lg text-xs font-semibold text-indigo-700">
-                        <CheckCircle2 className="w-3 h-3" strokeWidth={2.5} />
-                        Correct
-                      </span>
-                    )}
-                    {isWrongAnswer && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 bg-rose-100 border border-rose-300 rounded-lg text-xs font-semibold text-rose-700">
-                        <XCircle className="w-3 h-3" strokeWidth={2.5} />
-                        Your Answer
-                      </span>
-                    )}
+            return (
+              <motion.div key={index} variants={cardItem} whileHover={{ y: -2 }}
+                className="overflow-hidden rounded-2xl border-2 border-slate-100 bg-white shadow-sm transition hover:border-indigo-100 hover:shadow-md">
+                {/* Question header */}
+                <div className={`flex items-center justify-between gap-4 px-6 py-4 ${isCorrect ? 'bg-indigo-50 border-b border-indigo-100' : 'bg-slate-50 border-b border-slate-100'}`}>
+                  <div className="flex items-center gap-3">
+                    <div className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-black ${isCorrect ? 'bg-indigo-600 text-white' : 'bg-slate-300 text-slate-700'}`}>
+                      {index + 1}
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900 leading-snug">{result.question}</h4>
                   </div>
+                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: index * 0.04 + 0.3, type: 'spring', stiffness: 300 }}
+                    className={`shrink-0 flex h-9 w-9 items-center justify-center rounded-xl border-2 ${isCorrect ? 'border-indigo-200 bg-indigo-50' : 'border-slate-200 bg-white'}`}>
+                    {isCorrect ? <CheckCircle2 className="h-5 w-5 text-indigo-600" strokeWidth={2.5} /> : <XCircle className="h-5 w-5 text-slate-400" strokeWidth={2.5} />}
+                  </motion.div>
                 </div>
-              </div>
-              );
-              })}
-            </div>
-            {/* Explanation */}
-            {result.explanation && (
-              <div className="p-4 bg-linear-to-br from-slate-50 to-slate-100/50 border border-slate-200 rounded-xl">
-                <div className="flex items-start gap-3">
-                  <div className="shrink-0 w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center mt-0.5">
-                    <BookOpen className="w-4 h-4 text-slate-600" strokeWidth={2} />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">
-                      Explanation
-                    </p>
-                    <p className="text-sm text-slate-700 leading-relaxed">
-                      {result.explanation}
-                    </p>
-                  </div>
+
+                {/* Options */}
+                <div className="space-y-2.5 p-5">
+                  {result.options.map((option, optIndex) => {
+                    const isCorrectOption = optIndex === correctAnswerIndex;
+                    const isUserAnswer = optIndex === userAnswerIndex;
+                    const isWrongAnswer = isUserAnswer && !isCorrect;
+
+                    return (
+                      <motion.div key={optIndex}
+                        initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.04 + optIndex * 0.04 + 0.2 }}
+                        className={`flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 ${
+                          isCorrectOption ? 'border-indigo-300 bg-indigo-50' : isWrongAnswer ? 'border-red-200 bg-red-50' : 'border-slate-100 bg-slate-50'
+                        }`}>
+                        <span className={`text-sm font-medium ${isCorrectOption ? 'text-indigo-900' : isWrongAnswer ? 'text-red-900' : 'text-slate-600'}`}>
+                          {option}
+                        </span>
+                        <div className="flex gap-2 shrink-0">
+                          {isCorrectOption && (
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-100 border border-indigo-300 px-2 py-1 text-xs font-bold text-indigo-700">
+                              <CheckCircle2 className="h-3 w-3" strokeWidth={2.5} /> Correct
+                            </span>
+                          )}
+                          {isWrongAnswer && (
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-red-100 border border-red-300 px-2 py-1 text-xs font-bold text-red-700">
+                              <XCircle className="h-3 w-3" strokeWidth={2.5} /> Your Answer
+                            </span>
+                          )}
+                        </div>
+                      </motion.div>
+                    );
+                  })}
                 </div>
-              </div>
-            )}
-            </div>
-          );
+
+                {/* Explanation */}
+                <AnimatePresence>
+                  {result.explanation && (
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
+                      className="border-t border-slate-100 bg-slate-50 px-6 py-4">
+                      <div className="flex items-start gap-3">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-100 mt-0.5">
+                          <BookOpen className="h-3.5 w-3.5 text-indigo-600" strokeWidth={2} />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">Explanation</p>
+                          <p className="text-sm text-slate-700 leading-relaxed">{result.explanation}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
           })}
+        </motion.div>
+      </motion.div>
 
-        </div>
-        {/* Action Button */}
-        <div className="mt-8 flex justify-center">
-          <Link to={`/documents/${quiz.document._id}`}>
-            <button className="group relative px-8 h-12 bg-linear-to-r from-indigo-500 to-blue-500 hover:from-emarald-600 hover:to-blue-600 text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 active:scale-95 overflow-hidden">
-              <span className="relative z-10 flex items-center gap-2">
-                <ArrowLeft className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" strokeWidth={2.5} />
-                Return to Document
-              </span>
-              <div className="absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            </button>
-          </Link>
-        </div>
-        </div>
-  )
-}
+      {/* Return button */}
+      <motion.div variants={slideUp} className="mt-8 flex justify-center pb-8">
+        <Link to={`/documents/${quiz.document._id}`}>
+          <motion.button whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}
+            className="flex h-12 items-center gap-2 rounded-2xl bg-indigo-600 px-8 text-sm font-bold text-white shadow-2xl shadow-indigo-500/30 transition hover:bg-indigo-700">
+            <ArrowLeft className="h-4 w-4" strokeWidth={2.5} /> Return to Document
+          </motion.button>
+        </Link>
+      </motion.div>
+    </motion.div>
+  );
+};
 
-export default QuizResultPage
+export default QuizResultPage;

@@ -66,4 +66,31 @@ export const API_PATHS = {
         UPDATE_USER_STATUS: (id) => `/api/admin/users/${id}/status`,
         DELETE_USER: (id) => `/api/admin/users/${id}`,
     },
+    EXAMS: {
+        GET_EXAMS: "/api/exams",
+        ADD_EXAM: "/api/exams",
+        DELETE_EXAM: (id) => `/api/exams/${id}`,
+    },
+    NOTES: {
+        GET_ALL_NOTES: "/api/notes",
+        GET_NOTE_STATS: "/api/notes/stats",
+        GET_NOTE: (id) => `/api/notes/${id}`,
+        CREATE_NOTE: "/api/notes",
+        UPDATE_NOTE: (id) => `/api/notes/${id}`,
+        DELETE_NOTE: (id) => `/api/notes/${id}`,
+        TOGGLE_PIN: (id) => `/api/notes/${id}/pin`,
+        GENERATE_NOTES: "/api/notes/generate",
+    },
+    NOTIFICATIONS: {
+        GET_ALL: "/api/notifications",
+        MARK_READ: (id) => `/api/notifications/${id}/read`,
+        MARK_ALL_READ: "/api/notifications/read-all",
+    },
+    MESSAGES: {
+        GET_CONVERSATIONS: "/api/messages/conversations",
+        GET_CONVERSATION: (id) => `/api/messages/conversations/${id}`,
+        START_FROM_DOCUMENT: (documentId) => `/api/messages/conversations/document/${documentId}`,
+        SEND_MESSAGE: (conversationId) => `/api/messages/conversations/${conversationId}/messages`,
+        TOGGLE_LIKE: (messageId) => `/api/messages/messages/${messageId}/like`,
+    },
 };

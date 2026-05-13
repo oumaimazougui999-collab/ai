@@ -24,10 +24,10 @@ const chatHistorySchema = new mongoose.Schema({
             type: Date,
             default: Date.now,
         },
-    relevantchunks: [{
-        type:[Number],
-        default: []
-    }]
+        relevantChunks: {
+            type: [Number],
+            default: []
+        }
     }]
 }
   ,{timestamps:true});

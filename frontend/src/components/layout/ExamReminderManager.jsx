@@ -2,10 +2,11 @@ import React, { useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import {
+  EXAM_REMINDERS_CHANGED_EVENT,
   formatExamReminderMessage,
-  getBrowserNotificationPermission,
   getUpcomingExamReminders,
   markExamRemindersAsSent,
+  showBrowserExamNotification,
 } from '../../utils/examReminders';
 
 const CHECK_INTERVAL_MS = 60 * 1000;
@@ -19,10 +20,6 @@ const ExamReminderManager = () => {
     }
 
     const maybeSendReminders = () => {
-      if (getBrowserNotificationPermission() !== 'granted') {
-        return;
-      }
-
       const { pendingReminders } = getUpcomingExamReminders(user._id, new Date());
       if (pendingReminders.length === 0) {
         return;
@@ -30,11 +27,11 @@ const ExamReminderManager = () => {
 
       pendingReminders.forEach((exam) => {
         const message = formatExamReminderMessage(exam);
-        window?.Notification &&
-          new window.Notification('Exam reminder', {
-            body: message,
-            tag: `exam-reminder-${exam.id}`,
-          });
+        showBrowserExamNotification({
+          title: 'Exam reminder',
+          body: message,
+          tag: `exam-reminder-${exam.id}`,
+        });
         toast(message, {
           icon: '🔔',
         });
@@ -45,8 +42,15 @@ const ExamReminderManager = () => {
 
     maybeSendReminders();
 
+    window.addEventListener(EXAM_REMINDERS_CHANGED_EVENT, maybeSendReminders);
+    window.addEventListener('focus', maybeSendReminders);
     const intervalId = window.setInterval(maybeSendReminders, CHECK_INTERVAL_MS);
-    return () => window.clearInterval(intervalId);
+
+    return () => {
+      window.removeEventListener(EXAM_REMINDERS_CHANGED_EVENT, maybeSendReminders);
+      window.removeEventListener('focus', maybeSendReminders);
+      window.clearInterval(intervalId);
+    };
   }, [user]);
 
   return null;

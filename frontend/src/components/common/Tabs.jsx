@@ -1,18 +1,23 @@
 import React from "react";
+import { motion } from "framer-motion";
 
-const Tabs = ({ tabs, activeTab, setActiveTab }) => {
+const Tabs = ({ tabs, activeTab, setActiveTab, activeClassName, inactiveClassName, shellClassName }) => {
+  const activeClasses = activeClassName || 'bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 text-white shadow-xl shadow-violet-500/30';
+  const inactiveClasses = inactiveClassName || 'bg-white text-slate-600 ring-2 ring-violet-100 hover:bg-violet-50 hover:text-slate-900';
+  const shellClasses = shellClassName || 'border border-violet-100 bg-white/95 shadow-2xl shadow-violet-100/30';
+
   return (
     <div className="w-full">
-      <div className="sticky top-[84px] z-20 rounded-[26px] border border-[#ece7ff] bg-white/92 p-2.5 shadow-[0_16px_40px_rgba(91,76,246,0.08)] backdrop-blur">
+      <div className={`sticky top-[84px] z-20 rounded-[26px] p-3 backdrop-blur-xl ${shellClasses}`}>
         <nav className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
             <button
               key={tab.name}
               onClick={() => setActiveTab(tab.name)}
-              className={`relative inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${
+              className={`relative inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold transition-all duration-300 ${
                 activeTab === tab.name
-                  ? 'bg-gradient-to-r from-[#6c4df6] to-[#5b6df8] text-white shadow-[0_14px_30px_rgba(108,77,246,0.26)]'
-                  : 'bg-white text-slate-600 ring-1 ring-[#ebe8fb] hover:bg-[#faf9ff] hover:text-slate-900'
+                  ? activeClasses
+                  : inactiveClasses
               }`}
             >
               {tab.icon ? <tab.icon className="h-4 w-4 shrink-0" strokeWidth={2.2} /> : null}
@@ -21,16 +26,18 @@ const Tabs = ({ tabs, activeTab, setActiveTab }) => {
           ))}
         </nav>
       </div>
-      <div className="py-6">
+      <div className="py-8">
         {tabs.map((tab) => {
           if (tab.name === activeTab) {
             return (
-              <div
+              <motion.div
                 key={tab.name}
-                className="animate-in fade-in duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
               >
                 {tab.content}
-              </div>
+              </motion.div>
             );
           }
           return null;
